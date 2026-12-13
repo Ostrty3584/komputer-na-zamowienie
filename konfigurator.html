@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11130f">
+  <meta name="description" content="Zbuduj własny komputer: wybierz podzespoły, obudowę i monitor. Sprawdź orientacyjną cenę i wyślij konfigurację do wyceny.">
+  <title>Konfigurator komputera — Składane z głową</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #11130f;
+      --surface: #191c17;
+      --surface-light: #20231d;
+      --text: #f3f2ec;
+      --muted: #a4a79a;
+      --accent: #c7f36b;
+      --line: rgba(243, 242, 236, .12);
+      --danger: #ff9a8b;
+      --font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    button, select, input { font: inherit; }
+    .wrap { width: min(1200px, calc(100% - 48px)); margin: 0 auto; }
+    .topbar { position: relative; z-index: 3; border-bottom: 1px solid var(--line); }
+    .nav { display: flex; min-height: 78px; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-size: .98rem; font-weight: 780; letter-spacing: -.03em; }
+    .brand-mark { display: grid; width: 35px; height: 35px; place-items: center; border: 1px solid rgba(199,243,107,.45); border-radius: 9px; color: var(--accent); }
+    .brand-mark svg { width: 20px; height: 20px; }
+    .nav-links { display: flex; align-items: center; gap: 22px; color: #c3c4bb; font-size: .86rem; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--accent); }
+    .menu-toggle { display: none; padding: 8px; border: 0; background: transparent; color: var(--text); cursor: pointer; }
+    .button { display: inline-flex; min-height: 49px; align-items: center; justify-content: center; gap: 10px; padding: 0 18px; border: 1px solid transparent; border-radius: 6px; background: var(--accent); color: #14170e; font-weight: 750; transition: background .2s ease, transform .2s ease; cursor: pointer; }
+    .button:hover:not(:disabled) { transform: translateY(-2px); background: #d7ff83; }
+    .button:disabled { opacity: .46; cursor: not-allowed; }
+    .nav > .button { min-height: 42px; padding: 0 15px; font-size: .84rem; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--accent); font-size: .74rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .eyebrow::before { width: 7px; height: 7px; border-radius: 50%; background: currentColor; content: ""; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { letter-spacing: -.04em; line-height: 1.1; }
+    h1 { max-width: 760px; margin: 17px 0; font-size: clamp(2.8rem, 6vw, 5rem); font-weight: 680; }
+    h1 span { color: var(--accent); }
+    h2 { margin: 13px 0; font-size: clamp(2rem, 4vw, 3.2rem); }
+    h3 { margin-bottom: 8px; font-size: 1.1rem; }
+    .lead { max-width: 690px; color: var(--muted); font-size: 1.05rem; }
+    .hero { padding: 66px 0 36px; }
+    .hero .notice { display: inline-block; padding: 7px 11px; border: 1px solid rgba(199,243,107,.24); border-radius: 5px; background: rgba(199,243,107,.06); color: #dfe0d8; font-size: .78rem; }
+    .builder-layout { display: grid; grid-template-columns: minmax(0, 1fr) 335px; align-items: start; gap: 22px; padding-bottom: 80px; }
+    .component-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+    .component-card { min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+    .component-card.full { grid-column: 1 / -1; }
+    .component-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 7px; }
+    .component-title h2 { margin: 0; font-size: 1.1rem; }
+    .component-title span { flex: 0 0 auto; color: var(--muted); font-size: .69rem; text-transform: uppercase; letter-spacing: .08em; }
+    .component-card p { margin: 0 0 12px; color: var(--muted); font-size: .79rem; }
+    select { width: 100%; min-height: 45px; padding: 9px 35px 9px 11px; border: 1px solid var(--line); border-radius: 5px; outline: none; background: #11130f; color: var(--text); font-size: .82rem; }
+    select:focus, input:focus-visible { border-color: rgba(199,243,107,.7); outline: 2px solid rgba(199,243,107,.17); }
+    select:disabled { opacity: .6; }
+    .selection-hint { display: block; min-height: 18px; margin-top: 8px; color: var(--accent); font-size: .73rem; }
+    .summary { position: sticky; top: 20px; padding: 22px; border: 1px solid rgba(199,243,107,.32); border-radius: 9px; background: var(--surface); }
+    .summary h2 { margin: 0 0 4px; font-size: 1.35rem; }
+    .summary-intro { margin-bottom: 17px; color: var(--muted); font-size: .79rem; }
+    .progress { height: 5px; overflow: hidden; margin: 12px 0 8px; border-radius: 4px; background: #30332c; }
+    .progress span { display: block; width: 0; height: 100%; background: var(--accent); transition: width .2s ease; }
+    .progress-label { display: block; margin-bottom: 17px; color: var(--muted); font-size: .72rem; }
+    .summary-list { display: grid; gap: 10px; padding: 0; margin: 0 0 15px; list-style: none; }
+    .summary-list li { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: .76rem; }
+    .summary-list li strong { color: var(--text); font-size: .76rem; font-weight: 600; text-align: right; }
+    .summary-list .summary-empty { display: block; color: var(--muted); }
+    .summary-total { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 15px 0; border-top: 1px solid var(--line); }
+    .summary-total span { color: var(--muted); font-size: .82rem; }
+    .summary-total strong { color: var(--accent); font-size: 1.35rem; }
+    .summary-check { min-height: 56px; padding: 11px 12px; margin-bottom: 13px; border: 1px solid var(--line); border-radius: 5px; color: var(--muted); font-size: .75rem; }
+    .summary-check.good { border-color: rgba(199,243,107,.3); color: #dce8c8; }
+    .summary-check.warning { border-color: rgba(255,154,139,.45); color: var(--danger); }
+    .summary .button { width: 100%; }
+    .summary-note { margin: 12px 0 0; color: var(--muted); font-size: .68rem; }
+    .windows-option { display: flex; align-items: flex-start; gap: 11px; padding: 16px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); }
+    .windows-option input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--accent); }
+    .windows-option label { flex: 1; cursor: pointer; }
+    .windows-option strong { display: block; font-size: .86rem; }
+    .windows-option span { color: var(--muted); font-size: .75rem; }
+    .builder-footer { padding: 24px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .76rem; }
+    .builder-footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+
+    @media (max-width: 1050px) {
+      .nav { min-height: 68px; gap: 16px; }
+      .nav > .button { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .nav-links { position: absolute; top: 68px; right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 8px 18px 14px; border-bottom: 1px solid var(--line); background: var(--bg); }
+      .nav-links.open { display: flex; flex-direction: column; }
+      .nav-links a { padding: 12px 0; }
+      .builder-layout { grid-template-columns: 1fr; }
+      .summary { position: static; grid-row: 1; }
+    }
+    @media (max-width: 650px) {
+      .wrap { width: min(100% - 36px, 520px); }
+      .hero { padding: 50px 0 25px; }
+      .component-grid { grid-template-columns: 1fr; }
+      .component-card.full { grid-column: auto; }
+      .component-card { padding: 17px; }
+      .builder-layout { gap: 14px; padding-bottom: 55px; }
+      .summary { padding: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Nawigacja główna">
+      <a class="brand" href="index.html#start" aria-label="Składane z głową — strona główna">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h.01M12 15h.01M16 15h.01"/></svg>
+        </span>
+        Składane z głową
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html#uslugi">Usługi</a>
+        <a href="gotowe-komputery.html">Gotowe zestawy</a>
+        <a href="#components" aria-current="page">Konfigurator</a>
+        <a href="index.html#proces">Jak działam</a>
+        <a href="index.html#faq">FAQ</a>
+      </div>
+      <a class="button" href="index.html#kontakt">Kontakt <span aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="nav-links">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <span class="eyebrow">Twój zestaw, Twoje wybory</span>
+      <h1>Zbuduj komputer <span>po swojemu.</span></h1>
+      <p class="lead">Wybierz procesor, kartę graficzną, pamięć, obudowę i monitor. Konfigurator policzy orientacyjny koszt i sprawdzi podstawową zgodność części.</p>
+      <span class="notice">Katalog demonstracyjny — przykładowe produkty i orientacyjne ceny w złotych.</span>
+    </section>
+
+    <div class="builder-layout wrap" id="components">
+      <section class="component-grid" aria-label="Wybór podzespołów">
+        <div class="component-card">
+          <div class="component-title"><h2>Procesor</h2><span>Wymagany</span></div>
+          <p>Określa platformę płyty głównej i pamięci.</p>
+          <select id="cpu" aria-label="Wybierz procesor"></select>
+          <span class="selection-hint" id="cpu-hint"></span>
+        </div>
+        <div class="component-card">
+          <div class="component-title"><h2>Płyta główna</h2><span>Wymagana</span></div>
+          <p>Lista dopasuje się do wybranego procesora.</p>
+          <select id="motherboard" aria-label="Wybierz płytę główną" disabled></select>
+          <span class="selection-hint" id="motherboard-hint"></span>
+        </div>
+        <div class="component-card">
+          <div class="component-title"><h2>Karta graficzna</h2><span>Wybór</span></div>
+          <p>Możesz użyć grafiki zintegrowanej lub dodać osobną kartę.</p>
+          <select id="graphics" aria-label="Wybierz kartę graficzną" disabled></select>
+          <span class="selection-hint" id="graphics-hint"></span>
+        </div>
+        <div class="component-card">
+          <div class="component-title"><h2>Pamięć RAM</h2><span>Wymagana</span></div>
+          <p>Typ pamięci zostanie dopasowany do płyty głównej.</p>
+          <select id="memory" aria-label="Wybierz pamięć RAM" disabled></select>
+          <span class="selection-hint" id="memory-hint"></span>
+        </div>
+        <div class="component-card">
+          <div class="component-title"><h2>Chłodzenie procesora</h2><span>Wymagane</span></div>
+          <p>Sprawdź, czy procesor ma chłodzenie fabryczne w zestawie.</p>
+          <select id="cooler" aria-label="Wybierz chłodzenie procesora" disabled></select>
+          <span class="selection-hint" id="cooler-hint"></span>
+        </div>
+        <div class="component-card">
+          <div class="component-title"><h2>Dysk główny</h2><span>Wymagany</span></div>
+          <p>Na system operacyjny, programy i pliki.</p>
+          <select id="storage" aria-label="Wybierz dysk główny"></select>
+          <span class="selection-hint"></span>
+        </div>
+        <div class="component-card">
+          <div class="component-title"><h2>Dodatkowy dysk</h2><span>Opcjonalny</span></div>
+          <p>Dodaj więcej miejsca na gry, projekty lub archiwum.</p>
+          <select id="extraStorage" aria-label="Wybierz dodatkowy dysk"></select>
+          <span class="selection-hint"></span>
+        </div>
+        <div class="component-card">
+          <div class="component-title"><h2>Zasilacz</h2><span>Wymagany</span></div>
+          <p>Konfigurator ostrzeże, jeśli moc będzie za niska dla karty graficznej.</p>
+          <select id="power" aria-label="Wybierz zasilacz"></select>
+          <span class="selection-hint"></span>
+        </div>
+        <div class="component-card">
+          <div class="component-title"><h2>Obudowa</h2><span>Wymagana</span></div>
+          <p>Rozmiar płyty i długość karty będą uwzględnione.</p>
+          <select id="case" aria-label="Wybierz obudowę" disabled></select>
+          <span class="selection-hint"></span>
+        </div>
+        <div class="component-card">
+          <div class="component-title"><h2>Monitor</h2><span>Opcjonalny</span></div>
+          <p>Wybierz ekran dopasowany do zastosowania i rozdzielczości.</p>
+          <select id="monitor" aria-label="Wybierz monitor"></select>
+          <span class="selection-hint"></span>
+        </div>
+        <div class="component-card full">
+          <div class="component-title"><h2>System operacyjny</h2><span>Opcjonalny</span></div>
+          <div class="windows-option">
+            <input id="windows" type="checkbox" checked>
+            <label for="windows"><strong>Windows 11 Home — 549 zł</strong><span>Przykładowa cena licencji; wybierz, jeśli chcesz doliczyć system.</span></label>
+          </div>
+        </div>
+      </section>
+
+      <aside class="summary" aria-label="Podsumowanie konfiguracji">
+        <span class="eyebrow">Na bieżąco</span>
+        <h2>Twój zestaw</h2>
+        <p class="summary-intro">Ceny w tym konfiguratorze są orientacyjne i służą do przygotowania przykładowej wyceny.</p>
+        <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+        <span class="progress-label" id="progress-label">0 z 8 wymaganych elementów</span>
+        <ul class="summary-list" id="summary-list" aria-live="polite">
+          <li class="summary-empty">Wybierz podzespoły, aby zbudować zestaw.</li>
+        </ul>
+        <div class="summary-total"><span>Szacunkowa suma</span><strong id="total">0 zł</strong></div>
+        <div class="summary-check" id="compatibility" role="status" aria-live="polite">Wybierz procesor, aby rozpocząć.</div>
+        <button class="button" id="send-config" type="button" disabled>Wyślij zestaw do wyceny <span aria-hidden="true">↗</span></button>
+        <p class="summary-note">Do sumy doliczany jest montaż i testy: 250 zł. Ostateczną kompatybilność, dostępność części i cenę potwierdzę przed zamówieniem.</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="builder-footer">
+    <div class="wrap"><a class="brand" href="index.html#start"><span class="brand-mark" aria-hidden="true">S</span>Składane z głową</a><span>Przykładowy katalog — nie jest to sklep ani aktualny stan magazynowy.</span></div>
+  </footer>
+
+  <script>
+    const catalog = {
+      cpu: [
+        { id: "ryzen-5600g", name: "AMD Ryzen 5 5600G · 6 rdzeni / 12 wątków", price: 499, socket: "AM4", memory: "DDR4", igpu: true, boxedCooler: true },
+        { id: "ryzen-7600", name: "AMD Ryzen 5 7600 · 6 rdzeni / 12 wątków", price: 899, socket: "AM5", memory: "DDR5", igpu: true, boxedCooler: true },
+        { id: "ryzen-9800x3d", name: "AMD Ryzen 7 9800X3D · 8 rdzeni / 16 wątków", price: 2499, socket: "AM5", memory: "DDR5", igpu: true, boxedCooler: false }
+      ],
+      motherboard: [
+        { id: "gigabyte-b550m", name: "Gigabyte B550M DS3H · mATX", price: 449, socket: "AM4", memory: "DDR4", size: "mATX" },
+        { id: "msi-b650m", name: "MSI PRO B650M-P · mATX", price: 599, socket: "AM5", memory: "DDR5", size: "mATX" },
+        { id: "msi-b650-tomahawk", name: "MSI MAG B650 TOMAHAWK WIFI · ATX", price: 999, socket: "AM5", memory: "DDR5", size: "ATX" }
+      ],
+      graphics: [
+        { id: "integrated", name: "Grafika zintegrowana w procesorze", price: 0, minPsu: 0, length: 0 },
+        { id: "rx-7600", name: "AMD Radeon RX 7600 · 8 GB", price: 1399, minPsu: 550, length: 250 },
+        { id: "rtx-5070", name: "NVIDIA GeForce RTX 5070 · 12 GB", price: 2899, minPsu: 650, length: 300 },
+        { id: "rtx-5080", name: "NVIDIA GeForce RTX 5080 · 16 GB", price: 5199, minPsu: 850, length: 340 }
+      ],
+      memory: [
+        { id: "ddr4-16", name: "16 GB DDR4 · 2 × 8 GB · 3200 MHz", price: 199, type: "DDR4" },
+        { id: "ddr4-32", name: "32 GB DDR4 · 2 × 16 GB · 3200 MHz", price: 329, type: "DDR4" },
+        { id: "ddr5-32", name: "32 GB DDR5 · 2 × 16 GB · 6000 MHz", price: 449, type: "DDR5" },
+        { id: "ddr5-64", name: "64 GB DDR5 · 2 × 32 GB · 6000 MHz", price: 899, type: "DDR5" }
+      ],
+      cooler: [
+        { id: "boxed", name: "Chłodzenie BOX · w zestawie z procesorem", price: 0, sockets: ["AM4", "AM5"] },
+        { id: "tower-basic", name: "Chłodzenie wieżowe · 120 mm", price: 149, sockets: ["AM4", "AM5"] },
+        { id: "tower-premium", name: "Wydajne chłodzenie wieżowe · 2 wentylatory", price: 299, sockets: ["AM4", "AM5"] },
+        { id: "aio-360", name: "Chłodzenie cieczą AIO · 360 mm", price: 599, sockets: ["AM4", "AM5"] }
+      ],
+      storage: [
+        { id: "nvme-1tb", name: "SSD NVMe · 1 TB", price: 279 },
+        { id: "nvme-2tb", name: "SSD NVMe · 2 TB", price: 499 },
+        { id: "nvme-4tb", name: "SSD NVMe · 4 TB", price: 999 }
+      ],
+      extraStorage: [
+        { id: "extra-none", name: "Bez dodatkowego dysku", price: 0 },
+        { id: "extra-hdd-2tb", name: "HDD · 2 TB", price: 299 },
+        { id: "extra-nvme-1tb", name: "Dodatkowy SSD NVMe · 1 TB", price: 279 },
+        { id: "extra-nvme-2tb", name: "Dodatkowy SSD NVMe · 2 TB", price: 499 }
+      ],
+      power: [
+        { id: "psu-550", name: "550 W · 80 PLUS Bronze", price: 299, wattage: 550 },
+        { id: "psu-650", name: "650 W · 80 PLUS Gold", price: 449, wattage: 650 },
+        { id: "psu-850", name: "850 W · 80 PLUS Gold", price: 649, wattage: 850 },
+        { id: "psu-1000", name: "1000 W · 80 PLUS Gold", price: 899, wattage: 1000 }
+      ],
+      case: [
+        { id: "case-matx", name: "Obudowa mATX · przewiewny front", price: 299, sizes: ["mATX"], maxGpu: 310 },
+        { id: "case-atx", name: "Obudowa ATX · przewiewny front", price: 449, sizes: ["mATX", "ATX"], maxGpu: 350 },
+        { id: "case-premium", name: "Obudowa ATX · przestronna, wyciszana", price: 699, sizes: ["mATX", "ATX"], maxGpu: 400 }
+      ],
+      monitor: [
+        { id: "monitor-none", name: "Bez monitora", price: 0 },
+        { id: "monitor-fhd", name: "24 cale · Full HD · 144 Hz", price: 599 },
+        { id: "monitor-qhd", name: "27 cali · 1440p · IPS · 165 Hz", price: 1199 },
+        { id: "monitor-4k", name: "32 cale · 4K · IPS · 60 Hz", price: 2299 }
+      ]
+    };
+
+    const requiredParts = ["cpu", "motherboard", "graphics", "memory", "cooler", "storage", "power", "case"];
+    const labels = {
+      cpu: "Procesor",
+      motherboard: "Płyta główna",
+      graphics: "Grafika",
+      memory: "Pamięć RAM",
+      cooler: "Chłodzenie",
+      storage: "Dysk główny",
+      extraStorage: "Dodatkowy dysk",
+      power: "Zasilacz",
+      case: "Obudowa",
+      monitor: "Monitor"
+    };
+    const productById = Object.create(null);
+    Object.keys(catalog).forEach((category) => {
+      catalog[category].forEach((product) => { productById[product.id] = product; });
+    });
+
+    function money(value) {
+      return new Intl.NumberFormat("pl-PL", { style: "currency", currency: "PLN", maximumFractionDigits: 0 }).format(value);
+    }
+
+    function populate(selectId, products, placeholder, selectedId) {
+      const select = document.querySelector(`#${selectId}`);
+      select.replaceChildren();
+      const emptyOption = document.createElement("option");
+      emptyOption.value = "";
+      emptyOption.textContent = placeholder;
+      select.append(emptyOption);
+      products.forEach((product) => {
+        const option = document.createElement("option");
+        option.value = product.id;
+        option.textContent = `${product.name} — ${money(product.price)}`;
+        select.append(option);
+      });
+      if (selectedId && products.some((product) => product.id === selectedId)) {
+        select.value = selectedId;
+      } else {
+        select.value = "";
+      }
+      select.disabled = products.length === 0;
+    }
+
+    function chosen(selectId) {
+      return productById[document.querySelector(`#${selectId}`).value] || null;
+    }
+
+    function updateProcessorDependencies() {
+      const cpu = chosen("cpu");
+      populate("motherboard", cpu ? catalog.motherboard.filter((board) => board.socket === cpu.socket) : [], "Najpierw wybierz procesor");
+      populate("graphics", cpu ? catalog.graphics.filter((gpu) => gpu.id !== "integrated" || cpu.igpu) : [], "Najpierw wybierz procesor", cpu && cpu.igpu ? "integrated" : "");
+      populate("cooler", cpu ? catalog.cooler.filter((cooler) => cooler.sockets.includes(cpu.socket) && (cooler.id !== "boxed" || cpu.boxedCooler)) : [], "Najpierw wybierz procesor", cpu && cpu.boxedCooler ? "boxed" : "");
+      populate("memory", [], "Najpierw wybierz płytę główną");
+      populate("case", [], "Najpierw wybierz płytę główną");
+      document.querySelector("#cpu-hint").textContent = cpu ? `${cpu.socket} · ${cpu.memory}${cpu.igpu ? " · grafika zintegrowana" : ""}` : "";
+      document.querySelector("#motherboard-hint").textContent = "";
+      document.querySelector("#memory-hint").textContent = "";
+      document.querySelector("#cooler-hint").textContent = cpu && cpu.boxedCooler ? "Chłodzenie BOX jest uwzględnione w cenie procesora." : "";
+      updateSummary();
+    }
+
+    function updateBoardDependencies() {
+      const board = chosen("motherboard");
+      populate("memory", board ? catalog.memory.filter((memory) => memory.type === board.memory) : [], "Najpierw wybierz płytę główną");
+      populate("case", board ? catalog.case.filter((pcCase) => pcCase.sizes.includes(board.size)) : [], "Najpierw wybierz płytę główną");
+      document.querySelector("#motherboard-hint").textContent = board ? `${board.socket} · ${board.memory} · format ${board.size}` : "";
+      updateSummary();
+    }
+
+    function updateSummary() {
+      const cpu = chosen("cpu");
+      const board = chosen("motherboard");
+      const gpu = chosen("graphics");
+      const ram = chosen("memory");
+      const cooler = chosen("cooler");
+      const drive = chosen("storage");
+      const extraDrive = chosen("extraStorage");
+      const power = chosen("power");
+      const pcCase = chosen("case");
+      const monitor = chosen("monitor");
+      const windows = document.querySelector("#windows").checked;
+      const requiredSelectionCount = requiredParts.filter((part) => chosen(part)).length;
+      const warnings = [];
+
+      if (cpu && board && cpu.socket !== board.socket) warnings.push("Procesor nie pasuje do gniazda płyty głównej.");
+      if (board && ram && board.memory !== ram.type) warnings.push("Pamięć RAM ma niezgodny typ.");
+      if (cpu && cooler && !cooler.sockets.includes(cpu.socket)) warnings.push("Chłodzenie nie pasuje do procesora.");
+      if (gpu && gpu.id === "integrated" && cpu && !cpu.igpu) warnings.push("Ten procesor wymaga dedykowanej karty graficznej.");
+      if (gpu && gpu.minPsu && power && power.wattage < gpu.minPsu) warnings.push(`Do wybranej karty zalecany jest zasilacz o mocy co najmniej ${gpu.minPsu} W.`);
+      if (gpu && gpu.length && pcCase && gpu.length > pcCase.maxGpu) warnings.push("Karta graficzna może nie zmieścić się w wybranej obudowie.");
+      if (board && pcCase && !pcCase.sizes.includes(board.size)) warnings.push("Płyta główna nie pasuje do wybranej obudowy.");
+
+      const list = document.querySelector("#summary-list");
+      list.replaceChildren();
+      const summaryParts = [
+        ["cpu", cpu],
+        ["motherboard", board],
+        ["graphics", gpu],
+        ["memory", ram],
+        ["cooler", cooler],
+        ["storage", drive],
+        ["extraStorage", extraDrive && extraDrive.id !== "extra-none" ? extraDrive : null],
+        ["power", power],
+        ["case", pcCase],
+        ["monitor", monitor && monitor.id !== "monitor-none" ? monitor : null]
+      ];
+      let total = 0;
+      summaryParts.forEach(([key, product]) => {
+        if (!product) return;
+        total += product.price;
+        const row = document.createElement("li");
+        const label = document.createElement("span");
+        const value = document.createElement("strong");
+        label.textContent = labels[key];
+        value.textContent = product.price ? money(product.price) : "W cenie";
+        row.append(label, value);
+        list.append(row);
+      });
+
+      if (cpu) {
+        total += 250;
+        const assemblyRow = document.createElement("li");
+        const assemblyLabel = document.createElement("span");
+        const assemblyPrice = document.createElement("strong");
+        assemblyLabel.textContent = "Montaż i testy";
+        assemblyPrice.textContent = money(250);
+        assemblyRow.append(assemblyLabel, assemblyPrice);
+        list.append(assemblyRow);
+        if (windows) {
+          total += 549;
+          const windowsRow = document.createElement("li");
+          const windowsLabel = document.createElement("span");
+          const windowsPrice = document.createElement("strong");
+          windowsLabel.textContent = "Windows 11 Home";
+          windowsPrice.textContent = money(549);
+          windowsRow.append(windowsLabel, windowsPrice);
+          list.append(windowsRow);
+        }
+      }
+
+      if (!list.children.length) {
+        const empty = document.createElement("li");
+        empty.className = "summary-empty";
+        empty.textContent = "Wybierz podzespoły, aby zbudować zestaw.";
+        list.append(empty);
+      }
+
+      document.querySelector("#total").textContent = money(total);
+      document.querySelector("#progress-bar").style.width = `${requiredSelectionCount / requiredParts.length * 100}%`;
+      document.querySelector("#progress-label").textContent = `${requiredSelectionCount} z ${requiredParts.length} wymaganych elementów`;
+
+      const check = document.querySelector("#compatibility");
+      check.classList.remove("good", "warning");
+      if (warnings.length) {
+        check.textContent = warnings.join(" ");
+        check.classList.add("warning");
+      } else if (requiredSelectionCount === requiredParts.length) {
+        check.textContent = "Wstępnie zgodne. Przed zamówieniem potwierdzę dokładną kompatybilność i dostępność.";
+        check.classList.add("good");
+      } else {
+        check.textContent = "Wybierz wymagane części, aby sprawdzić zgodność zestawu.";
+      }
+
+      document.querySelector("#send-config").disabled = requiredSelectionCount !== requiredParts.length || warnings.length > 0;
+      return { summaryParts, total, windows };
+    }
+
+    populate("cpu", catalog.cpu, "Wybierz procesor");
+    populate("motherboard", [], "Najpierw wybierz procesor");
+    populate("graphics", [], "Najpierw wybierz procesor");
+    populate("memory", [], "Najpierw wybierz płytę główną");
+    populate("cooler", [], "Najpierw wybierz procesor");
+    populate("storage", catalog.storage, "Wybierz dysk główny");
+    populate("extraStorage", catalog.extraStorage, "Wybierz dodatkowy dysk", "extra-none");
+    populate("power", catalog.power, "Wybierz zasilacz");
+    populate("case", [], "Najpierw wybierz płytę główną");
+    populate("monitor", catalog.monitor, "Wybierz monitor", "monitor-none");
+    updateSummary();
+
+    document.querySelector("#cpu").addEventListener("change", updateProcessorDependencies);
+    document.querySelector("#motherboard").addEventListener("change", updateBoardDependencies);
+    document.querySelectorAll(".component-card select").forEach((select) => {
+      if (select.id !== "cpu" && select.id !== "motherboard") {
+        select.addEventListener("change", updateSummary);
+      }
+    });
+    document.querySelector("#windows").addEventListener("change", updateSummary);
+
+    document.querySelector("#send-config").addEventListener("click", () => {
+      const current = updateSummary();
+      const lines = ["Proszę o wycenę własnej konfiguracji:"];
+      current.summaryParts.forEach(([key, product]) => {
+        if (product && !(key === "extraStorage" && product.id === "extra-none") && !(key === "monitor" && product.id === "monitor-none")) {
+          lines.push(`${labels[key]}: ${product.name}${product.price ? ` (${money(product.price)})` : " (w cenie)"}`);
+        }
+      });
+      lines.push("Montaż i testy: 250 zł");
+      lines.push(current.windows ? "Windows 11 Home: 549 zł" : "Windows 11 Home: nie dodawaj");
+      lines.push(`Szacunkowa suma: ${money(current.total)}.`);
+      lines.push("Ceny są orientacyjne; proszę o potwierdzenie dostępności i ostatecznej wyceny.");
+      const params = new URLSearchParams({ konfiguracja: lines.join("\n") });
+      window.location.href = `index.html?${params.toString()}#kontakt`;
+    });
+
+    const menuButton = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+    menuButton.addEventListener("click", () => {
+      const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "Otwórz menu" : "Zamknij menu");
+      navLinks.classList.toggle("open", !isOpen);
+    });
+    navLinks.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        navLinks.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Otwórz menu");
+      }
+    });
+  </script>
+</body>
+</html>

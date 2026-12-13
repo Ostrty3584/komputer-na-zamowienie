@@ -117,6 +117,12 @@
     .footer a:not(.brand):hover { color: var(--accent); }
 
     @media (max-width: 900px) {
+      .nav { min-height: 68px; gap: 16px; }
+      .nav > .button { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .nav-links { position: absolute; top: 68px; right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 8px 18px 14px; border-bottom: 1px solid var(--line); background: var(--bg); }
+      .nav-links.open { display: flex; flex-direction: column; }
+      .nav-links a { padding: 12px 0; }
       .build-grid { grid-template-columns: 1fr 1fr; }
       .build-card:last-child { grid-column: 1 / -1; }
       .included-grid { gap: 35px; }
@@ -167,6 +173,7 @@
       <div class="nav-links" id="nav-links">
         <a href="index.html#uslugi">Usługi</a>
         <a href="#zestawy" aria-current="page">Gotowe zestawy</a>
+        <a href="konfigurator.html">Konfigurator</a>
         <a href="index.html#proces">Jak działam</a>
         <a href="index.html#faq">FAQ</a>
       </div>

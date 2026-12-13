@@ -207,7 +207,23 @@
     @media (max-width: 900px) {
       .hero-grid { grid-template-columns: 1fr .8fr; gap: 28px; }
       .hero-art { min-height: 390px; }
-      .nav-links { gap: 18px; }
+      .nav { min-height: 68px; gap: 16px; }
+      .nav-links {
+        position: absolute;
+        top: 68px;
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 18px 14px;
+        border-bottom: 1px solid var(--line);
+        background: var(--bg);
+      }
+      .nav-links.open { display: flex; flex-direction: column; }
+      .nav-links a { padding: 12px 0; }
+      .nav .button { display: none; }
+      .menu-toggle { display: inline-flex; }
       .service-grid { grid-template-columns: repeat(2, 1fr); }
       .faq-grid { gap: 40px; }
       .contact-panel { gap: 38px; }
@@ -274,6 +290,7 @@
       <div class="nav-links" id="nav-links">
         <a href="#uslugi">Usługi</a>
         <a href="gotowe-komputery.html">Gotowe zestawy</a>
+        <a href="konfigurator.html">Konfigurator</a>
         <a href="#proces">Jak działam</a>
         <a href="#faq">FAQ</a>
       </div>
@@ -504,7 +521,12 @@
     };
     const selectedStation = new URLSearchParams(window.location.search).get("zestaw");
     const stationPreset = stationPresets[selectedStation];
-    if (stationPreset) {
+    const customConfiguration = new URLSearchParams(window.location.search).get("konfiguracja");
+    if (customConfiguration) {
+      const form = document.querySelector("#contact-form");
+      form.elements.purpose.value = "Inne zastosowanie";
+      form.elements.details.value = customConfiguration;
+    } else if (stationPreset) {
       const form = document.querySelector("#contact-form");
       form.elements.purpose.value = stationPreset.purpose;
       form.elements.details.value = stationPreset.details;
