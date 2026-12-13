@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 250">
+  <defs>
+    <linearGradient id="ssd" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#202722"/>
+      <stop offset=".5" stop-color="#879184"/>
+      <stop offset="1" stop-color="#202722"/>
+    </linearGradient>
+  </defs>
+  <path d="M103 169h66v10h-66z" fill="url(#ssd)" stroke="#a4afa0" stroke-width="1"/>
+  <rect x="109" y="171" width="15" height="5" rx="1" fill="#131813"/>
+  <rect x="127" y="171" width="18" height="5" rx="1" fill="#141914"/>
+  <rect x="148" y="171" width="14" height="5" rx="1" fill="#141914"/>
+  <circle cx="106" cy="174" r="1" fill="#d2c68b"/>
+  <path d="M169 172h4v4h-4z" fill="#d2c68b"/>
+  <path d="M104 180h64" stroke="#73d9db" stroke-width="1.2" opacity=".8"/>
+</svg>

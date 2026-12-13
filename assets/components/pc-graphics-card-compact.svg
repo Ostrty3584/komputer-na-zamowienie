@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 250">
+  <defs>
+    <linearGradient id="gpuBody" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#111612"/>
+      <stop offset=".48" stop-color="#414941"/>
+      <stop offset="1" stop-color="#131813"/>
+    </linearGradient>
+    <radialGradient id="gpuFan">
+      <stop stop-color="#657060"/>
+      <stop offset=".2" stop-color="#202620"/>
+      <stop offset=".76" stop-color="#101410"/>
+      <stop offset=".9" stop-color="#788477"/>
+      <stop offset="1" stop-color="#101310"/>
+    </radialGradient>
+  </defs>
+  <path d="M92 135h66v26H92z" fill="url(#gpuBody)" stroke="#9ca897" stroke-width="1.3"/>
+  <path d="M96 138h58v19H96z" fill="#141914" stroke="#667165" stroke-width=".8"/>
+  <path d="M97 160v6h4v-6m49 0v6h4v-6" fill="#c6ba80"/>
+  <g transform="translate(113 147)">
+    <circle r="9" fill="url(#gpuFan)" stroke="#8a9686"/>
+    <path d="M0-6q4-1 3 2L1 0q4 1 3 4L0 2q-1 4-4 3l2-5q-5-1-3-4l5 2z" fill="#8d9a8c" opacity=".8"/>
+    <circle r="2" fill="#c7f36b"/>
+  </g>
+  <g transform="translate(140 147)">
+    <circle r="9" fill="url(#gpuFan)" stroke="#8a9686"/>
+    <path d="M0-6q4-1 3 2L1 0q4 1 3 4L0 2q-1 4-4 3l2-5q-5-1-3-4l5 2z" fill="#8d9a8c" opacity=".8"/>
+    <circle r="2" fill="#73d9db"/>
+  </g>
+  <path d="M95 139h3m-3 4h3m-3 4h3" stroke="#d7ddcf" stroke-width=".7"/>
+</svg>

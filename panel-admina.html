@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11130f">
+  <meta name="description" content="Panel administratora — zarządzanie klientami i zgłoszeniami.">
+  <title>Panel administratora — Składane z głową</title>
+  <link rel="stylesheet" href="css/panel.css">
+  <script src="js/panel-admina.js" defer></script>
+</head>
+<body>
+  <header class="panel-header">
+    <div class="panel-nav wrap">
+      <a class="brand" href="index.html#start">Składane z głową</a>
+      <div class="panel-nav-actions">
+        <a class="back-link" href="index.html">Strona główna</a>
+        <button class="button button-secondary" id="logout-button" type="button">Wyloguj</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="panel-main wrap">
+    <section class="panel-intro">
+      <span class="eyebrow">Panel administratora</span>
+      <h1>Obsługa <span>zgłoszeń.</span></h1>
+      <p>Zalogowano jako <strong id="admin-email"></strong></p>
+    </section>
+
+    <p class="panel-status" id="admin-status" role="status" aria-live="polite"></p>
+
+    <section class="stats-grid" aria-label="Podsumowanie">
+      <article class="stat-card">
+        <span>Klienci</span>
+        <strong id="client-count">0</strong>
+      </article>
+      <article class="stat-card">
+        <span>Zgłoszenia</span>
+        <strong id="request-count">0</strong>
+      </article>
+    </section>
+
+    <section class="panel-card" aria-labelledby="admin-components-heading">
+      <div class="section-heading">
+        <div>
+          <span class="card-kicker">Konfigurator komputera</span>
+          <h2 id="admin-components-heading">Podzespoły potrzebne do komputera</h2>
+        </div>
+      </div>
+      <p class="catalog-intro">Lista elementów wymaganych i opcjonalnych przy składaniu własnego zestawu.</p>
+      <div class="catalog-grid" id="component-overview">
+        <p class="empty-state">Ładowanie podzespołów…</p>
+      </div>
+    </section>
+
+    <section class="panel-card" aria-labelledby="admin-builds-heading">
+      <div class="section-heading">
+        <div>
+          <span class="card-kicker">Gotowe konfiguracje</span>
+          <h2 id="admin-builds-heading">Wszystkie gotowe zestawy</h2>
+        </div>
+        <button class="button button-secondary" id="refresh-catalog" type="button">Odśwież katalog</button>
+      </div>
+      <p class="catalog-intro">Specyfikacje są pobierane z oferty gotowych komputerów, więc panel pokazuje te same zestawy co strona dla klientów.</p>
+      <p class="panel-status" id="catalog-status" role="status" aria-live="polite">Ładowanie katalogu…</p>
+      <div class="catalog-grid ready-build-grid" id="ready-builds"></div>
+    </section>
+
+    <section class="panel-card table-card" aria-labelledby="admin-requests-heading">
+      <div class="section-heading">
+        <div>
+          <span class="card-kicker">Oddzielne karty klientów</span>
+          <h2 id="admin-requests-heading">Klienci i ich konfiguracje</h2>
+        </div>
+        <button class="button button-secondary" id="refresh-admin" type="button">Odśwież dane</button>
+      </div>
+      <p class="catalog-intro">Każdy klient ma osobną kartę. Zamówienia i wybrane podzespoły są pokazane oddzielnie, według kategorii.</p>
+      <div class="client-order-list" id="requests-list" aria-live="polite">
+        <p class="empty-state">Ładowanie zgłoszeń…</p>
+      </div>
+    </section>
+
+    <section class="panel-card table-card" aria-labelledby="admin-clients-heading">
+      <div class="section-heading">
+        <div>
+          <span class="card-kicker">Konta zarejestrowane w serwisie</span>
+          <h2 id="admin-clients-heading">Klienci</h2>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Imię</th>
+              <th>E-mail</th>
+              <th>Data rejestracji</th>
+              <th>Liczba zgłoszeń</th>
+            </tr>
+          </thead>
+          <tbody id="clients-table">
+            <tr><td colspan="4" class="empty-state">Ładowanie klientów…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

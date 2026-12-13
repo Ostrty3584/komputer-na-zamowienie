@@ -1,0 +1,243 @@
+const statusLabels = {
+  new: "Nowe",
+  reviewing: "W trakcie analizy",
+  quoted: "Wycena przygotowana",
+  in_progress: "W realizacji",
+  completed: "Zakończone",
+  cancelled: "Anulowane"
+};
+
+const clientStatus = document.querySelector("#client-status");
+const requestList = document.querySelector("#request-list");
+const paymentMethodLabels = {
+  bank_transfer: "Przelew tradycyjny",
+  blik: "BLIK (przykładowo)",
+  card: "Karta płatnicza (przykładowo)",
+  cash_on_delivery: "Płatność za pobraniem (przykładowo)"
+};
+const shippingMethodLabels = {
+  courier: "Kurier — 25 zł (przykładowa cena)",
+  parcel_locker: "Paczkomat — 15 zł (przykładowa cena)",
+  personal_pickup: "Odbiór osobisty — 0 zł"
+};
+
+function incomingOrderParams() {
+  const query = new URLSearchParams(window.location.search);
+  const configuration = query.get("konfiguracja");
+  if (configuration && configuration.length <= 4000) {
+    return new URLSearchParams({ konfiguracja: configuration });
+  }
+
+  const readySet = query.get("zestaw");
+  if (readySet && /^[A-Za-z0-9-]{1,40}$/.test(readySet)) {
+    return new URLSearchParams({ zestaw: readySet });
+  }
+  return new URLSearchParams();
+}
+
+function redirectToLogin() {
+  const query = incomingOrderParams().toString();
+  window.location.replace(`logowanie.html${query ? `?${query}` : ""}`);
+}
+
+async function loadReadySet(readySet) {
+  const response = await fetch("gotowe-komputery.html", { credentials: "same-origin" });
+  if (!response.ok) throw new Error("Nie udało się wczytać specyfikacji gotowego zestawu.");
+  const source = new DOMParser().parseFromString(await response.text(), "text/html");
+  const readyPageUrl = new URL("gotowe-komputery.html", window.location.href);
+  const orderLink = Array.from(source.querySelectorAll("a[href]")).find((link) => {
+    try {
+      return new URL(link.getAttribute("href"), readyPageUrl).searchParams.get("zestaw") === readySet;
+    } catch {
+      return false;
+    }
+  });
+  const build = orderLink?.closest(".gaming-option") || orderLink?.closest("#start-specs-panel");
+  const name = build?.querySelector("h4, h3");
+  if (!build || !name) throw new Error("Nie znaleziono wybranego gotowego zestawu.");
+
+  const description = build.querySelector("p")?.textContent.trim();
+  const components = Array.from(build.querySelectorAll(".spec-list li"), (item) => `- ${item.textContent.trim()}`);
+  const system = build.querySelector(".spec-os")?.textContent.trim();
+  const price = build.querySelector(".spec-budget strong")?.textContent.trim()
+    || orderLink.textContent.replace(/^\s*Wybieram za\s*/, "").replace(/\s*↗\s*$/, "").trim();
+  const details = [
+    `Gotowy zestaw: ${name.textContent.trim()}`,
+    description,
+    "Podzespoły:",
+    ...components,
+    system,
+    `Cena orientacyjna: ${price}`,
+    "Proszę o potwierdzenie dostępności i ostatecznej ceny."
+  ].filter(Boolean).join("\n");
+  return { title: `Gotowy zestaw: ${name.textContent.trim()}`, details, budget: price };
+}
+
+async function prefillIncomingOrder() {
+  const query = incomingOrderParams();
+  const configuration = query.get("konfiguracja");
+  const readySet = query.get("zestaw");
+  if (!configuration && !readySet) return;
+
+  try {
+    const order = configuration
+      ? { title: "Własny zestaw komputerowy", details: configuration, budget: "" }
+      : await loadReadySet(readySet);
+    document.querySelector("#request-title").value = order.title;
+    document.querySelector("#request-budget").value = order.budget;
+    document.querySelector("#request-details").value = order.details;
+    showClientStatus("Specyfikacja została dodana. Wybierz przykładową płatność i dostawę przed wysłaniem zgłoszenia.", "success");
+  } catch (error) {
+    showClientStatus(error.message, "error");
+  }
+}
+
+async function clientApi(url, options = {}) {
+  let response;
+  try {
+    response = await fetch(url, {
+      credentials: "same-origin",
+      ...options,
+      headers: { ...(options.headers || {}), ...(options.body ? { "Content-Type": "application/json" } : {}) }
+    });
+  } catch {
+    throw new Error("Nie można połączyć się z serwerem. Sprawdź, czy działa polecenie „npm start”.");
+  }
+
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const error = new Error(result.error || "Wystąpił błąd.");
+    error.status = response.status;
+    throw error;
+  }
+  return result;
+}
+
+function showClientStatus(message, type = "") {
+  clientStatus.textContent = message;
+  clientStatus.classList.toggle("error", type === "error");
+  clientStatus.classList.toggle("success", type === "success");
+}
+
+function displayDate(timestamp) {
+  return new Intl.DateTimeFormat("pl-PL", { dateStyle: "medium", timeStyle: "short" }).format(new Date(timestamp));
+}
+
+function renderRequests(requests) {
+  requestList.replaceChildren();
+  if (!requests.length) {
+    const empty = document.createElement("p");
+    empty.className = "empty-state";
+    empty.textContent = "Nie masz jeszcze zgłoszeń. Wyślij pierwsze przez formularz.";
+    requestList.append(empty);
+    return;
+  }
+
+  requests.forEach((request) => {
+    const card = document.createElement("article");
+    card.className = "request-item";
+
+    const head = document.createElement("div");
+    head.className = "request-item-head";
+    const title = document.createElement("h3");
+    title.textContent = request.title;
+    const badge = document.createElement("span");
+    badge.className = "status-badge";
+    badge.textContent = statusLabels[request.status] || "Nieznany status";
+    head.append(title, badge);
+
+    const details = document.createElement("p");
+    details.textContent = request.details;
+    const meta = document.createElement("div");
+    meta.className = "request-meta";
+    const metaParts = [displayDate(request.created_at)];
+    if (request.budget) metaParts.push(`Budżet: ${request.budget}`);
+    if (paymentMethodLabels[request.payment_method]) {
+      metaParts.push(`Płatność: ${paymentMethodLabels[request.payment_method]}`);
+    }
+    if (shippingMethodLabels[request.shipping_method]) {
+      metaParts.push(`Dostawa: ${shippingMethodLabels[request.shipping_method]}`);
+    }
+    meta.textContent = metaParts.join(" · ");
+    card.append(head, details, meta);
+    requestList.append(card);
+  });
+}
+
+async function loadRequests() {
+  requestList.replaceChildren();
+  const loading = document.createElement("p");
+  loading.className = "empty-state";
+  loading.textContent = "Ładowanie zgłoszeń…";
+  requestList.append(loading);
+
+  try {
+    const result = await clientApi("/api/client/requests");
+    renderRequests(result.requests);
+  } catch (error) {
+    if (error.status === 401) {
+      redirectToLogin();
+      return;
+    }
+    showClientStatus(error.message, "error");
+    requestList.replaceChildren();
+  }
+}
+
+async function initializeClientPanel() {
+  try {
+    const result = await clientApi("/api/auth/me");
+    if (result.user.role !== "client") {
+      window.location.replace(result.user.role === "admin" ? "panel-admina.html" : "logowanie.html");
+      return;
+    }
+    document.querySelector("#client-name").textContent = result.user.name;
+    document.querySelector("#client-email").textContent = result.user.email;
+    await prefillIncomingOrder();
+    await loadRequests();
+  } catch (error) {
+    if (error.status === 401) {
+      redirectToLogin();
+      return;
+    }
+    showClientStatus(error.message, "error");
+  }
+}
+
+document.querySelector("#request-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  showClientStatus("");
+  const form = event.currentTarget;
+  const button = form.querySelector('button[type="submit"]');
+  const data = Object.fromEntries(new FormData(form).entries());
+  button.disabled = true;
+
+  try {
+    await clientApi("/api/client/requests", { method: "POST", body: JSON.stringify(data) });
+    window.history.replaceState(null, "", window.location.pathname);
+    form.reset();
+    showClientStatus("Zgłoszenie zostało zapisane. Administrator zobaczy podzespoły oraz wybrane opcje płatności i dostawy.", "success");
+    await loadRequests();
+  } catch (error) {
+    if (error.status === 401) {
+      redirectToLogin();
+      return;
+    }
+    showClientStatus(error.message, "error");
+  } finally {
+    button.disabled = false;
+  }
+});
+
+document.querySelector("#refresh-requests").addEventListener("click", loadRequests);
+document.querySelector("#logout-button").addEventListener("click", async () => {
+  try {
+    await clientApi("/api/auth/logout", { method: "POST", body: "{}" });
+  } catch (error) {
+    showClientStatus(error.message, "error");
+  } finally {
+    window.location.replace("logowanie.html");
+  }
+});
+
+initializeClientPanel();
