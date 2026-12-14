@@ -14,6 +14,9 @@ Wymagany jest Node.js 24 lub nowszy.
    - `DATABASE_URL` — serwerowy connection string PostgreSQL z Supabase;
    - `SUPABASE_URL` i `SUPABASE_PUBLISHABLE_KEY` — dane API z **Project Settings → API**. Jeśli projekt udostępnia tylko starszy klucz `anon`, wpisz go w `SUPABASE_ANON_KEY`;
    - `SUPABASE_SERVICE_ROLE_KEY` — wyłącznie do jednorazowego tworzenia administratora.
+   - `PUBLIC_COMPANY_NAME`, `PUBLIC_ADDRESS`, `PUBLIC_EMAIL`, `PUBLIC_PHONE` — dane publiczne firmy i kontaktu.
+   - `APP_ORIGIN` — pełna domena publikacji z protokołem HTTPS.
+   - `HOST`, `PORT`, `LOG_FILE` — adres serwera i opcjonalna ścieżka do pliku logów.
 
    Nie umieszczaj connection stringu ani klucza service role w kodzie przeglądarki, repozytorium ani publicznie dostępnych plikach.
 4. W folderze projektu uruchom:
@@ -28,6 +31,16 @@ Otwórz `http://127.0.0.1:3000`. Nie otwieraj stron przez dwuklik — logowanie 
 ## Pierwsze konto administratora
 
 Uruchom `npm.cmd run create-admin`. Polecenie poprosi o imię, e-mail i hasło; hasło nie będzie wyświetlane. Konto administratora również musi potwierdzić e-mail kodem. Rejestracja na stronie zawsze tworzy konto klienta.
+
+## Publikacja i HTTPS
+
+Serwer Node.js nie uruchamia certyfikatu HTTPS samodzielnie. Wdrożenie na hostingu Node/VPS należy skonfigurować przez reverse proxy (Nginx lub Caddy) i dostawcę domeny. Obecnie `APP_ORIGIN` jest ustawiony na domenę Vercel, ale backend Node.js musi być uruchomiony na serwerze obsługującym Node i zmienne środowiskowe.
+
+Domenę z HTTPS należy potwierdzić również jako dopuszczone żródło w ustawieniach Supabase Auth.
+
+## Zdjęcia realizacji
+
+Zdjęcia używane na stronie są poglądowe, dopóki nie zostaną zastąpione własnymi zdjęciami zmontowanych komputerów. Dodaj własne pliki do `assets/`, a następnie podmień adresy `images.unsplash.com` w stronach.
 
 ## Panele i zgłoszenia
 

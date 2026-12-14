@@ -10,13 +10,13 @@ const availableStatuses = Object.entries(statusLabels);
 const adminStatus = document.querySelector("#admin-status");
 const paymentMethodLabels = {
   bank_transfer: "Przelew tradycyjny",
-  blik: "BLIK (przykładowo)",
-  card: "Karta płatnicza (przykładowo)",
-  cash_on_delivery: "Płatność za pobraniem (przykładowo)"
+  blik: "BLIK",
+  card: "Karta płatnicza",
+  cash_on_delivery: "Płatność za pobraniem"
 };
 const shippingMethodLabels = {
-  courier: "Kurier — 25 zł (przykładowa cena)",
-  parcel_locker: "Paczkomat — 15 zł (przykładowa cena)",
+  courier: "Kurier — 25 zł",
+  parcel_locker: "Paczkomat — 25 zł",
   personal_pickup: "Odbiór osobisty — 0 zł"
 };
 const componentCategoryLabels = new Map([
@@ -41,8 +41,9 @@ const componentCategoryLabels = new Map([
   ["system operacyjny", "System operacyjny"],
   ["windows 11 home", "System operacyjny"],
   ["montaż i testy", "Montaż i testy"],
-  ["cena orientacyjna", "Szacunkowa wycena"],
-  ["szacunkowa suma", "Szacunkowa wycena"]
+  ["cena zestawu", "Cena zestawu"],
+  ["cena orientacyjna", "Cena zestawu"],
+  ["szacunkowa suma", "Suma konfiguracji"]
 ]);
 
 async function adminApi(url, options = {}) {
@@ -387,7 +388,10 @@ function renderRequests(requests) {
       header.className = "admin-order-head";
       const title = document.createElement("h4");
       title.textContent = request.title;
-      header.append(title);
+      const number = document.createElement("span");
+      number.className = "admin-order-number";
+      number.textContent = request.request_number ? `Nr: ${request.request_number}` : `Nr: ZN-${request.id}`;
+      header.append(title, number);
 
       const statusControl = document.createElement("label");
       statusControl.className = "admin-order-status";
@@ -439,6 +443,22 @@ function renderRequests(requests) {
         const shipping = document.createElement("span");
         shipping.textContent = `Dostawa: ${shippingMethodLabels[request.shipping_method]}`;
         meta.append(shipping);
+      }
+      if (request.estimated_total) {
+        const total = document.createElement("span");
+        total.textContent = `Pełna suma: ${new Intl.NumberFormat("pl-PL", { style: "currency", currency: "PLN", maximumFractionDigits: 0 }).format(Number(request.estimated_total))}`;
+        meta.append(total);
+      }
+      const history = Array.isArray(request.status_history) ? request.status_history : [];
+      if (history.length) {
+        const timeline = document.createElement("div");
+        timeline.className = "admin-order-history";
+        history.forEach((entry) => {
+          const item = document.createElement("span");
+          item.textContent = `${displayDate(entry.at)} — ${statusLabels[entry.status] || entry.status}`;
+          timeline.append(item);
+        });
+        meta.append(timeline);
       }
 
       const detailContainer = document.createElement("div");
@@ -529,3 +549,5 @@ document.querySelector("#logout-button").addEventListener("click", async () => {
 });
 
 initializeAdminPanel();
+
+export {}

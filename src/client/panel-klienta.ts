@@ -11,13 +11,13 @@ const clientStatus = document.querySelector("#client-status");
 const requestList = document.querySelector("#request-list");
 const paymentMethodLabels = {
   bank_transfer: "Przelew tradycyjny",
-  blik: "BLIK (przykładowo)",
-  card: "Karta płatnicza (przykładowo)",
-  cash_on_delivery: "Płatność za pobraniem (przykładowo)"
+  blik: "BLIK",
+  card: "Karta płatnicza",
+  cash_on_delivery: "Płatność za pobraniem"
 };
 const shippingMethodLabels = {
-  courier: "Kurier — 25 zł (przykładowa cena)",
-  parcel_locker: "Paczkomat — 15 zł (przykładowa cena)",
+  courier: "Kurier — 25 zł",
+  parcel_locker: "Paczkomat — 25 zł",
   personal_pickup: "Odbiór osobisty — 0 zł"
 };
 
@@ -67,7 +67,7 @@ async function loadReadySet(readySet) {
     "Podzespoły:",
     ...components,
     system,
-    `Cena orientacyjna: ${price}`,
+    `Cena zestawu: ${price}`,
     "Proszę o potwierdzenie dostępności i ostatecznej ceny."
   ].filter(Boolean).join("\n");
   return { title: `Gotowy zestaw: ${name.textContent.trim()}`, details, budget: price };
@@ -86,7 +86,7 @@ async function prefillIncomingOrder() {
     document.querySelector("#request-title").value = order.title;
     document.querySelector("#request-budget").value = order.budget;
     document.querySelector("#request-details").value = order.details;
-    showClientStatus("Specyfikacja została dodana. Wybierz przykładową płatność i dostawę przed wysłaniem zgłoszenia.", "success");
+    showClientStatus("Specyfikacja została dodana. Wybierz preferencje płatności i dostawy przed wysłaniem zgłoszenia.", "success");
   } catch (error) {
     showClientStatus(error.message, "error");
   }
@@ -141,10 +141,12 @@ function renderRequests(requests) {
     head.className = "request-item-head";
     const title = document.createElement("h3");
     title.textContent = request.title;
+    const number = document.createElement("small");
+    number.textContent = request.request_number ? `Nr: ${request.request_number}` : `Nr: ZN-${request.id}`;
     const badge = document.createElement("span");
     badge.className = "status-badge";
     badge.textContent = statusLabels[request.status] || "Nieznany status";
-    head.append(title, badge);
+    head.append(title, number, badge);
 
     const details = document.createElement("p");
     details.textContent = request.details;
@@ -160,6 +162,23 @@ function renderRequests(requests) {
     }
     meta.textContent = metaParts.join(" · ");
     card.append(head, details, meta);
+    if (request.estimated_total) {
+      const total = document.createElement("p");
+      total.className = "request-total";
+      total.textContent = `Pełna suma: ${new Intl.NumberFormat("pl-PL", { style: "currency", currency: "PLN", maximumFractionDigits: 0 }).format(Number(request.estimated_total))}`;
+      card.append(total);
+    }
+    const history = Array.isArray(request.status_history) ? request.status_history : [];
+    if (history.length) {
+      const timeline = document.createElement("div");
+      timeline.className = "request-history";
+      history.forEach((entry) => {
+        const item = document.createElement("span");
+        item.textContent = `${displayDate(entry.at)} — ${statusLabels[entry.status] || entry.status}`;
+        timeline.append(item);
+      });
+      card.append(timeline);
+    }
     requestList.append(card);
   });
 }
@@ -209,7 +228,19 @@ document.querySelector("#request-form").addEventListener("submit", async (event)
   showClientStatus("");
   const form = event.currentTarget;
   const button = form.querySelector('button[type="submit"]');
+  if (!form.checkValidity()) {
+    form.reportValidity();
+    showClientStatus("Uzupełnij wszystkie wymagane pola poprawnie.", "error");
+    return;
+  }
   const data = Object.fromEntries(new FormData(form).entries());
+  data.title = String(data.title).trim();
+  data.budget = String(data.budget).trim();
+  data.details = String(data.details).trim();
+  if (String(data.title).length < 3 || String(data.details).length < 10) {
+    showClientStatus("Temat musi mieć co najmniej 3 znaki, a szczegóły 10 znaków.", "error");
+    return;
+  }
   button.disabled = true;
 
   try {
@@ -241,3 +272,5 @@ document.querySelector("#logout-button").addEventListener("click", async () => {
 });
 
 initializeClientPanel();
+
+export {}

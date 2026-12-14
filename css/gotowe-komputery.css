@@ -56,6 +56,9 @@
     .build-features li::before { color: var(--accent); content: "✓"; }
     .build-price { margin-top: auto; margin-bottom: 16px; color: var(--text); font-size: .85rem; font-weight: 650; }
     .build-card .button { width: 100%; }
+    .setup-package { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+    .setup-package span { padding: 14px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--muted); font-size: .78rem; }
+    .setup-package strong { color: var(--text); }
     .build-note { max-width: 780px; margin: 23px 0 0; color: var(--muted); font-size: .82rem; }
     .spec-panel { display: grid; grid-template-columns: .9fr 1.1fr; overflow: hidden; margin-top: 40px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
     .spec-panel[hidden] { display: none; }
@@ -89,7 +92,59 @@
     .gaming-option .spec-list strong { display: inline; margin-right: 5px; font-size: .78rem; }
     .gaming-option .spec-os { margin: auto 0 14px; font-size: .78rem; }
     .gaming-option .button { width: 100%; }
+    .part-price { float: right; margin-left: 8px; color: var(--accent); font-weight: 750; white-space: nowrap; }
+    .spec-price-summary { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 11px 13px; margin: 0 0 14px; border: 1px solid var(--line); border-radius: 6px; background: rgba(199,243,107,.04); }
+    .spec-price-summary strong { color: var(--accent); }
+    .popular-builds { padding: 70px 0; border-top: 1px solid var(--line); background: #171914; }
+    .popular-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .benchmark-section, .reviews-section, .faq-section { padding: 70px 0; border-top: 1px solid var(--line); }
+    .benchmark-section { background: #171914; }
+    .benchmark-grid, .audience-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .benchmark-card, .audience-grid article { padding: 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+    .benchmark-card strong, .audience-grid span { color: var(--accent); }
+    .benchmark-card p, .audience-grid p { margin: 8px 0 0; color: var(--muted); font-size: .82rem; }
+    .benchmark-status { margin-top: 14px; padding: 18px; border: 1px solid rgba(199,243,107,.28); border-radius: 8px; background: rgba(199,243,107,.05); }
+    .benchmark-status p { margin: 8px 0 0; color: var(--muted); font-size: .82rem; }
+    .benchmark-status strong { color: var(--text); }
+    .audience-section { padding: 70px 0; border-top: 1px solid var(--line); }
+    .audience-grid h3 { margin: 8px 0; font-size: 1.25rem; }
+    .reviews-empty { max-width: 620px; padding: 28px; border: 1px dashed var(--line); border-radius: 9px; text-align: center; }
+    .reviews-empty > span { display: block; margin-bottom: 8px; color: var(--accent); font-size: 1.4rem; }
+    .reviews-empty strong { display: block; }
+    .reviews-empty p { margin: 8px 0 0; color: var(--muted); font-size: .82rem; }
+    .faq-list { display: grid; gap: 10px; }
+    .faq-list details { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+    .faq-list summary { padding: 17px 20px; cursor: pointer; font-weight: 700; }
+    .faq-list details p { padding: 0 20px 17px; margin: 0; color: var(--muted); font-size: .86rem; }
+    .availability-section { padding: 55px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: rgba(199,243,107,.05); }
+    .availability-grid { display: grid; grid-template-columns: .8fr 1.2fr; align-items: start; gap: 55px; }
+    .availability-grid p { margin: 0 0 8px; color: var(--muted); font-size: .86rem; }
+    .availability-grid p strong { color: var(--text); }
+    .availability-note { margin-top: 12px !important; padding-top: 12px; border-top: 1px solid var(--line); }
+    .popular-card { display: flex; flex-direction: column; padding: 24px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
+    .popular-card.featured { border-color: rgba(199,243,107,.55); box-shadow: inset 0 3px var(--accent); }
+    .popular-card p { min-height: 52px; color: var(--muted); font-size: .86rem; }
+    .popular-card > strong { margin: 4px 0 16px; color: var(--accent); font-size: 1.25rem; }
+    .popular-card .button { width: 100%; margin-top: auto; }
+    .build-gallery { padding: 70px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .gallery-grid { display: grid; grid-template-columns: 1.35fr .65fr; grid-template-rows: repeat(2, 220px); gap: 14px; }
+    .gallery-item { position: relative; overflow: hidden; margin: 0; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
+    .gallery-main { grid-row: 1 / -1; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+    .gallery-item img, .gaming-photo img, .spec-photo img { opacity: 0; transition: opacity .35s ease; }
+    .gallery-item img.loaded, .gaming-photo img.loaded, .spec-photo img.loaded { opacity: 1; }
+    .gallery-item img.image-error, .gaming-photo img.image-error, .spec-photo img.image-error { opacity: .25; }
+    .gallery-item figcaption { position: absolute; right: 12px; bottom: 12px; left: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 11px; border-radius: 5px; background: rgba(17,19,15,.88); color: var(--text); font-size: .76rem; }
+    .gallery-item figcaption span { color: var(--muted); font-size: .64rem; }
     .included { padding: 70px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #171914; }
+    .catalog-date { color: var(--muted); font-size: .78rem; margin-top: 10px; }
+    .warranty-section { padding: 70px 0; border-bottom: 1px solid var(--line); background: var(--surface); }
+    .warranty-grid { display: grid; grid-template-columns: .75fr 1.25fr; gap: 55px; }
+    .warranty-grid h2 { font-size: clamp(2rem, 4vw, 3rem); }
+    .warranty-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .warranty-list article { padding: 18px; border: 1px solid var(--line); border-radius: 7px; background: var(--bg); }
+    .warranty-list strong { color: var(--text); }
+    .warranty-list p { margin: 7px 0 0; color: var(--muted); font-size: .82rem; }
     .included-grid { display: grid; grid-template-columns: .8fr 1.2fr; align-items: start; gap: 65px; }
     .included-grid h2 { margin-top: 15px; }
     .included-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -117,10 +172,17 @@
       .build-grid { grid-template-columns: 1fr 1fr; }
       .build-card:last-child { grid-column: 1 / -1; }
       .included-grid { gap: 35px; }
+      .warranty-grid { grid-template-columns: 1fr; gap: 25px; }
       .spec-panel { grid-template-columns: 1fr; }
       .spec-photo { min-height: 320px; }
       .gaming-options { grid-template-columns: 1fr 1fr; }
       .gaming-option:last-child { grid-column: 1 / -1; }
+      .popular-grid { grid-template-columns: 1fr 1fr; }
+      .popular-card:last-child { grid-column: 1 / -1; }
+      .setup-package { grid-template-columns: 1fr; }
+      .benchmark-grid, .audience-grid { grid-template-columns: 1fr 1fr; }
+      .benchmark-card:last-child, .audience-grid article:last-child { grid-column: 1 / -1; }
+      .availability-grid { grid-template-columns: 1fr; gap: 20px; }
     }
     @media (max-width: 760px) {
       .wrap { width: min(100% - 36px, 520px); }
@@ -140,9 +202,16 @@
       .spec-photo { min-height: 260px; }
       .gaming-options { grid-template-columns: 1fr; }
       .gaming-option:last-child { grid-column: auto; }
+      .popular-grid { grid-template-columns: 1fr; }
+      .popular-card:last-child { grid-column: auto; }
+      .benchmark-grid, .audience-grid { grid-template-columns: 1fr; }
+      .benchmark-card:last-child, .audience-grid article:last-child { grid-column: auto; }
+      .gallery-grid { grid-template-columns: 1fr; grid-template-rows: 280px 220px 220px; }
+      .gallery-main { grid-row: auto; }
       .gaming-option > p { min-height: auto; }
       .included-grid { grid-template-columns: 1fr; gap: 22px; }
       .included-list { grid-template-columns: 1fr 1fr; }
+      .warranty-list { grid-template-columns: 1fr; }
       .steps { grid-template-columns: 1fr; }
       .contact-cta { align-items: flex-start; flex-direction: column; }
       .footer-inner { flex-wrap: wrap; }

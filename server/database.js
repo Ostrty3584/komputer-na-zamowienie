@@ -22,6 +22,9 @@ async function initializeDatabase() {
   await pool.query("SELECT token_hash FROM public.site_sessions LIMIT 0");
   await pool.query("SELECT id FROM public.site_requests LIMIT 0");
   await pool.query("SELECT payment_method, shipping_method FROM public.site_requests LIMIT 0");
+  await pool.query("ALTER TABLE public.site_requests ADD COLUMN IF NOT EXISTS request_number TEXT");
+  await pool.query("ALTER TABLE public.site_requests ADD COLUMN IF NOT EXISTS estimated_total NUMERIC");
+  await pool.query("ALTER TABLE public.site_requests ADD COLUMN IF NOT EXISTS status_history JSONB NOT NULL DEFAULT '[]'::jsonb");
   await pool.query("DELETE FROM public.site_sessions WHERE expires_at <= $1", [Date.now()]);
 }
 
@@ -92,7 +95,8 @@ function withNumericDates(row) {
 
 async function listClientRequests(userId) {
   const result = await pool.query(`
-    SELECT id, title, details, budget, payment_method, shipping_method, status, created_at, updated_at
+    SELECT id, request_number, estimated_total, status_history,
+           title, details, budget, payment_method, shipping_method, status, created_at, updated_at
     FROM public.site_requests
     WHERE user_id = $1
     ORDER BY created_at DESC
@@ -101,20 +105,26 @@ async function listClientRequests(userId) {
   return result.rows.map(withNumericDates);
 }
 
-async function addClientRequest({ userId, title, details, budget, paymentMethod, shippingMethod }) {
+async function addClientRequest({ userId, title, details, budget, paymentMethod, shippingMethod, estimatedTotal }) {
   const now = Date.now();
+  const requestNumber = `ZN-${new Intl.NumberFormat("pl-PL", { useGrouping: false }).format(now).slice(-8)}-${Math.floor(Math.random() * 900 + 100)}`;
+  const history = [{ status: "new", at: now, note: "Zgłoszenie utworzone" }];
   const result = await pool.query(`
     INSERT INTO public.site_requests
-      (user_id, title, details, budget, payment_method, shipping_method, created_at, updated_at)
-    VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
-    RETURNING id, title, details, budget, payment_method, shipping_method, status, created_at, updated_at
-  `, [userId, title, details, budget, paymentMethod, shippingMethod, now, now]);
+      (user_id, title, details, budget, payment_method, shipping_method, request_number,
+       estimated_total, status_history, created_at, updated_at)
+    VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9::jsonb, $10, $11)
+    RETURNING id, request_number, estimated_total, status_history,
+              title, details, budget, payment_method, shipping_method, status, created_at, updated_at
+  `, [userId, title, details, budget, paymentMethod, shippingMethod, requestNumber,
+      estimatedTotal, JSON.stringify(history), now, now]);
   return withNumericDates(result.rows[0]);
 }
 
 async function listAdminRequests() {
   const result = await pool.query(`
-    SELECT requests.id, requests.title, requests.details, requests.budget,
+    SELECT requests.id, requests.request_number, requests.estimated_total, requests.status_history,
+           requests.title, requests.details, requests.budget,
            requests.payment_method, requests.shipping_method,
            requests.status, requests.created_at, requests.updated_at,
            profiles.id AS client_id, profiles.name AS client_name, auth_users.email AS client_email
@@ -168,9 +178,14 @@ async function getAdminCounts() {
 }
 
 async function setRequestStatus(id, status) {
+  const now = Date.now();
   const result = await pool.query(`
-    UPDATE public.site_requests SET status = $1, updated_at = $2 WHERE id = $3
-  `, [status, Date.now(), id]);
+    UPDATE public.site_requests
+    SET status = $1,
+        updated_at = $2,
+        status_history = COALESCE(status_history, '[]'::jsonb) || $3::jsonb
+    WHERE id = $4
+  `, [status, now, JSON.stringify([{ status, at: now, note: "Zmieniono status zgłoszenia" }]), id]);
   return result.rowCount;
 }
 

@@ -77,8 +77,10 @@ const menuButton = document.querySelector(".menu-toggle");
         `Zastosowanie komputera: ${form.get("purpose")}.`,
         `Dodatkowe informacje: ${form.get("details") || "Brak."}`
       ].join("\n");
-      const recipient = "TWOJ_ADRES_EMAIL";
+      const recipient = "kacperostrowski3584@gmail.com";
       window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     });
 
     document.querySelector("#year").textContent = new Date().getFullYear();
+
+export {}

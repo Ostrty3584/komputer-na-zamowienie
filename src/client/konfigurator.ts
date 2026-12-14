@@ -1,0 +1,1001 @@
+const catalog = {
+      cpu: [
+        { id: "ryzen-3-4100", name: "AMD Ryzen 3 4100 · 4 rdzenie / 8 wątków", price: 189, socket: "AM4", memory: "DDR4", igpu: false, boxedCooler: true },
+        { id: "ryzen-5-5500", name: "AMD Ryzen 5 5500 · 6 rdzeni / 12 wątków", price: 299, socket: "AM4", memory: "DDR4", igpu: false, boxedCooler: true },
+        { id: "ryzen-5-5600x", name: "AMD Ryzen 5 5600X · 6 rdzeni / 12 wątków", price: 449, socket: "AM4", memory: "DDR4", igpu: false, boxedCooler: true },
+        { id: "ryzen-5600g", name: "AMD Ryzen 5 5600G · 6 rdzeni / 12 wątków", price: 499, socket: "AM4", memory: "DDR4", igpu: true, boxedCooler: true },
+        { id: "ryzen-5-5600", name: "AMD Ryzen 5 5600 · 6 rdzeni / 12 wątków", price: 549, socket: "AM4", memory: "DDR4", igpu: false, boxedCooler: true },
+        { id: "ryzen-7-5700x", name: "AMD Ryzen 7 5700X · 8 rdzeni / 16 wątków", price: 499, socket: "AM4", memory: "DDR4", igpu: false, boxedCooler: false },
+        { id: "ryzen-7-5700x3d", name: "AMD Ryzen 7 5700X3D · 8 rdzeni / 16 wątków", price: 899, socket: "AM4", memory: "DDR4", igpu: false, boxedCooler: false },
+        { id: "ryzen-5-7500f", name: "AMD Ryzen 5 7500F · 6 rdzeni / 12 wątków", price: 649, socket: "AM5", memory: "DDR5", igpu: false, boxedCooler: true },
+        { id: "ryzen-5-9600x", name: "AMD Ryzen 5 9600X · 6 rdzeni / 12 wątków", price: 999, socket: "AM5", memory: "DDR5", igpu: true, boxedCooler: true },
+        { id: "ryzen-7600", name: "AMD Ryzen 5 7600 · 6 rdzeni / 12 wątków", price: 799, socket: "AM5", memory: "DDR5", igpu: true, boxedCooler: true },
+        { id: "ryzen-7-9700x", name: "AMD Ryzen 7 9700X · 8 rdzeni / 16 wątków", price: 1499, socket: "AM5", memory: "DDR5", igpu: true, boxedCooler: false },
+        { id: "ryzen-9-7900", name: "AMD Ryzen 9 7900 · 12 rdzeni / 24 wątki", price: 1599, socket: "AM5", memory: "DDR5", igpu: true, boxedCooler: false },
+        { id: "ryzen-7-7800x3d", name: "AMD Ryzen 7 7800X3D · 8 rdzeni / 16 wątków", price: 1499, socket: "AM5", memory: "DDR5", igpu: true, boxedCooler: false },
+        { id: "ryzen-9800x3d", name: "AMD Ryzen 7 9800X3D · 8 rdzeni / 16 wątków", price: 2099, socket: "AM5", memory: "DDR5", igpu: true, boxedCooler: false },
+        { id: "ryzen-9-9900x", name: "AMD Ryzen 9 9900X · 12 rdzeni / 24 wątki", price: 1799, socket: "AM5", memory: "DDR5", igpu: true, boxedCooler: false },
+        { id: "ryzen-9-9950x", name: "AMD Ryzen 9 9950X · 16 rdzeni / 32 wątki", price: 2499, socket: "AM5", memory: "DDR5", igpu: true, boxedCooler: false },
+        { id: "ryzen-9-9950x3d", name: "AMD Ryzen 9 9950X3D · 16 rdzeni / 32 wątki", price: 2899, socket: "AM5", memory: "DDR5", igpu: true, boxedCooler: false },
+        { id: "intel-i3-12100f", name: "Intel Core i3-12100F · 4 rdzenie / 8 wątków", price: 299, socket: "LGA1700", memory: "DDR4/DDR5", igpu: false, boxedCooler: true },
+        { id: "intel-i3-12100", name: "Intel Core i3-12100 · 4 rdzenie / 8 wątków", price: 349, socket: "LGA1700", memory: "DDR4/DDR5", igpu: true, boxedCooler: true },
+        { id: "intel-i5-12400f", name: "Intel Core i5-12400F · 6 rdzeni / 12 wątków", price: 399, socket: "LGA1700", memory: "DDR4/DDR5", igpu: false, boxedCooler: true },
+        { id: "intel-i5-13400f", name: "Intel Core i5-13400F · 10 rdzeni / 16 wątków", price: 649, socket: "LGA1700", memory: "DDR4/DDR5", igpu: false, boxedCooler: true },
+        { id: "intel-i5-13600k", name: "Intel Core i5-13600K · 14 rdzeni / 20 wątków", price: 1199, socket: "LGA1700", memory: "DDR4/DDR5", igpu: true, boxedCooler: false },
+        { id: "intel-i5-14400", name: "Intel Core i5-14400 · 10 rdzeni / 16 wątków", price: 799, socket: "LGA1700", memory: "DDR4/DDR5", igpu: true, boxedCooler: true },
+        { id: "intel-i5-14600k", name: "Intel Core i5-14600K · 14 rdzeni / 20 wątków", price: 1299, socket: "LGA1700", memory: "DDR4/DDR5", igpu: true, boxedCooler: false },
+        { id: "intel-i7-14700k", name: "Intel Core i7-14700K · 20 rdzeni / 28 wątków", price: 1699, socket: "LGA1700", memory: "DDR4/DDR5", igpu: true, boxedCooler: false },
+        { id: "intel-i9-14900k", name: "Intel Core i9-14900K · 24 rdzenie / 32 wątki", price: 1999, socket: "LGA1700", memory: "DDR4/DDR5", igpu: true, boxedCooler: false },
+        { id: "intel-ultra-5-245k", name: "Intel Core Ultra 5 245K · 14 rdzeni / 14 wątków", price: 1399, socket: "LGA1851", memory: "DDR5", igpu: true, boxedCooler: false },
+        { id: "intel-ultra-5-245kf", name: "Intel Core Ultra 5 245KF · 14 rdzeni / 14 wątków", price: 1299, socket: "LGA1851", memory: "DDR5", igpu: false, boxedCooler: false },
+        { id: "intel-ultra-7-265k", name: "Intel Core Ultra 7 265K · 20 rdzeni / 20 wątków", price: 2299, socket: "LGA1851", memory: "DDR5", igpu: true, boxedCooler: false },
+        { id: "intel-ultra-9-285k", name: "Intel Core Ultra 9 285K · 24 rdzenie / 24 wątki", price: 2999, socket: "LGA1851", memory: "DDR5", igpu: true, boxedCooler: false }
+      ],
+      motherboard: [
+        { id: "asrock-a520m", name: "ASRock A520M-HDV · mATX", price: 299, socket: "AM4", memory: "DDR4", size: "mATX" },
+        { id: "gigabyte-b550m", name: "Gigabyte B550M DS3H · mATX", price: 399, socket: "AM4", memory: "DDR4", size: "mATX" },
+        { id: "gigabyte-b550m-k", name: "Gigabyte B550M K · mATX", price: 349, socket: "AM4", memory: "DDR4", size: "mATX" },
+        { id: "msi-b550-a-pro", name: "MSI B550-A PRO · ATX", price: 549, socket: "AM4", memory: "DDR4", size: "ATX" },
+        { id: "asus-b550i", name: "ASUS ROG STRIX B550-I GAMING · Mini-ITX", price: 999, socket: "AM4", memory: "DDR4", size: "Mini-ITX" },
+        { id: "msi-x570s", name: "MSI MAG X570S TOMAHAWK WIFI · ATX", price: 1199, socket: "AM4", memory: "DDR4", size: "ATX" },
+        { id: "msi-a620m", name: "MSI PRO A620M-E · mATX", price: 399, socket: "AM5", memory: "DDR5", size: "mATX" },
+        { id: "msi-b650m", name: "MSI PRO B650M-P · mATX", price: 549, socket: "AM5", memory: "DDR5", size: "mATX" },
+        { id: "gigabyte-b650m-eagle", name: "Gigabyte B650M EAGLE · mATX", price: 699, socket: "AM5", memory: "DDR5", size: "mATX" },
+        { id: "msi-b650-gaming-plus", name: "MSI B650 GAMING PLUS WIFI · ATX", price: 799, socket: "AM5", memory: "DDR5", size: "ATX" },
+        { id: "msi-b650-tomahawk", name: "MSI MAG B650 TOMAHAWK WIFI · ATX", price: 899, socket: "AM5", memory: "DDR5", size: "ATX" },
+        { id: "asrock-b650i", name: "ASRock B650I Lightning WiFi · Mini-ITX", price: 999, socket: "AM5", memory: "DDR5", size: "Mini-ITX" },
+        { id: "msi-b850m", name: "MSI PRO B850M-A WIFI · mATX", price: 799, socket: "AM5", memory: "DDR5", size: "mATX" },
+        { id: "msi-b850-gaming-plus", name: "MSI B850 GAMING PLUS WIFI · ATX", price: 999, socket: "AM5", memory: "DDR5", size: "ATX" },
+        { id: "gigabyte-x670-aorus", name: "Gigabyte X670 AORUS ELITE AX · ATX", price: 1499, socket: "AM5", memory: "DDR5", size: "ATX" },
+        { id: "msi-x870e", name: "MSI MAG X870E TOMAHAWK WIFI · ATX", price: 1499, socket: "AM5", memory: "DDR5", size: "ATX" },
+        { id: "gigabyte-h610m-ddr4", name: "Gigabyte H610M S2H DDR4 · mATX", price: 349, socket: "LGA1700", memory: "DDR4", size: "mATX" },
+        { id: "gigabyte-b760m-ddr4", name: "Gigabyte B760M DS3H DDR4 · mATX", price: 549, socket: "LGA1700", memory: "DDR4", size: "mATX" },
+        { id: "msi-b760m-ddr5", name: "MSI PRO B760M-A WIFI DDR5 · mATX", price: 699, socket: "LGA1700", memory: "DDR5", size: "mATX" },
+        { id: "msi-b760-tomahawk", name: "MSI MAG B760 TOMAHAWK WIFI DDR5 · ATX", price: 1099, socket: "LGA1700", memory: "DDR5", size: "ATX" },
+        { id: "msi-z790-ddr5", name: "MSI PRO Z790-A WIFI DDR5 · ATX", price: 1199, socket: "LGA1700", memory: "DDR5", size: "ATX" },
+        { id: "asus-z790i", name: "ASUS ROG STRIX Z790-I GAMING WIFI · Mini-ITX", price: 1499, socket: "LGA1700", memory: "DDR5", size: "Mini-ITX" },
+        { id: "msi-b860m", name: "MSI PRO B860M-A WIFI · mATX", price: 899, socket: "LGA1851", memory: "DDR5", size: "mATX" },
+        { id: "asrock-b860i", name: "ASRock B860I WiFi · Mini-ITX", price: 1199, socket: "LGA1851", memory: "DDR5", size: "Mini-ITX" },
+        { id: "msi-z890", name: "MSI Z890 GAMING PLUS WIFI · ATX", price: 1499, socket: "LGA1851", memory: "DDR5", size: "ATX" }
+      ],
+      graphics: [
+        { id: "integrated", name: "Grafika zintegrowana w procesorze", price: 0, minPsu: 0, length: 0 },
+        { id: "gt-1030", name: "NVIDIA GeForce GT 1030 · 2 GB", price: 329, minPsu: 300, length: 150 },
+        { id: "gtx-1650", name: "NVIDIA GeForce GTX 1650 · 4 GB", price: 699, minPsu: 350, length: 180 },
+        { id: "gtx-1660-super", name: "NVIDIA GeForce GTX 1660 SUPER · 6 GB", price: 899, minPsu: 450, length: 210 },
+        { id: "rx-6500-xt", name: "AMD Radeon RX 6500 XT · 4 GB", price: 599, minPsu: 400, length: 200 },
+        { id: "rx-6600", name: "AMD Radeon RX 6600 · 8 GB", price: 899, minPsu: 500, length: 240 },
+        { id: "intel-arc-a380", name: "Intel Arc A380 · 6 GB", price: 499, minPsu: 450, length: 190 },
+        { id: "rtx-3050", name: "NVIDIA GeForce RTX 3050 · 8 GB", price: 999, minPsu: 550, length: 240 },
+        { id: "rx-7600", name: "AMD Radeon RX 7600 · 8 GB", price: 1399, minPsu: 550, length: 250 },
+        { id: "rtx-4060", name: "NVIDIA GeForce RTX 4060 · 8 GB", price: 1499, minPsu: 550, length: 245 },
+        { id: "rtx-4060-ti", name: "NVIDIA GeForce RTX 4060 Ti · 8 GB", price: 1799, minPsu: 650, length: 260 },
+        { id: "rx-7600-xt", name: "AMD Radeon RX 7600 XT · 16 GB", price: 1699, minPsu: 600, length: 270 },
+        { id: "intel-arc-b570", name: "Intel Arc B570 · 10 GB", price: 1299, minPsu: 550, length: 270 },
+        { id: "intel-arc-b580", name: "Intel Arc B580 · 12 GB", price: 1499, minPsu: 600, length: 270 },
+        { id: "rtx-5060", name: "NVIDIA GeForce RTX 5060 · 8 GB", price: 1799, minPsu: 550, length: 250 },
+        { id: "rx-7700-xt", name: "AMD Radeon RX 7700 XT · 12 GB", price: 1999, minPsu: 700, length: 300 },
+        { id: "rx-7800-xt", name: "AMD Radeon RX 7800 XT · 16 GB", price: 2299, minPsu: 750, length: 320 },
+        { id: "rx-7900-gre", name: "AMD Radeon RX 7900 GRE · 16 GB", price: 2699, minPsu: 750, length: 330 },
+        { id: "rx-9060-xt", name: "AMD Radeon RX 9060 XT · 16 GB", price: 2299, minPsu: 650, length: 300 },
+        { id: "rtx-5070", name: "NVIDIA GeForce RTX 5070 · 12 GB", price: 2799, minPsu: 650, length: 300 },
+        { id: "rtx-5070-ti", name: "NVIDIA GeForce RTX 5070 Ti · 16 GB", price: 3999, minPsu: 750, length: 330 },
+        { id: "rtx-4070-ti-super", name: "NVIDIA GeForce RTX 4070 Ti SUPER · 16 GB", price: 4499, minPsu: 700, length: 335 },
+        { id: "rx-9070-xt", name: "AMD Radeon RX 9070 XT · 16 GB", price: 3999, minPsu: 750, length: 330 },
+        { id: "rtx-5080", name: "NVIDIA GeForce RTX 5080 · 16 GB", price: 5499, minPsu: 850, length: 340 },
+        { id: "rtx-5090", name: "NVIDIA GeForce RTX 5090 · 32 GB", price: 9999, minPsu: 1000, length: 360 }
+      ],
+      memory: [
+        { id: "ddr4-8", name: "8 GB DDR4 · 1 × 8 GB · 3200 MHz", price: 149, type: "DDR4" },
+        { id: "ddr4-16", name: "16 GB DDR4 · 2 × 8 GB · 3200 MHz", price: 249, type: "DDR4" },
+        { id: "ddr4-32", name: "32 GB DDR4 · 2 × 16 GB · 3200 MHz", price: 399, type: "DDR4" },
+        { id: "ddr4-64", name: "64 GB DDR4 · 2 × 32 GB · 3200 MHz", price: 799, type: "DDR4" },
+        { id: "ddr4-32-3600", name: "32 GB DDR4 · 2 × 16 GB · 3600 MHz", price: 449, type: "DDR4" },
+        { id: "ddr5-24", name: "24 GB DDR5 · 2 × 12 GB · 6000 MHz", price: 429, type: "DDR5" },
+        { id: "ddr5-16", name: "16 GB DDR5 · 2 × 8 GB · 5600 MHz", price: 349, type: "DDR5" },
+        { id: "ddr5-32", name: "32 GB DDR5 · 2 × 16 GB · 6000 MHz", price: 499, type: "DDR5" },
+        { id: "ddr5-64", name: "64 GB DDR5 · 2 × 32 GB · 6000 MHz", price: 999, type: "DDR5" },
+        { id: "ddr5-96", name: "96 GB DDR5 · 2 × 48 GB · 6000 MHz", price: 1499, type: "DDR5" },
+        { id: "ddr5-128", name: "128 GB DDR5 · 2 × 64 GB · 5600 MHz", price: 2299, type: "DDR5" }
+      ],
+      cooler: [
+        { id: "boxed", name: "Chłodzenie BOX · w zestawie z procesorem", price: 0, sockets: ["AM4", "AM5", "LGA1700", "LGA1851"] },
+        { id: "tower-92", name: "Niskie chłodzenie wieżowe · 92 mm", price: 129, sockets: ["AM4", "AM5", "LGA1700", "LGA1851"] },
+        { id: "tower-basic", name: "Chłodzenie wieżowe · 120 mm", price: 179, sockets: ["AM4", "AM5", "LGA1700", "LGA1851"] },
+        { id: "tower-premium", name: "Wydajne chłodzenie wieżowe · 2 wentylatory", price: 349, sockets: ["AM4", "AM5", "LGA1700", "LGA1851"] },
+        { id: "tower-dual-tower", name: "Podwójna wieża · 2 × 120 mm", price: 449, sockets: ["AM4", "AM5", "LGA1700", "LGA1851"] },
+        { id: "aio-240", name: "Chłodzenie cieczą AIO · 240 mm", price: 499, sockets: ["AM4", "AM5", "LGA1700", "LGA1851"] },
+        { id: "aio-360", name: "Chłodzenie cieczą AIO · 360 mm", price: 699, sockets: ["AM4", "AM5", "LGA1700", "LGA1851"] },
+        { id: "aio-420", name: "Chłodzenie cieczą AIO · 420 mm", price: 999, sockets: ["AM4", "AM5", "LGA1700", "LGA1851"] }
+      ],
+      storage: [
+        { id: "sata-480gb", name: "SSD SATA · 480 GB", price: 129 },
+        { id: "sata-512gb", name: "SSD SATA · 512 GB", price: 169 },
+        { id: "sata-1tb", name: "SSD SATA · 1 TB", price: 249 },
+        { id: "sata-2tb", name: "SSD SATA · 2 TB", price: 449 },
+        { id: "hdd-1tb", name: "HDD · 1 TB", price: 189 },
+        { id: "hdd-2tb", name: "HDD · 2 TB", price: 279 },
+        { id: "hdd-4tb", name: "HDD · 4 TB", price: 429 },
+        { id: "nvme-1tb", name: "SSD NVMe · 1 TB", price: 349 },
+        { id: "nvme-500gb-gen4", name: "SSD NVMe Gen4 · 500 GB", price: 229 },
+        { id: "nvme-1tb-gen4", name: "SSD NVMe Gen4 · 1 TB", price: 399 },
+        { id: "nvme-2tb", name: "SSD NVMe · 2 TB", price: 599 },
+        { id: "nvme-2tb-gen4", name: "SSD NVMe Gen4 · 2 TB", price: 699 },
+        { id: "nvme-4tb", name: "SSD NVMe · 4 TB", price: 1199 },
+        { id: "nvme-8tb", name: "SSD NVMe · 8 TB", price: 2499 }
+      ],
+      extraStorage: [
+        { id: "extra-none", name: "Bez dodatkowego dysku", price: 0 },
+        { id: "extra-hdd-1tb", name: "HDD · 1 TB", price: 189 },
+        { id: "extra-hdd-2tb", name: "HDD · 2 TB", price: 279 },
+        { id: "extra-hdd-4tb", name: "HDD · 4 TB", price: 429 },
+        { id: "extra-hdd-8tb", name: "HDD · 8 TB", price: 899 },
+        { id: "extra-sata-1tb", name: "Dodatkowy SSD SATA · 1 TB", price: 249 },
+        { id: "extra-sata-2tb", name: "Dodatkowy SSD SATA · 2 TB", price: 449 },
+        { id: "extra-nvme-1tb", name: "Dodatkowy SSD NVMe · 1 TB", price: 349 },
+        { id: "extra-nvme-1tb-gen4", name: "Dodatkowy SSD NVMe Gen4 · 1 TB", price: 399 },
+        { id: "extra-nvme-2tb", name: "Dodatkowy SSD NVMe · 2 TB", price: 599 },
+        { id: "extra-nvme-2tb-gen4", name: "Dodatkowy SSD NVMe Gen4 · 2 TB", price: 699 },
+        { id: "extra-nvme-4tb", name: "Dodatkowy SSD NVMe · 4 TB", price: 1199 }
+      ],
+      power: [
+        { id: "psu-400", name: "400 W · 80 PLUS", price: 229, wattage: 400 },
+        { id: "psu-450", name: "450 W · 80 PLUS Bronze", price: 279, wattage: 450 },
+        { id: "psu-500", name: "500 W · 80 PLUS Bronze", price: 299, wattage: 500 },
+        { id: "psu-550", name: "550 W · 80 PLUS Bronze", price: 349, wattage: 550 },
+        { id: "psu-650", name: "650 W · 80 PLUS Gold", price: 499, wattage: 650 },
+        { id: "psu-750", name: "750 W · 80 PLUS Gold", price: 599, wattage: 750 },
+        { id: "psu-800", name: "800 W · 80 PLUS Gold", price: 649, wattage: 800 },
+        { id: "psu-850", name: "850 W · 80 PLUS Gold", price: 699, wattage: 850 },
+        { id: "psu-1000", name: "1000 W · 80 PLUS Gold", price: 999, wattage: 1000 },
+        { id: "psu-1200", name: "1200 W · 80 PLUS Platinum", price: 1399, wattage: 1200 },
+        { id: "psu-1600", name: "1600 W · 80 PLUS Platinum", price: 2199, wattage: 1600 }
+      ],
+      case: [
+        { id: "case-mini-itx", name: "Kompaktowa obudowa Mini-ITX · do 280 mm GPU", price: 449, sizes: ["Mini-ITX"], maxGpu: 280 },
+        { id: "case-mini-itx-premium", name: "Elegancka obudowa Mini-ITX · do 320 mm GPU", price: 649, sizes: ["Mini-ITX"], maxGpu: 320 },
+        { id: "case-matx", name: "Obudowa mATX · przewiewny front", price: 349, sizes: ["mATX"], maxGpu: 310 },
+        { id: "case-matx-glass", name: "Obudowa mATX · przeszklony bok", price: 429, sizes: ["mATX", "Mini-ITX"], maxGpu: 330 },
+        { id: "case-atx", name: "Obudowa ATX · przewiewny front", price: 499, sizes: ["mATX", "ATX", "Mini-ITX"], maxGpu: 350 },
+        { id: "case-atx-airflow", name: "Obudowa ATX · maksymalny przepływ powietrza", price: 549, sizes: ["mATX", "ATX", "Mini-ITX"], maxGpu: 390 },
+        { id: "case-atx-quiet", name: "Obudowa ATX · wyciszana", price: 649, sizes: ["mATX", "ATX", "Mini-ITX"], maxGpu: 360 },
+        { id: "case-premium", name: "Obudowa ATX · przestronna, wyciszana", price: 799, sizes: ["mATX", "ATX", "Mini-ITX"], maxGpu: 400 },
+        { id: "case-dual-chamber", name: "Obudowa ATX · dwukomorowa, panoramiczna", price: 999, sizes: ["mATX", "ATX", "Mini-ITX"], maxGpu: 420 },
+        { id: "case-full-tower", name: "Duża obudowa Full Tower · do 450 mm GPU", price: 1299, sizes: ["mATX", "ATX", "Mini-ITX"], maxGpu: 450 }
+      ],
+      monitor: [
+        { id: "monitor-none", name: "Bez monitora", price: 0 },
+        { id: "monitor-22-fhd", name: "22 cale · Full HD · 60 Hz", price: 449 },
+        { id: "monitor-24-fhd-75", name: "24 cale · Full HD · IPS · 75 Hz", price: 549 },
+        { id: "monitor-fhd", name: "24 cale · Full HD · 144 Hz", price: 699 },
+        { id: "monitor-fhd-240", name: "24 cale · Full HD · 240 Hz", price: 1199 },
+        { id: "monitor-25-fhd-360", name: "25 cali · Full HD · 360 Hz", price: 2499 },
+        { id: "monitor-qhd-75", name: "27 cali · 1440p · IPS · 75 Hz", price: 999 },
+        { id: "monitor-qhd", name: "27 cali · 1440p · IPS · 165 Hz", price: 1399 },
+        { id: "monitor-qhd-240", name: "27 cali · 1440p · IPS · 240 Hz", price: 1999 },
+        { id: "monitor-32-qhd", name: "32 cale · 1440p · IPS · 165 Hz", price: 1799 },
+        { id: "monitor-4k", name: "32 cale · 4K · IPS · 60 Hz", price: 2499 },
+        { id: "monitor-4k-144", name: "32 cale · 4K · IPS · 144 Hz", price: 3999 },
+        { id: "monitor-ultrawide", name: "34 cale · ultrawide 3440 × 1440 · 144 Hz", price: 2499 },
+        { id: "monitor-superwide", name: "49 cali · super ultrawide · 5120 × 1440 · 144 Hz", price: 5499 }
+      ]
+    };
+
+    const requiredParts = ["cpu", "motherboard", "graphics", "memory", "cooler", "storage", "power", "case"];
+    const labels = {
+      cpu: "Procesor",
+      motherboard: "Płyta główna",
+      graphics: "Grafika",
+      memory: "Pamięć RAM",
+      cooler: "Chłodzenie",
+      storage: "Dysk główny",
+      extraStorage: "Dodatkowy dysk",
+      power: "Zasilacz",
+      case: "Obudowa",
+      monitor: "Monitor"
+    };
+    const productById = Object.create(null);
+    Object.keys(catalog).forEach((category) => {
+      catalog[category].forEach((product) => { productById[product.id] = product; });
+    });
+
+    function money(value) {
+      return new Intl.NumberFormat("pl-PL", { style: "currency", currency: "PLN", maximumFractionDigits: 0 }).format(value);
+    }
+
+    function populate(selectId, products, placeholder, selectedId) {
+      const select = document.querySelector(`#${selectId}`);
+      select.replaceChildren();
+      const emptyOption = document.createElement("option");
+      emptyOption.value = "";
+      emptyOption.textContent = placeholder;
+      select.append(emptyOption);
+      products.forEach((product) => {
+        const option = document.createElement("option");
+        option.value = product.id;
+        option.textContent = `${product.name} — ${money(product.price)}`;
+        select.append(option);
+      });
+      if (selectedId && products.some((product) => product.id === selectedId)) {
+        select.value = selectedId;
+      } else {
+        select.value = "";
+      }
+      select.disabled = products.length === 0;
+    }
+
+    function chosen(selectId) {
+      return productById[document.querySelector(`#${selectId}`).value] || null;
+    }
+
+    const CONFIG_STORAGE_KEY = "skladane-z-glowa-config";
+
+    function currentConfigurationState() {
+      const ids = ["cpu", "motherboard", "graphics", "memory", "cooler", "storage", "extraStorage", "power", "case", "monitor", "accessories", "shipping"];
+      const state = {};
+      ids.forEach((id) => {
+        const element = document.querySelector(`#${id}`);
+        if (element) state[id] = element.value;
+      });
+      state.windows = document.querySelector("#windows").checked;
+      state.assembly = document.querySelector("#assembly").checked;
+      return state;
+    }
+
+    function restoreConfigurationState(state) {
+      if (!state) return;
+      if (state.cpu) {
+        document.querySelector("#cpu").value = state.cpu;
+        updateProcessorDependencies();
+      }
+      if (state.motherboard) {
+        document.querySelector("#motherboard").value = state.motherboard;
+        updateBoardDependencies();
+      }
+      ["graphics", "memory", "cooler", "storage", "extraStorage", "power", "case", "monitor", "accessories", "shipping"].forEach((id) => {
+        const element = document.querySelector(`#${id}`);
+        if (element && state[id] && [...element.options].some((option) => option.value === state[id])) {
+          element.value = state[id];
+        }
+      });
+      if (typeof state.windows === "boolean") document.querySelector("#windows").checked = state.windows;
+      if (typeof state.assembly === "boolean") document.querySelector("#assembly").checked = state.assembly;
+      updateSummary();
+    }
+
+    function saveConfigurationState() {
+      localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(currentConfigurationState()));
+    }
+
+    function getStateFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const encoded = params.get("konfiguracja");
+      if (!encoded) return null;
+      try {
+        return JSON.parse(atob(encoded));
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function configurationText() {
+      const current = updateSummary();
+      const lines = ["Konfiguracja komputera:"];
+      current.summaryParts.forEach(([key, product]) => {
+        if (product && !(key === "extraStorage" && product.id === "extra-none") && !(key === "monitor" && product.id === "monitor-none")) {
+          lines.push(`${labels[key]}: ${product.name}${product.price ? ` (${money(product.price)})` : " (w cenie)"}`);
+        }
+      });
+      lines.push(`Montaż i testy: ${current.assembly ? "250 zł" : "nie dodawano"}`);
+      lines.push(`Windows 11 Home: ${current.windows ? "549 zł" : "nie dodawano"}`);
+      lines.push(`Akcesoria: ${current.accessories.id === "none" ? "brak" : current.accessories.name}`);
+      lines.push(`Dostawa: ${current.shipping.name}`);
+      lines.push(`Suma konfiguracji: ${money(current.total)}.`);
+      return lines.join("\n");
+    }
+
+    function updatePcPreview() {
+      const cpu = chosen("cpu");
+      const board = chosen("motherboard");
+      const gpu = chosen("graphics");
+      const ram = chosen("memory");
+      const cooler = chosen("cooler");
+      const storage = chosen("storage");
+      const extraStorage = chosen("extraStorage");
+      const power = chosen("power");
+      const pcCase = chosen("case");
+      const preview = document.querySelector("#pc-preview");
+      const hasDedicatedGpu = Boolean(gpu && gpu.id !== "integrated");
+      const hasExtraStorage = Boolean(extraStorage && extraStorage.id !== "extra-none");
+
+      preview.classList.toggle("has-motherboard", Boolean(board));
+      preview.classList.toggle("has-cooling", Boolean(cooler));
+      preview.classList.toggle("aio-cooling", Boolean(cooler && cooler.id.startsWith("aio-")));
+      preview.classList.toggle("has-gpu", hasDedicatedGpu);
+      preview.classList.toggle("has-ram", Boolean(ram));
+      preview.classList.toggle("single-ram", Boolean(ram && ram.name.includes("1 ×")));
+      preview.classList.toggle("large-gpu", Boolean(gpu && gpu.length >= 320));
+      preview.classList.toggle("compact-gpu", Boolean(hasDedicatedGpu && gpu.length <= 210));
+      preview.classList.toggle("has-storage", Boolean(storage));
+      preview.classList.toggle("storage-sata", Boolean(storage && storage.id.startsWith("sata-")));
+      preview.classList.toggle("storage-hdd", Boolean(storage && storage.id.startsWith("hdd-")));
+      preview.classList.toggle("has-extra-storage", hasExtraStorage);
+      preview.classList.toggle("extra-storage-sata", Boolean(hasExtraStorage && extraStorage.id.startsWith("extra-sata-")));
+      preview.classList.toggle("extra-storage-nvme", Boolean(hasExtraStorage && extraStorage.id.startsWith("extra-nvme-")));
+      preview.classList.toggle("has-power", Boolean(power));
+      preview.classList.toggle("compact-case", Boolean(pcCase && pcCase.maxGpu <= 280));
+      document.querySelector("#pc-cpu-name").textContent = cpu ? cpu.name : "Wybierz procesor";
+      document.querySelector("#pc-board-name").textContent = board ? board.name : "Wybierz płytę główną";
+      document.querySelector("#pc-gpu-name").textContent = gpu ? (gpu.id === "integrated" ? "Grafika zintegrowana" : gpu.name) : "Wybierz kartę graficzną";
+      document.querySelector("#pc-ram-name").textContent = ram ? ram.name : "Wybierz pamięć RAM";
+      document.querySelector("#pc-cooler-name").textContent = cooler ? cooler.name : "Wybierz chłodzenie";
+      document.querySelector("#pc-storage-name").textContent = storage ? storage.name : "Wybierz dysk";
+      document.querySelector("#pc-extra-storage-name").textContent = extraStorage && extraStorage.id !== "extra-none" ? extraStorage.name : "Brak dodatkowego dysku";
+      document.querySelector("#pc-power-name").textContent = power ? power.name : "Wybierz zasilacz";
+      document.querySelector("#pc-case-name").textContent = pcCase ? pcCase.name : "Wybierz obudowę";
+    }
+
+    function updateProcessorDependencies() {
+      const cpu = chosen("cpu");
+      populate("motherboard", cpu ? catalog.motherboard.filter((board) => board.socket === cpu.socket) : [], "Najpierw wybierz procesor");
+      populate("graphics", cpu ? catalog.graphics.filter((gpu) => gpu.id !== "integrated" || cpu.igpu) : [], "Najpierw wybierz procesor", cpu && cpu.igpu ? "integrated" : "");
+      populate("cooler", cpu ? catalog.cooler.filter((cooler) => cooler.sockets.includes(cpu.socket) && (cooler.id !== "boxed" || cpu.boxedCooler)) : [], "Najpierw wybierz procesor", cpu && cpu.boxedCooler ? "boxed" : "");
+      populate("memory", [], "Najpierw wybierz płytę główną");
+      populate("case", [], "Najpierw wybierz płytę główną");
+      document.querySelector("#cpu-hint").textContent = cpu ? `${cpu.socket} · ${cpu.memory}${cpu.igpu ? " · grafika zintegrowana" : ""}` : "";
+      document.querySelector("#motherboard-hint").textContent = "";
+      document.querySelector("#memory-hint").textContent = "";
+      document.querySelector("#cooler-hint").textContent = cpu && cpu.boxedCooler ? "Chłodzenie BOX jest uwzględnione w cenie procesora." : "";
+      updateSummary();
+    }
+
+    function updateBoardDependencies() {
+      const board = chosen("motherboard");
+      populate("memory", board ? catalog.memory.filter((memory) => memory.type === board.memory) : [], "Najpierw wybierz płytę główną");
+      populate("case", board ? catalog.case.filter((pcCase) => pcCase.sizes.includes(board.size)) : [], "Najpierw wybierz płytę główną");
+      document.querySelector("#motherboard-hint").textContent = board ? `${board.socket} · ${board.memory} · format ${board.size}` : "";
+      updateSummary();
+    }
+
+    const gpuPerformance = {
+      "integrated": 8,
+      "gt-1030": 18,
+      "gtx-1650": 32,
+      "gtx-1660-super": 42,
+      "rx-6500-xt": 34,
+      "rx-6600": 46,
+      "intel-arc-a380": 30,
+      "rtx-3050": 44,
+      "rx-7600": 48,
+      "rtx-4060": 56,
+      "rx-7600-xt": 58,
+      "rtx-4060-ti": 68,
+      "intel-arc-b570": 50,
+      "intel-arc-b580": 56,
+      "rtx-5060": 62,
+      "rx-7700-xt": 70,
+      "rx-7800-xt": 78,
+      "rx-7900-gre": 82,
+      "rx-9060-xt": 72,
+      "rtx-5070": 82,
+      "rtx-5070-ti": 92,
+      "rtx-4070-ti-super": 88,
+      "rx-9070-xt": 90,
+      "rtx-5080": 98,
+      "rtx-5090": 100
+    };
+
+    const cpuPerformance = {
+      "ryzen-3-4100": 38,
+      "ryzen-5-5500": 52,
+      "ryzen-5-5600x": 58,
+      "ryzen-5600g": 54,
+      "ryzen-5-5600": 56,
+      "ryzen-7-5700x": 64,
+      "ryzen-7-5700x3d": 72,
+      "ryzen-5-7500f": 68,
+      "ryzen-5-9600x": 78,
+      "ryzen-7600": 72,
+      "ryzen-7-9700x": 82,
+      "ryzen-9-7900": 86,
+      "ryzen-7-7800x3d": 92,
+      "ryzen-9800x3d": 100,
+      "ryzen-9-9900x": 88,
+      "ryzen-9-9950x": 94,
+      "ryzen-9-9950x3d": 100,
+      "intel-i3-12100f": 48,
+      "intel-i3-12100": 50,
+      "intel-i5-12400f": 58,
+      "intel-i5-13400f": 68,
+      "intel-i5-13600k": 78,
+      "intel-i5-14400": 72,
+      "intel-i5-14600k": 82,
+      "intel-i7-14700k": 88,
+      "intel-i9-14900k": 92,
+      "intel-ultra-5-245kf": 84,
+      "intel-ultra-5-245k": 84,
+      "intel-ultra-7-265k": 92,
+      "intel-ultra-9-285k": 96
+    };
+
+    function estimateFps(cpu, gpu, ram) {
+      if (!cpu || !gpu) return null;
+      const gpuScore = gpuPerformance[gpu.id] || 20;
+      const cpuScore = cpuPerformance[cpu.id] || 50;
+      const ramAmount = Number.parseInt(ram?.name || "0", 10) || 0;
+      const ramFactor = ramAmount >= 64 ? 1.05 : ramAmount >= 32 ? 1.03 : ramAmount >= 16 ? 1 : 0.92;
+      const cpuFactor = 0.86 + (cpuScore / 100) * 0.14;
+      const performanceFactor = gpuScore * cpuFactor * ramFactor;
+      const games = [
+        { name: "Counter-Strike 2", factor: 2.05 },
+        { name: "Fortnite", factor: 1.55 },
+        { name: "Cyberpunk 2077", factor: 0.82 }
+      ];
+      return games.map((game) => {
+        const fps1080 = Math.round(performanceFactor * game.factor / 5) * 5;
+        const fps1440 = Math.round(fps1080 * 0.72 / 5) * 5;
+        const fps4k = Math.round(fps1080 * 0.44 / 5) * 5;
+        return { name: game.name, fps1080, fps1440, fps4k };
+      });
+    }
+
+    function estimatePower(cpu, gpu, power) {
+      const cpuTdp = {
+        "ryzen-3-4100": 65, "ryzen-5-5500": 65, "ryzen-5-5600x": 65, "ryzen-5600g": 65,
+        "ryzen-5-5600": 65, "ryzen-7-5700x": 65, "ryzen-7-5700x3d": 65,
+        "ryzen-5-7500f": 65, "ryzen-5-9600x": 65, "ryzen-7600": 65,
+        "ryzen-7-9700x": 65, "ryzen-9-7900": 65, "ryzen-7-7800x3d": 120,
+        "ryzen-9800x3d": 120, "ryzen-9-9900x": 120, "ryzen-9-9950x": 170,
+        "ryzen-9-9950x3d": 170
+      };
+      const gpuPower = {
+        "integrated": 0, "gt-1030": 30, "gtx-1650": 75, "gtx-1660-super": 125,
+        "rx-6500-xt": 63, "rx-6600": 132, "rtx-3050": 130, "rx-7600": 165,
+        "rtx-4060": 115, "rtx-4060-ti": 160, "rx-7600-xt": 190, "rtx-5060": 145,
+        "rx-7700-xt": 245, "rx-7800-xt": 263, "rx-7900-gre": 260, "rx-9060-xt": 160,
+        "rtx-5070": 220, "rtx-5070-ti": 300, "rtx-4070-ti-super": 285,
+        "rx-9070-xt": 304, "rtx-5080": 360, "rtx-5090": 575
+      };
+      const load = (cpuTdp[cpu?.id] || 95) + (gpuPower[gpu?.id] || 0) + 110;
+      const recommended = Math.ceil(load * 1.35 / 50) * 50;
+      return { load, recommended, wattage: power?.wattage || 0 };
+    }
+
+    function updateThermalAndPower(cpu, gpu, cooler, power) {
+      const estimate = estimatePower(cpu, gpu, power);
+      document.querySelector("#power-load").textContent = `~${estimate.load} W`;
+      document.querySelector("#psu-status").textContent = power
+        ? `${power.wattage} W zasilacz`
+        : `zalecane ${estimate.recommended} W`;
+      const usage = power ? Math.min(100, estimate.load / power.wattage * 100) : 0;
+      document.querySelector("#power-bar").style.width = `${usage}%`;
+      if (power && estimate.load > power.wattage * 0.9) {
+        document.querySelector("#psu-status").textContent = `Ryzyko przeciążenia — zalecane ${estimate.recommended} W`;
+      } else if (power && power.wattage + 100 >= estimate.recommended) {
+        document.querySelector("#psu-status").textContent = `Zasilacz odpowiedni — rezerwa ok. ${power.wattage - estimate.load} W`;
+      }
+      const isAio = cooler?.id.startsWith("aio-");
+      const isPremium = ["tower-premium", "tower-dual-tower"].includes(cooler?.id);
+      document.querySelector("#cooling-range").textContent = isAio
+        ? "Temperatura: zwykle 55–75°C"
+        : isPremium
+          ? "Temperatura: zwykle 60–78°C"
+          : "Temperatura: zwykle 65–85°C";
+      document.querySelector("#noise-range").textContent = isAio
+        ? "Hałas: 25–38 dB"
+        : isPremium
+          ? "Hałas: 28–40 dB"
+          : "Hałas: 30–43 dB";
+    }
+
+    function updateFpsEstimate(cpu, gpu, ram) {
+      const empty = document.querySelector("#fps-empty");
+      const results = document.querySelector("#fps-results");
+      results.replaceChildren();
+      const estimates = estimateFps(cpu, gpu, ram);
+      if (!estimates) {
+        empty.hidden = false;
+        return;
+      }
+      empty.hidden = true;
+      estimates.forEach((game) => {
+        const gameBlock = document.createElement("div");
+        gameBlock.className = "fps-game";
+        const gameName = document.createElement("div");
+        gameName.className = "fps-game-name";
+        const name = document.createElement("strong");
+        name.textContent = game.name;
+        const settings = document.createElement("span");
+        settings.textContent = "Wysokie ustawienia";
+        gameName.append(name, settings);
+        gameBlock.append(gameName);
+        const resolutions = [
+          ["1080p", game.fps1080],
+          ["1440p", game.fps1440],
+          ["4K", game.fps4k]
+        ];
+        resolutions.forEach(([resolution, fps]) => {
+          const row = document.createElement("div");
+          row.className = "fps-row";
+          const label = document.createElement("span");
+          label.className = "fps-row-label";
+          label.textContent = resolution;
+          const track = document.createElement("div");
+          track.className = "fps-bar-track";
+          const bar = document.createElement("div");
+          bar.className = "fps-bar";
+          bar.style.width = `${Math.min(100, Math.round(fps / 240 * 100))}%`;
+          track.append(bar);
+          const value = document.createElement("strong");
+          value.className = "fps-row-value";
+          value.textContent = `${fps} FPS`;
+          row.append(label, track, value);
+          gameBlock.append(row);
+        });
+        results.append(gameBlock);
+      });
+      const note = document.createElement("p");
+      note.className = "fps-note";
+      note.textContent = "Prognoza orientacyjna dla wysokich ustawień; realny wynik zależy od sterowników, chłodzenia i konfiguracji gry.";
+      results.append(note);
+    }
+
+    function estimateWorkloads(cpu, gpu, ram) {
+      if (!cpu || !gpu || !ram) return null;
+      const cpuScore = cpuPerformance[cpu.id] || 50;
+      const gpuScore = gpuPerformance[gpu.id] || 20;
+      const ramAmount = Number.parseInt(ram.name || "0", 10) || 0;
+      const ramScore = Math.min(100, (ramAmount / 64) * 100);
+      const gpuMemoryMatch = gpu.name.match(/(\d+) GB/);
+      const gpuMemory = gpuMemoryMatch ? Number.parseInt(gpuMemoryMatch[1], 10) : 0;
+      const gpuMemoryScore = Math.min(100, (gpuMemory / 16) * 100);
+
+      const applications = [
+        {
+          name: "DaVinci Resolve",
+          score: Math.round(cpuScore * 0.35 + gpuScore * 0.45 + ramScore * 0.20),
+          description: "Montaż 4K i korekcja kolorystyczna."
+        },
+        {
+          name: "Adobe Premiere Pro",
+          score: Math.round(cpuScore * 0.40 + gpuScore * 0.35 + ramScore * 0.25),
+          description: "Montaż wielościeżkowy i renderowanie."
+        },
+        {
+          name: "Adobe Photoshop",
+          score: Math.round(cpuScore * 0.35 + gpuScore * 0.20 + ramScore * 0.45),
+          description: "Duże pliki, warstwy i filtry generatywne."
+        },
+        {
+          name: "Blender 3D",
+          score: Math.round(cpuScore * 0.30 + gpuScore * 0.50 + ramScore * 0.20),
+          description: "Modelowanie, renderowanie i symulacje."
+        },
+        {
+          name: "AI i generowanie obrazów",
+          score: Math.round(gpuScore * 0.35 + gpuMemoryScore * 0.45 + cpuScore * 0.10 + ramScore * 0.10),
+          description: gpuMemory >= 12
+            ? "Gotowy do lokalnych modeli i większych batchy."
+            : gpuMemory >= 8
+              ? "Lokalne modele średniej wielkości i generacja obrazu."
+              : "Nadaje się do lekkich modeli i narzędzi w chmurze."
+        },
+        {
+          name: "After Effects",
+          score: Math.round(cpuScore * 0.35 + gpuScore * 0.30 + ramScore * 0.35),
+          description: "Kompozycje, efekty i animacja 2D/3D."
+        }
+      ];
+      return applications;
+    }
+
+    function workloadLabel(score) {
+      if (score >= 85) return "Doskonała";
+      if (score >= 70) return "Wysoka";
+      if (score >= 55) return "Dobra";
+      if (score >= 40) return "Średnia";
+      return "Podstawowa";
+    }
+
+    function updateWorkloadEstimate(cpu, gpu, ram) {
+      const empty = document.querySelector("#workload-empty");
+      const results = document.querySelector("#workload-results");
+      results.replaceChildren();
+      const applications = estimateWorkloads(cpu, gpu, ram);
+      if (!applications) {
+        empty.hidden = false;
+        return;
+      }
+      empty.hidden = true;
+      applications.forEach((application) => {
+        const item = document.createElement("article");
+        item.className = "workload-item";
+        const name = document.createElement("div");
+        name.className = "workload-name";
+        const title = document.createElement("strong");
+        title.textContent = application.name;
+        const score = document.createElement("span");
+        score.textContent = `${application.score}/100 · ${workloadLabel(application.score)}`;
+        name.append(title, score);
+        const track = document.createElement("div");
+        track.className = "workload-bar-track";
+        const bar = document.createElement("div");
+        bar.className = "workload-bar";
+        bar.style.width = `${application.score}%`;
+        track.append(bar);
+        const description = document.createElement("p");
+        description.textContent = application.description;
+        item.append(name, track, description);
+        results.append(item);
+      });
+      const note = document.createElement("p");
+      note.className = "workload-note";
+      note.textContent = "Ocena orientacyjna dla typowych projektów HD/4K i modeli AI. Wynik może się zmienić wraz z formatem plików, dodatkami i wersją programu.";
+      results.append(note);
+    }
+
+    function updateSummary() {
+      updatePcPreview();
+      const cpu = chosen("cpu");
+      const board = chosen("motherboard");
+      const gpu = chosen("graphics");
+      const ram = chosen("memory");
+      const cooler = chosen("cooler");
+      const drive = chosen("storage");
+      const extraDrive = chosen("extraStorage");
+      const power = chosen("power");
+      const pcCase = chosen("case");
+      const monitor = chosen("monitor");
+      const windows = document.querySelector("#windows").checked;
+      const assembly = document.querySelector("#assembly").checked;
+      const accessoriesSelect = document.querySelector("#accessories");
+      const accessoriesOption = accessoriesSelect.options[accessoriesSelect.selectedIndex];
+      const accessories = {
+        id: accessoriesSelect.value,
+        name: accessoriesOption.textContent,
+        price: Number(accessoriesOption.dataset.price || 0)
+      };
+      const shippingSelect = document.querySelector("#shipping");
+      const shippingOption = shippingSelect.options[shippingSelect.selectedIndex];
+      const shipping = {
+        id: shippingSelect.value,
+        name: shippingOption.textContent,
+        price: Number(shippingOption.dataset.price || 0)
+      };
+      const requiredSelectionCount = requiredParts.filter((part) => chosen(part)).length;
+      const warnings = [];
+
+      if (cpu && board && cpu.socket !== board.socket) warnings.push("Procesor nie pasuje do gniazda płyty głównej.");
+      if (board && ram && board.memory !== ram.type) warnings.push("Pamięć RAM ma niezgodny typ.");
+      if (cpu && cooler && !cooler.sockets.includes(cpu.socket)) warnings.push("Chłodzenie nie pasuje do procesora.");
+      if (gpu && gpu.id === "integrated" && cpu && !cpu.igpu) warnings.push("Ten procesor wymaga dedykowanej karty graficznej.");
+      if (gpu && gpu.minPsu && power && power.wattage < gpu.minPsu) warnings.push(`Do wybranej karty zalecany jest zasilacz o mocy co najmniej ${gpu.minPsu} W.`);
+      if (gpu && gpu.length && pcCase && gpu.length > pcCase.maxGpu) warnings.push("Karta graficzna może nie zmieścić się w wybranej obudowie.");
+      if (board && pcCase && !pcCase.sizes.includes(board.size)) warnings.push("Płyta główna nie pasuje do wybranej obudowy.");
+      const ramAmount = Number.parseInt(ram?.name || "0", 10) || 0;
+      if (ramAmount && ramAmount < 16) warnings.push("16 GB RAM to minimum dla komfortowej pracy i nowych gier.");
+      if (ramAmount > 64 && !["ai", "creator"].includes(document.querySelector("#purpose-filter").value)) {
+        warnings.push("Powyżej 64 GB RAM jest zwykle konieczne dopiero dla AI, renderowania lub dużych baz.");
+      }
+
+      const list = document.querySelector("#summary-list");
+      list.replaceChildren();
+      const summaryParts = [
+        ["cpu", cpu],
+        ["motherboard", board],
+        ["graphics", gpu],
+        ["memory", ram],
+        ["cooler", cooler],
+        ["storage", drive],
+        ["extraStorage", extraDrive && extraDrive.id !== "extra-none" ? extraDrive : null],
+        ["power", power],
+        ["case", pcCase],
+        ["monitor", monitor && monitor.id !== "monitor-none" ? monitor : null]
+      ];
+      let total = 0;
+      summaryParts.forEach(([key, product]) => {
+        if (!product) return;
+        total += product.price;
+        const row = document.createElement("li");
+        const label = document.createElement("span");
+        const value = document.createElement("strong");
+        label.textContent = labels[key];
+        value.textContent = product.price ? money(product.price) : "W cenie";
+        row.append(label, value);
+        list.append(row);
+      });
+
+      if (cpu && assembly) {
+        total += 250;
+        const assemblyRow = document.createElement("li");
+        const assemblyLabel = document.createElement("span");
+        const assemblyPrice = document.createElement("strong");
+        assemblyLabel.textContent = "Montaż i testy";
+        assemblyPrice.textContent = money(250);
+        assemblyRow.append(assemblyLabel, assemblyPrice);
+        list.append(assemblyRow);
+      }
+      if (windows) {
+        total += 549;
+        const windowsRow = document.createElement("li");
+        const windowsLabel = document.createElement("span");
+        const windowsPrice = document.createElement("strong");
+        windowsLabel.textContent = "Windows 11 Home";
+        windowsPrice.textContent = money(549);
+        windowsRow.append(windowsLabel, windowsPrice);
+        list.append(windowsRow);
+      }
+      if (accessories.price > 0) {
+        total += accessories.price;
+        const accessoriesRow = document.createElement("li");
+        const accessoriesLabel = document.createElement("span");
+        const accessoriesPrice = document.createElement("strong");
+        accessoriesLabel.textContent = "Akcesoria";
+        accessoriesPrice.textContent = money(accessories.price);
+        accessoriesRow.append(accessoriesLabel, accessoriesPrice);
+        list.append(accessoriesRow);
+      }
+      if (shipping.price > 0) {
+        total += shipping.price;
+        const shippingRow = document.createElement("li");
+        const shippingLabel = document.createElement("span");
+        const shippingPrice = document.createElement("strong");
+        shippingLabel.textContent = "Dostawa";
+        shippingPrice.textContent = money(shipping.price);
+        shippingRow.append(shippingLabel, shippingPrice);
+        list.append(shippingRow);
+      }
+
+      if (!list.children.length) {
+        const empty = document.createElement("li");
+        empty.className = "summary-empty";
+        empty.textContent = "Wybierz podzespoły, aby zbudować zestaw.";
+        list.append(empty);
+      }
+
+      document.querySelector("#total").textContent = money(total);
+      let partsTotal = 0;
+      summaryParts.forEach(([, product]) => { if (product) partsTotal += product.price; });
+      document.querySelector("#parts-total").textContent = money(partsTotal);
+      document.querySelector("#assembly-total").textContent = money(assembly && cpu ? 250 : 0);
+      document.querySelector("#services-total").textContent = money(windows ? 549 : 0);
+      document.querySelector("#delivery-total").textContent = money(accessories.price + shipping.price);
+      updateThermalAndPower(cpu, gpu, cooler, power);
+      document.querySelector("#progress-bar").style.width = `${requiredSelectionCount / requiredParts.length * 100}%`;
+      document.querySelector("#progress-label").textContent = `${requiredSelectionCount} z ${requiredParts.length} wymaganych elementów`;
+
+      const check = document.querySelector("#compatibility");
+      check.classList.remove("good", "warning");
+      if (warnings.length) {
+        check.textContent = warnings.join(" ");
+        check.classList.add("warning");
+      } else if (requiredSelectionCount === requiredParts.length) {
+        check.textContent = "Wstępnie zgodne. Przed zamówieniem potwierdzę dokładną kompatybilność i dostępność.";
+        check.classList.add("good");
+      } else {
+        check.textContent = "Wybierz wymagane części, aby sprawdzić zgodność zestawu.";
+      }
+
+      updateFpsEstimate(cpu, gpu, ram);
+      updateWorkloadEstimate(cpu, gpu, ram);
+      saveConfigurationState();
+      document.querySelector("#send-config").disabled = requiredSelectionCount !== requiredParts.length || warnings.length > 0;
+      return {
+        summaryParts,
+        total,
+        windows,
+        assembly,
+        accessories,
+        shipping,
+        fps: estimateFps(cpu, gpu, ram),
+        workloads: estimateWorkloads(cpu, gpu, ram)
+      };
+    }
+
+    populate("cpu", catalog.cpu, "Wybierz procesor");
+    populate("motherboard", [], "Najpierw wybierz procesor");
+    populate("graphics", [], "Najpierw wybierz procesor");
+    populate("memory", [], "Najpierw wybierz płytę główną");
+    populate("cooler", [], "Najpierw wybierz procesor");
+    populate("storage", catalog.storage, "Wybierz dysk główny");
+    populate("extraStorage", catalog.extraStorage, "Wybierz dodatkowy dysk", "extra-none");
+    populate("power", catalog.power, "Wybierz zasilacz");
+    populate("case", [], "Najpierw wybierz płytę główną");
+    populate("monitor", catalog.monitor, "Wybierz monitor", "monitor-none");
+    const sharedState = getStateFromUrl();
+    const savedState = sharedState || (() => {
+      try {
+        return JSON.parse(localStorage.getItem(CONFIG_STORAGE_KEY));
+      } catch (error) {
+        return null;
+      }
+    })();
+    if (savedState) restoreConfigurationState(savedState);
+    updateSummary();
+
+    document.querySelector("#cpu").addEventListener("change", updateProcessorDependencies);
+    document.querySelector("#motherboard").addEventListener("change", updateBoardDependencies);
+    document.querySelectorAll(".component-card select").forEach((select) => {
+      if (select.id !== "cpu" && select.id !== "motherboard") {
+        select.addEventListener("change", updateSummary);
+      }
+    });
+    document.querySelector("#windows").addEventListener("change", updateSummary);
+    document.querySelector("#assembly").addEventListener("change", updateSummary);
+    document.querySelector("#accessories").addEventListener("change", updateSummary);
+    document.querySelector("#shipping").addEventListener("change", updateSummary);
+    document.querySelector("#pc-light-toggle").addEventListener("click", (event) => {
+      const button = event.currentTarget;
+      const lightsOn = button.getAttribute("aria-pressed") !== "true";
+      button.setAttribute("aria-pressed", String(lightsOn));
+      button.textContent = lightsOn ? "◉ Podświetlenie włączone" : "○ Podświetlenie wyłączone";
+      document.querySelector("#pc-preview").classList.toggle("lights-off", !lightsOn);
+    });
+
+    function setSelectIfAvailable(id, value) {
+      const element = document.querySelector(`#${id}`);
+      if (element && [...element.options].some((option) => option.value === value)) {
+        element.value = value;
+        element.dispatchEvent(new Event("change"));
+      }
+    }
+
+    function applyProfile() {
+      const budget = Number(document.querySelector("#budget-filter").value || "15000");
+      const purpose = document.querySelector("#purpose-filter").value;
+      let profile;
+      if (purpose === "ai" || budget >= 15000) {
+        profile = { cpu: "ryzen-9-9950x", motherboard: "msi-x870e", gpu: "rtx-5090", memory: "ddr5-128", cooler: "aio-360", storage: "nvme-4tb", power: "psu-1200", case: "case-full-tower" };
+      } else if (purpose === "creator" || budget >= 10000) {
+        profile = { cpu: "ryzen-9-7900", motherboard: "msi-b650-tomahawk", gpu: "rtx-5070", memory: "ddr5-64", cooler: "aio-360", storage: "nvme-2tb", power: "psu-850", case: "case-premium" };
+      } else if (purpose === "gaming" || budget >= 6500) {
+        profile = budget >= 10000
+          ? { cpu: "ryzen-9800x3d", motherboard: "gigabyte-b650m-eagle", gpu: "rx-9070-xt", memory: "ddr5-32", cooler: "tower-premium", storage: "nvme-2tb", power: "psu-850", case: "case-atx-airflow" }
+          : { cpu: "ryzen-5-7500f", motherboard: "msi-b650m", gpu: "rx-9060-xt", memory: "ddr5-32", cooler: "tower-premium", storage: "nvme-1tb", power: "psu-750", case: "case-atx" };
+      } else {
+        profile = budget <= 2500
+          ? { cpu: "ryzen-5600g", motherboard: "asrock-a520m", gpu: "integrated", memory: "ddr4-16", cooler: "boxed", storage: "nvme-1tb", power: "psu-550", case: "case-matx" }
+          : { cpu: "ryzen-5-5600", motherboard: "gigabyte-b550m", gpu: "rx-7600", memory: "ddr4-32", cooler: "boxed", storage: "nvme-1tb", power: "psu-650", case: "case-matx" };
+      }
+      setSelectIfAvailable("cpu", profile.cpu);
+      setSelectIfAvailable("motherboard", profile.motherboard);
+      setSelectIfAvailable("graphics", profile.gpu);
+      setSelectIfAvailable("memory", profile.memory);
+      setSelectIfAvailable("cooler", profile.cooler);
+      setSelectIfAvailable("storage", profile.storage);
+      setSelectIfAvailable("power", profile.power);
+      setSelectIfAvailable("case", profile.case);
+      setSelectIfAvailable("monitor", "monitor-none");
+      updateSummary();
+      document.querySelector("#components").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    document.querySelector("#apply-filter").addEventListener("click", applyProfile);
+
+    document.querySelector("#reset-config").addEventListener("click", () => {
+      localStorage.removeItem(CONFIG_STORAGE_KEY);
+      window.location.href = "konfigurator.html";
+    });
+
+    document.querySelector("#copy-config").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(configurationText());
+        document.querySelector("#copy-config").textContent = "Skopiowano";
+      } catch (error) {
+        window.prompt("Skopiuj konfigurację:", configurationText());
+      }
+    });
+
+    document.querySelector("#share-config").addEventListener("click", async () => {
+      const encoded = btoa(JSON.stringify(currentConfigurationState()));
+      const url = new URL(window.location.href);
+      url.searchParams.set("konfiguracja", encoded);
+      history.replaceState(null, "", url);
+      try {
+        await navigator.share({ title: "Konfiguracja komputera", text: "Moja konfiguracja komputera", url: url.toString() });
+      } catch (error) {
+        await navigator.clipboard.writeText(url.toString()).catch(() => {});
+        document.querySelector("#share-config").textContent = "Link skopiowany";
+      }
+    });
+
+    function snapshotForCompare() {
+      const current = updateSummary();
+      return {
+        cpu: chosen("cpu")?.name || "Nie wybrano",
+        gpu: chosen("graphics")?.name || "Nie wybrano",
+        ram: chosen("memory")?.name || "Nie wybrano",
+        power: chosen("power")?.name || "Nie wybrano",
+        total: current.total,
+        state: currentConfigurationState()
+      };
+    }
+
+    function renderComparison() {
+      const grid = document.querySelector("#compare-grid");
+      const compareA = JSON.parse(localStorage.getItem("config-compare-a") || "null");
+      const compareB = JSON.parse(localStorage.getItem("config-compare-b") || "null");
+      if (!compareA && !compareB) {
+        grid.innerHTML = "<p>Porównaj dwa gotowe warianty zapisane w podsumowaniu.</p>";
+        return;
+      }
+      grid.replaceChildren();
+      [compareA, compareB].forEach((item, index) => {
+        const box = document.createElement("article");
+        box.className = "compare-item";
+        if (!item) {
+          box.innerHTML = `<strong>Konfiguracja ${index === 0 ? "A" : "B"}</strong><span>Nie zapisana</span>`;
+        } else {
+          box.innerHTML = `<strong>Konfiguracja ${index === 0 ? "A" : "B"} — ${money(item.total)}</strong>
+            <span>${item.cpu}</span><span>${item.gpu}</span><span>${item.ram}</span><span>${item.power}</span>`;
+        }
+        grid.append(box);
+      });
+    }
+
+    document.querySelector("#save-compare-a").addEventListener("click", () => {
+      localStorage.setItem("config-compare-a", JSON.stringify(snapshotForCompare()));
+      renderComparison();
+    });
+    document.querySelector("#save-compare-b").addEventListener("click", () => {
+      localStorage.setItem("config-compare-b", JSON.stringify(snapshotForCompare()));
+      renderComparison();
+    });
+    document.querySelector("#clear-compare").addEventListener("click", () => {
+      localStorage.removeItem("config-compare-a");
+      localStorage.removeItem("config-compare-b");
+      renderComparison();
+    });
+    renderComparison();
+
+    document.querySelector("#send-config").addEventListener("click", () => {
+      const current = updateSummary();
+      const lines = ["Proszę o wycenę własnej konfiguracji:"];
+      current.summaryParts.forEach(([key, product]) => {
+        if (product && !(key === "extraStorage" && product.id === "extra-none") && !(key === "monitor" && product.id === "monitor-none")) {
+          lines.push(`${labels[key]}: ${product.name}${product.price ? ` (${money(product.price)})` : " (w cenie)"}`);
+        }
+      });
+      lines.push(current.assembly ? "Montaż i testy: 250 zł" : "Montaż i testy: nie dodawaj");
+      lines.push(current.windows ? "Windows 11 Home: 549 zł" : "Windows 11 Home: nie dodawaj");
+      lines.push(`Akcesoria: ${current.accessories.id === "none" ? "bez akcesoriów" : current.accessories.name} (${money(current.accessories.price)})`);
+      lines.push(`Dostawa: ${current.shipping.name} (${money(current.shipping.price)})`);
+      lines.push(`Suma konfiguracji: ${money(current.total)}.`);
+      if (current.fps) {
+        lines.push("Szacunkowy FPS:");
+        current.fps.forEach((game) => {
+          lines.push(`${game.name}: ${game.fps1080} FPS / 1080p, ${game.fps1440} FPS / 1440p, ${game.fps4k} FPS / 4K`);
+        });
+      }
+      if (current.workloads) {
+        lines.push("Gotowość do pracy specjalistycznej:");
+        current.workloads.forEach((application) => {
+          lines.push(`${application.name}: ${application.score}/100 — ${workloadLabel(application.score)}`);
+        });
+      }
+      lines.push("Proszę o potwierdzenie dostępności i ostatecznej wyceny.");
+      const params = new URLSearchParams({ konfiguracja: lines.join("\n") });
+      const loader = document.querySelector("#page-loader");
+      loader.hidden = false;
+      window.setTimeout(() => {
+        window.location.href = `panel-klienta.html?${params.toString()}`;
+      }, 450);
+    });
+
+    const menuButton = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+    menuButton.addEventListener("click", () => {
+      const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "Otwórz menu" : "Zamknij menu");
+      navLinks.classList.toggle("open", !isOpen);
+    });
+    navLinks.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        navLinks.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Otwórz menu");
+      }
+    });
+
+export {}

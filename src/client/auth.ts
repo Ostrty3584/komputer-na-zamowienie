@@ -145,3 +145,5 @@ resendButton.addEventListener("click", async () => {
 });
 
 redirectIfSignedIn();
+
+export {}

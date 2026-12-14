@@ -26,8 +26,9 @@ const {
   verifySignupCode
 } = require("./supabase-auth");
 const { hashSessionToken, newSessionToken } = require("./security");
+const { logEvent } = require("./logging");
 
-const root = path.resolve(__dirname, "..");
+const root = path.resolve(__dirname, "..", "dist");
 const host = process.env.HOST || "127.0.0.1";
 const port = Number(process.env.PORT || 3000);
 const sessionCookie = "pc_session";
@@ -42,9 +43,13 @@ const publicFiles = new Set([
   "konfigurator.html",
   "logowanie.html",
   "panel-klienta.html",
-  "panel-admina.html"
+  "panel-admina.html",
+  "legal.html",
+  "robots.txt",
+  "sitemap.xml",
+  "404.html"
 ]);
-const publicDirectories = new Set(["assets", "css", "js"]);
+const publicDirectories = new Set(["assets", "css"]);
 const rateLimits = new Map();
 const defaultOrigins = new Set([`http://localhost:${port}`, `http://127.0.0.1:${port}`]);
 if (process.env.APP_ORIGIN) defaultOrigins.add(new URL(process.env.APP_ORIGIN).origin);
@@ -57,11 +62,28 @@ class HttpError extends Error {
   }
 }
 
+async function sendNotification(payload) {
+  const webhookUrl = process.env.NOTIFY_WEBHOOK_URL;
+  if (!webhookUrl) return;
+  try {
+    await fetch(webhookUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+  } catch (error) {
+    console.error("Nie udało się wysłać powiadomienia:", error.message);
+  }
+}
+
 function securityHeaders(response) {
   response.setHeader("X-Content-Type-Options", "nosniff");
   response.setHeader("X-Frame-Options", "DENY");
   response.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
   response.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+  if (process.env.APP_ORIGIN?.startsWith("https://") || process.env.NODE_ENV === "production") {
+    response.setHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+  }
   response.setHeader(
     "Content-Security-Policy",
     "default-src 'self'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://images.unsplash.com; connect-src 'self'; object-src 'none'"
@@ -255,6 +277,17 @@ async function handleApi(request, response, url) {
   const method = request.method;
   const pathname = url.pathname;
 
+  if (method === "GET" && pathname === "/api/public-config") {
+    sendJson(response, 200, {
+      companyName: process.env.PUBLIC_COMPANY_NAME || "Komputer dla ciebie",
+      address: process.env.PUBLIC_ADDRESS || "",
+      email: process.env.PUBLIC_EMAIL || "",
+      phone: process.env.PUBLIC_PHONE || "",
+      domain: process.env.APP_ORIGIN || ""
+    });
+    return;
+  }
+
   if (method === "POST" && (pathname === "/api/auth/register" || pathname === "/api/auth/login")) {
     assertSameOrigin(request);
     const action = pathname.endsWith("register") ? "register" : "login";
@@ -377,13 +410,26 @@ async function handleApi(request, response, url) {
     if (typeof body.shipping_method !== "string" || !shippingMethods.has(body.shipping_method)) {
       throw new HttpError(400, "Wybierz prawidłowy sposób dostawy.");
     }
+    const totalMatch = details.match(/Suma konfiguracji:\s*([\d\s]+)\s*zł/i);
+    const estimatedTotal = totalMatch ? Number(totalMatch[1].replace(/\s/g, "")) : null;
+    if (estimatedTotal !== null && (!Number.isInteger(estimatedTotal) || estimatedTotal < 0)) {
+      throw new HttpError(400, "Nieprawidłowa suma konfiguracji.");
+    }
     const item = await addClientRequest({
       userId: session.id,
       title,
       details,
       budget,
       paymentMethod: body.payment_method,
-      shippingMethod: body.shipping_method
+      shippingMethod: body.shipping_method,
+      estimatedTotal
+    });
+    await sendNotification({
+      event: "request.created",
+      requestNumber: item.request_number,
+      title: item.title,
+      email: session.email,
+      estimatedTotal
     });
     sendJson(response, 201, { request: item });
     return;
@@ -416,7 +462,14 @@ async function handleApi(request, response, url) {
     const changed = await setRequestStatus(requestId, body.status);
     if (!changed) throw new HttpError(404, "Nie znaleziono zgłoszenia.");
     const requests = await listAdminRequests();
-    sendJson(response, 200, { request: requests.find((item) => item.id === requestId) });
+    const updatedRequest = requests.find((item) => item.id === requestId);
+    await sendNotification({
+      event: "request.status_changed",
+      requestNumber: updatedRequest?.request_number,
+      status: body.status,
+      email: updatedRequest?.client_email
+    });
+    sendJson(response, 200, { request: updatedRequest });
     return;
   }
 
@@ -434,6 +487,8 @@ function contentType(filePath) {
     ".jpg": "image/jpeg",
     ".jpeg": "image/jpeg",
     ".webp": "image/webp",
+    ".xml": "application/xml; charset=utf-8",
+    ".txt": "text/plain; charset=utf-8",
     ".ico": "image/x-icon"
   };
   return types[extension] || "application/octet-stream";
@@ -483,6 +538,17 @@ async function serveStatic(request, response, pathname) {
 
 const server = http.createServer(async (request, response) => {
   securityHeaders(response);
+  const startedAt = Date.now();
+  const method = request.method;
+  const pathname = request.url?.split("?")[0] || "/";
+  response.on("finish", () => {
+    logEvent(response.statusCode >= 500 ? "error" : "info", "http_request_completed", {
+      method,
+      pathname,
+      status: response.statusCode,
+      durationMs: Date.now() - startedAt
+    });
+  });
   try {
     const url = new URL(request.url, `http://${request.headers.host || "localhost"}`);
     if (url.pathname.startsWith("/api/")) {
@@ -507,6 +573,7 @@ const server = http.createServer(async (request, response) => {
 });
 
 server.on("error", async (error) => {
+  logEvent("error", "server_start_failed", { message: error.message });
   console.error("Nie udało się uruchomić serwera:", error.message);
   await closeDatabase();
   process.exitCode = 1;
@@ -517,9 +584,11 @@ async function startServer() {
     validateSupabaseConfiguration();
     await initializeDatabase();
     server.listen(port, host, () => {
+      logEvent("info", "server_started", { host, port });
       console.log(`Serwer działa pod adresem http://${host}:${port}`);
     });
   } catch (error) {
+    logEvent("error", "server_initialization_failed", { message: error.message });
     console.error("Nie udało się uruchomić aplikacji. Sprawdź .env, konfigurację Supabase i supabase/schema.sql:", error.message);
     await closeDatabase();
     process.exitCode = 1;

@@ -36,8 +36,52 @@
     <section class="hero wrap">
       <span class="eyebrow">Twój zestaw, Twoje wybory</span>
       <h1>Zbuduj komputer <span>po swojemu.</span></h1>
-      <p class="lead">Wybierz procesor AMD lub Intel, kartę graficzną, pamięć, obudowę i monitor. Konfigurator policzy orientacyjny koszt i sprawdzi podstawową zgodność części.</p>
-      <span class="notice">Katalog demonstracyjny — przykładowe produkty i orientacyjne ceny w złotych.</span>
+      <p class="lead">Wybierz procesor AMD lub Intel, kartę graficzną, pamięć, obudowę i monitor. Konfigurator policzy koszt zestawu i sprawdzi podstawową zgodność części.</p>
+      <span class="notice">Ceny podzespołów i montażu są przedstawione w złotych. Ostateczna wycena uwzględnia dostępność.</span>
+      <span class="catalog-date" id="catalog-date">Cena katalogowa aktualizowana: 13 grudnia 2026</span>
+    </section>
+
+    <section class="builder-filters wrap" aria-labelledby="filter-heading">
+      <div class="filter-heading">
+        <div><span class="eyebrow">Szybki dobór</span><h2 id="filter-heading">Wybierz profil zestawu</h2></div>
+        <button class="button secondary compact-button" id="reset-config" type="button">Wyczyść konfigurację</button>
+      </div>
+      <div class="filter-grid">
+        <label for="budget-filter">Budżet
+          <select id="budget-filter">
+            <option value="">Dowolny</option>
+            <option value="2500">Do 2500 zł</option>
+            <option value="4000">Do 4000 zł</option>
+            <option value="6500">Do 6500 zł</option>
+            <option value="10000">Do 10 000 zł</option>
+            <option value="15000">Do 15 000 zł</option>
+          </select>
+        </label>
+        <label for="resolution-filter">Rozdzielczość
+          <select id="resolution-filter">
+            <option value="1080">Full HD 1080p</option>
+            <option value="1440">QHD 1440p</option>
+            <option value="4k">4K</option>
+          </select>
+        </label>
+        <label for="game-filter">Najczęściej gram
+          <select id="game-filter">
+            <option value="mixed">Popularne gry</option>
+            <option value="esports">Esport / wysokie FPS</option>
+            <option value="triplea">Gry AAA</option>
+            <option value="simulation">Symulatory i strategie</option>
+          </select>
+        </label>
+        <label for="purpose-filter">Przeznaczenie
+          <select id="purpose-filter">
+            <option value="work">Praca i nauka</option>
+            <option value="gaming">Gaming</option>
+            <option value="creator">Montaż i grafika</option>
+            <option value="ai">AI i renderowanie</option>
+          </select>
+        </label>
+      </div>
+      <button class="button" id="apply-filter" type="button">Dobierz propozycję <span aria-hidden="true">→</span></button>
     </section>
 
     <div class="builder-layout wrap" id="components">
@@ -106,9 +150,52 @@
           <div class="component-title"><h2>System operacyjny</h2><span>Opcjonalny</span></div>
           <div class="windows-option">
             <input id="windows" type="checkbox" checked>
-            <label for="windows"><strong>Windows 11 Home — 549 zł</strong><span>Przykładowa cena licencji; wybierz, jeśli chcesz doliczyć system.</span></label>
+            <label for="windows"><strong>Windows 11 Home — 549 zł</strong><span>Cena licencji; wybierz, jeśli chcesz doliczyć system.</span></label>
           </div>
         </div>
+        <div class="component-card full">
+          <div class="component-title"><h2>Montaż, usługi i akcesoria</h2><span>Opcjonalne</span></div>
+          <div class="service-options">
+            <label class="service-option" for="assembly">
+              <input id="assembly" type="checkbox" checked>
+              <span><strong>Montaż i testy — 250 zł</strong><small>Okablowanie, konfiguracja BIOS-u i test stabilności.</small></span>
+            </label>
+            <label for="accessories">Zestaw akcesoriów</label>
+            <select id="accessories" aria-label="Wybierz zestaw akcesoriów">
+              <option value="none" data-price="0">Bez akcesoriów — 0 zł</option>
+              <option value="basic" data-price="249">Klawiatura i mysz Logitech — 249 zł</option>
+              <option value="gaming" data-price="599">Logitech klawiatura i mysz + słuchawki — 599 zł</option>
+              <option value="creator" data-price="1499">Zestaw Creator: akcesoria i główny monitor — 1499 zł</option>
+            </select>
+            <label for="shipping">Dostawa</label>
+            <select id="shipping" aria-label="Wybierz sposób dostawy">
+              <option value="pickup" data-price="0">Odbiór osobisty — 0 zł</option>
+              <option value="parcel" data-price="25">Paczkomat — 25 zł</option>
+              <option value="courier" data-price="25">Kurier — 25 zł</option>
+            </select>
+          </div>
+        </div>
+        <section class="component-card full fps-panel" id="fps-panel" aria-labelledby="fps-heading">
+          <div class="component-title">
+            <h2 id="fps-heading">Szacunkowa wydajność w grach</h2>
+            <span>Po systemie operacyjnym</span>
+          </div>
+          <p id="fps-empty" class="fps-empty">Wybierz procesor i kartę graficzną, aby obliczyć FPS.</p>
+          <div id="fps-results" class="fps-results" aria-live="polite"></div>
+          <div class="benchmark-method">
+            <strong>Uwaga o metodzie</strong>
+            <p>Wyniki są prognozą na podstawie dobieranej GPU, CPU i RAM. Nie są to publiczne benchmarki urządzenia testowego.</p>
+            <span>Ustawienia: wysokie · 1080p / 1440p / 4K · Windows 11 · aktualne sterowniki</span>
+          </div>
+        </section>
+        <section class="component-card full workload-panel" id="workload-panel" aria-labelledby="workload-heading">
+          <div class="component-title">
+            <h2 id="workload-heading">Praca specjalistyczna i aplikacje AI</h2>
+            <span>Ocena gotowości zestawu</span>
+          </div>
+          <p id="workload-empty" class="workload-empty">Wybierz procesor, kartę graficzną i pamięć RAM, aby zobaczyć prognozę.</p>
+          <div id="workload-results" class="workload-results" aria-live="polite"></div>
+        </section>
       </section>
 
       <aside class="summary" aria-label="Podsumowanie konfiguracji">
@@ -145,24 +232,56 @@
           </div>
           <button class="pc-preview-toggle" id="pc-light-toggle" type="button" aria-pressed="true">◉ Podświetlenie włączone</button>
         </div>
-        <p class="summary-intro">Ceny w tym konfiguratorze są orientacyjne i służą do przygotowania przykładowej wyceny.</p>
+        <p class="summary-intro">Wycena jest liczona na podstawie cen z katalogu. Przed zamówieniem potwierdzimy dostępność i ostateczny koszt.</p>
         <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
         <span class="progress-label" id="progress-label">0 z 8 wymaganych elementów</span>
         <ul class="summary-list" id="summary-list" aria-live="polite">
           <li class="summary-empty">Wybierz podzespoły, aby zbudować zestaw.</li>
         </ul>
-        <div class="summary-total"><span>Szacunkowa suma</span><strong id="total">0 zł</strong></div>
+        <div class="summary-total"><span>Suma konfiguracji</span><strong id="total">0 zł</strong></div>
+        <div class="cost-breakdown" id="cost-breakdown">
+          <span>Podzespoły <strong id="parts-total">0 zł</strong></span>
+          <span>Montaż <strong id="assembly-total">0 zł</strong></span>
+          <span>Licencje i usługi <strong id="services-total">0 zł</strong></span>
+          <span>Dostawa i akcesoria <strong id="delivery-total">0 zł</strong></span>
+        </div>
+        <section class="power-panel" id="power-panel" aria-labelledby="power-heading">
+          <div class="power-heading"><h3 id="power-heading">Moc i chłodzenie</h3><span id="psu-status">Wybierz podzespoły</span></div>
+          <div class="power-row"><span>Szacowane obciążenie</span><strong id="power-load">—</strong></div>
+          <div class="power-bar-track"><span id="power-bar"></span></div>
+          <div class="thermal-row"><span id="cooling-range">Zakres temperatury: —</span><span id="noise-range">Hałas: —</span></div>
+        </section>
         <div class="summary-check" id="compatibility" role="status" aria-live="polite">Wybierz procesor, aby rozpocząć.</div>
-        <button class="button" id="send-config" type="button" disabled>Wyślij zestaw do wyceny <span aria-hidden="true">↗</span></button>
-        <p class="summary-note">Do sumy doliczany jest montaż i testy: 250 zł. Ostateczną kompatybilność, dostępność części i cenę potwierdzę przed zamówieniem.</p>
+        <div class="config-actions">
+          <button class="button" id="send-config" type="button" disabled>Wyślij zestaw do wyceny <span aria-hidden="true">↗</span></button>
+          <button class="button secondary compact-button" id="copy-config" type="button">Kopiuj konfigurację</button>
+          <button class="button secondary compact-button" id="share-config" type="button">Udostępnij link</button>
+        </div>
+        <div class="compare-actions">
+          <button class="button secondary compact-button" id="save-compare-a" type="button">Zapisz jako konfigurację A</button>
+          <button class="button secondary compact-button" id="save-compare-b" type="button">Zapisz jako konfigurację B</button>
+        </div>
+        <section class="compare-panel" id="compare-panel" aria-labelledby="compare-heading">
+          <div class="compare-heading"><h3 id="compare-heading">Porównanie konfiguracji</h3><button id="clear-compare" type="button">Wyczyść</button></div>
+          <div class="compare-grid" id="compare-grid"><p>Porównaj dwa gotowe warianty zapisane w podsumowaniu.</p></div>
+        </section>
+        <p class="summary-note">Podsumowanie rozdziela podzespoły, system, montaż, akcesoria i dostawę. Ostateczną kompatybilność, dostępność części i cenę potwierdzę przed zamówieniem.</p>
       </aside>
     </div>
   </main>
+
+  <div class="page-loader" id="page-loader" role="status" aria-live="polite" hidden>
+    <div class="loader-card">
+      <span class="loader-spinner" aria-hidden="true"></span>
+      <strong>Przygotowywanie konfiguracji</strong>
+      <span>Sprawdzamy podsumowanie i dane zestawu…</span>
+    </div>
+  </div>
 
   <footer class="builder-footer">
     <div class="wrap"><a class="brand" href="index.html#start"><span class="brand-mark" aria-hidden="true">S</span>Składane z głową</a><span>Przykładowy katalog — nie jest to sklep ani aktualny stan magazynowy.</span></div>
   </footer>
 
-  <script src="js/konfigurator.js" defer></script>
+  <script type="module" src="/src/client/konfigurator.ts"></script>
 </body>
 </html>

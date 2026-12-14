@@ -94,6 +94,10 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-
 .request-item h3 { margin: 0; font-size: .98rem; }
 .request-item p { margin: 10px 0 0; color: #c5c6bd; font-size: .82rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 .request-meta { margin-top: 9px; color: var(--muted); font-size: .73rem; }
+    .request-item-head small, .admin-order-number { color: var(--accent); font-size: .68rem; font-weight: 700; }
+    .request-total { margin: 9px 0 0; color: var(--text); font-size: .78rem; font-weight: 700; }
+    .request-history { display: grid; gap: 4px; margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--line); color: var(--muted); font-size: .68rem; }
+    .admin-order-history { display: grid; flex-basis: 100%; gap: 4px; margin-top: 5px; padding-top: 8px; border-top: 1px solid var(--line); }
 .status-badge { display: inline-flex; align-items: center; padding: 3px 8px; border: 1px solid rgba(199,243,107,.3); border-radius: 999px; color: var(--accent); font-size: .68rem; white-space: nowrap; }
 .empty-state { padding: 18px; color: var(--muted); text-align: center; font-size: .84rem; }
 .stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }

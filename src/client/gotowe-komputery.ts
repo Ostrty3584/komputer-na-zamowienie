@@ -62,3 +62,15 @@ const menuButton = document.querySelector(".menu-toggle");
     });
 
     document.querySelector("#year").textContent = new Date().getFullYear();
+
+    document.querySelectorAll(".gallery-item img, .spec-photo img").forEach((image) => {
+      const markLoaded = () => image.classList.add("loaded");
+      if (image.complete) markLoaded();
+      else image.addEventListener("load", markLoaded, { once: true });
+      image.addEventListener("error", () => {
+        image.classList.add("image-error");
+        image.alt = "Zdjęcie poglądowe tymczasowo niedostępne";
+      }, { once: true });
+    });
+
+export {}
