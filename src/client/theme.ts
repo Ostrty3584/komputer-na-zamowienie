@@ -36,3 +36,13 @@ button?.addEventListener("click", () => {
 window.addEventListener("storage", (event) => {
   if (event.key === storageKey) applyTheme(event.newValue === "light" ? "light" : "dark");
 });
+
+document.addEventListener("keydown", (event) => {
+  const menuButton = document.querySelector<HTMLButtonElement>(".menu-toggle");
+  if (event.key === "Escape" && menuButton?.getAttribute("aria-expanded") === "true") {
+    document.querySelector(".nav-links")?.classList.remove("open");
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-label", "Otwórz menu");
+    menuButton.focus();
+  }
+});

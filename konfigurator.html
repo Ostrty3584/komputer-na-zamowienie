@@ -39,8 +39,8 @@
       <span class="eyebrow">Twój zestaw, Twoje wybory</span>
       <h1>Zbuduj komputer <span>po swojemu.</span></h1>
       <p class="lead">Wybierz procesor AMD lub Intel, kartę graficzną, pamięć, obudowę i monitor. Konfigurator policzy koszt zestawu i sprawdzi podstawową zgodność części.</p>
-      <span class="notice">Ceny podzespołów i montażu są przedstawione w złotych. Ostateczna wycena uwzględnia dostępność.</span>
-      <span class="catalog-date" id="catalog-date">Cena katalogowa aktualizowana: 13 grudnia 2026</span>
+      <span class="notice">Ceny są orientacyjne. Ostateczną cenę i dostępność części potwierdzimy przed zamówieniem.</span>
+      <span class="catalog-date" id="catalog-date">Ceny nie są obecnie aktualizowane automatycznie.</span>
     </section>
 
     <section class="builder-filters wrap" aria-labelledby="filter-heading">
@@ -84,10 +84,19 @@
         </label>
       </div>
       <button class="button" id="apply-filter" type="button">Dobierz propozycję <span aria-hidden="true">→</span></button>
+      <a class="mobile-summary-link" href="#summary">Przejdź do podsumowania ↓</a>
     </section>
 
     <div class="builder-layout wrap" id="components">
-      <section class="component-grid" aria-label="Wybór podzespołów">
+      <section class="builder-steps" aria-label="Wybór podzespołów">
+        <nav class="step-navigation" aria-label="Kroki konfiguratora" hidden>
+          <button type="button" data-step="0">1. Podstawa</button>
+          <button type="button" data-step="1">2. Wydajność</button>
+          <button type="button" data-step="2">3. Pozostałe części</button>
+          <button type="button" data-step="3">4. Dodatki i wyniki</button>
+        </nav>
+        <section class="component-grid step-panel" aria-labelledby="step-base">
+        <div class="step-heading"><span>Krok 1 z 4</span><h2 id="step-base" tabindex="-1">Podstawa komputera</h2><p>Wybierz procesor i zgodną płytę główną.</p></div>
         <div class="component-card">
           <div class="component-title"><h2>Procesor</h2><span>Wymagany</span></div>
           <p>Określa platformę płyty głównej i pamięci.</p>
@@ -100,6 +109,9 @@
           <select id="motherboard" aria-label="Wybierz płytę główną" disabled></select>
           <span class="selection-hint" id="motherboard-hint"></span>
         </div>
+        </section>
+        <section class="component-grid step-panel" aria-labelledby="step-performance">
+        <div class="step-heading"><span>Krok 2 z 4</span><h2 id="step-performance" tabindex="-1">Wydajność i chłodzenie</h2><p>Dobierz grafikę, pamięć i chłodzenie.</p></div>
         <div class="component-card">
           <div class="component-title"><h2>Karta graficzna</h2><span>Wybór</span></div>
           <p>Możesz użyć grafiki zintegrowanej lub dodać osobną kartę.</p>
@@ -118,6 +130,9 @@
           <select id="cooler" aria-label="Wybierz chłodzenie procesora" disabled></select>
           <span class="selection-hint" id="cooler-hint"></span>
         </div>
+        </section>
+        <section class="component-grid step-panel" aria-labelledby="step-parts">
+        <div class="step-heading"><span>Krok 3 z 4</span><h2 id="step-parts" tabindex="-1">Dyski, zasilacz i obudowa</h2><p>Wybierz miejsce na dane oraz pozostałe części zestawu.</p></div>
         <div class="component-card">
           <div class="component-title"><h2>Dysk główny</h2><span>Wymagany</span></div>
           <p>Na system operacyjny, programy i pliki.</p>
@@ -142,6 +157,9 @@
           <select id="case" aria-label="Wybierz obudowę" disabled></select>
           <span class="selection-hint"></span>
         </div>
+        </section>
+        <section class="component-grid step-panel" aria-labelledby="step-extras">
+        <div class="step-heading"><span>Krok 4 z 4</span><h2 id="step-extras" tabindex="-1">Dodatki i szacowana wydajność</h2><p>Wybierz usługi i sprawdź orientacyjne wyniki zestawu.</p></div>
         <div class="component-card">
           <div class="component-title"><h2>Monitor</h2><span>Opcjonalny</span></div>
           <p>Wybierz ekran dopasowany do zastosowania i rozdzielczości.</p>
@@ -180,7 +198,7 @@
         <section class="component-card full fps-panel" id="fps-panel" aria-labelledby="fps-heading">
           <div class="component-title">
             <h2 id="fps-heading">Szacunkowa wydajność w grach</h2>
-            <span>Po systemie operacyjnym</span>
+            <span>Prognoza, nie pomiar</span>
           </div>
           <p id="fps-empty" class="fps-empty">Wybierz procesor i kartę graficzną, aby obliczyć FPS.</p>
           <div id="fps-results" class="fps-results" aria-live="polite"></div>
@@ -199,10 +217,18 @@
           <div id="workload-results" class="workload-results" aria-live="polite"></div>
         </section>
       </section>
+        <div class="step-controls" hidden>
+          <button class="button secondary" id="step-previous" type="button">← Poprzedni krok</button>
+          <button class="button" id="step-next" type="button">Następny krok →</button>
+        </div>
+      </section>
 
-      <aside class="summary" aria-label="Podsumowanie konfiguracji">
+      <aside class="summary" id="summary" aria-label="Podsumowanie konfiguracji">
         <span class="eyebrow">Na bieżąco</span>
-        <h2>Twój zestaw — jak będzie wyglądał?</h2>
+        <h2 tabindex="-1">Twój zestaw</h2>
+        <a class="mobile-summary-link" href="#components">↑ Wróć do wyboru części</a>
+        <details class="summary-details">
+          <summary>Podgląd komputera</summary>
         <div class="pc-preview" id="pc-preview">
           <div class="pc-stage" role="img" aria-label="Poglądowy komputer z przeszklonym bokiem. Widoczne elementy zmieniają się razem z konfiguracją.">
             <img class="pc-layer pc-board-layer" src="assets/components/pc-motherboard.svg" alt="" aria-hidden="true">
@@ -234,12 +260,16 @@
           </div>
           <button class="pc-preview-toggle" id="pc-light-toggle" type="button" aria-pressed="true">◉ Podświetlenie włączone</button>
         </div>
+        </details>
         <p class="summary-intro">Wycena jest liczona na podstawie cen z katalogu. Przed zamówieniem potwierdzimy dostępność i ostateczny koszt.</p>
         <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
         <span class="progress-label" id="progress-label">0 z 8 wymaganych elementów</span>
+        <details class="summary-details">
+          <summary>Wybrane części i usługi</summary>
         <ul class="summary-list" id="summary-list" aria-live="polite">
           <li class="summary-empty">Wybierz podzespoły, aby zbudować zestaw.</li>
         </ul>
+        </details>
         <div class="summary-total"><span>Suma konfiguracji</span><strong id="total">0 zł</strong></div>
         <div class="cost-breakdown" id="cost-breakdown">
           <span>Podzespoły <strong id="parts-total">0 zł</strong></span>
@@ -259,6 +289,8 @@
           <button class="button secondary compact-button" id="copy-config" type="button">Kopiuj konfigurację</button>
           <button class="button secondary compact-button" id="share-config" type="button">Udostępnij link</button>
         </div>
+        <details class="summary-details">
+          <summary>Porównaj konfiguracje</summary>
         <div class="compare-actions">
           <button class="button secondary compact-button" id="save-compare-a" type="button">Zapisz jako konfigurację A</button>
           <button class="button secondary compact-button" id="save-compare-b" type="button">Zapisz jako konfigurację B</button>
@@ -267,6 +299,7 @@
           <div class="compare-heading"><h3 id="compare-heading">Porównanie konfiguracji</h3><button id="clear-compare" type="button">Wyczyść</button></div>
           <div class="compare-grid" id="compare-grid"><p>Porównaj dwa gotowe warianty zapisane w podsumowaniu.</p></div>
         </section>
+        </details>
         <p class="summary-note">Podsumowanie rozdziela podzespoły, system, montaż, akcesoria i dostawę. Ostateczną kompatybilność, dostępność części i cenę potwierdzę przed zamówieniem.</p>
       </aside>
     </div>

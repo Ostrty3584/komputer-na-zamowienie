@@ -528,7 +528,7 @@ const catalog = {
           track.append(bar);
           const value = document.createElement("strong");
           value.className = "fps-row-value";
-          value.textContent = `${fps} FPS`;
+          value.textContent = `~${fps} FPS`;
           row.append(label, track, value);
           gameBlock.append(row);
         });
@@ -812,6 +812,40 @@ const catalog = {
     })();
     if (savedState) restoreConfigurationState(savedState);
     updateSummary();
+
+    const stepPanels = document.querySelectorAll<HTMLElement>(".step-panel");
+    const stepNavigation = document.querySelector<HTMLElement>(".step-navigation");
+    const stepControls = document.querySelector<HTMLElement>(".step-controls");
+    const stepButtons = document.querySelectorAll<HTMLButtonElement>(".step-navigation button");
+    const previousStep = document.querySelector<HTMLButtonElement>("#step-previous");
+    const nextStep = document.querySelector<HTMLButtonElement>("#step-next");
+    const summaryHeading = document.querySelector<HTMLElement>("#summary h2");
+    if (!stepNavigation || !stepControls || !previousStep || !nextStep || !summaryHeading || stepPanels.length !== stepButtons.length || stepPanels.length === 0) {
+      throw new Error("Nie udało się uruchomić kroków konfiguratora.");
+    }
+
+    let activeStep = 0;
+    function showStep(index: number, focus = false) {
+      activeStep = index;
+      stepPanels.forEach((panel, panelIndex) => { panel.hidden = panelIndex !== index; });
+      stepButtons.forEach((button, buttonIndex) => {
+        if (buttonIndex === index) button.setAttribute("aria-current", "step");
+        else button.removeAttribute("aria-current");
+      });
+      previousStep.disabled = index === 0;
+      nextStep.textContent = index === stepPanels.length - 1 ? "Zobacz podsumowanie →" : "Następny krok →";
+      if (focus) stepPanels[index].querySelector<HTMLElement>(".step-heading h2")?.focus();
+    }
+
+    stepButtons.forEach((button, index) => button.addEventListener("click", () => showStep(index, true)));
+    previousStep.addEventListener("click", () => showStep(activeStep - 1, true));
+    nextStep.addEventListener("click", () => {
+      if (activeStep < stepPanels.length - 1) showStep(activeStep + 1, true);
+      else summaryHeading.focus();
+    });
+    showStep(0);
+    stepNavigation.hidden = false;
+    stepControls.hidden = false;
 
     document.querySelector("#cpu").addEventListener("change", updateProcessorDependencies);
     document.querySelector("#motherboard").addEventListener("change", updateBoardDependencies);

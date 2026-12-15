@@ -44,6 +44,9 @@ Zdjęcia używane na stronie są poglądowe, dopóki nie zostaną zastąpione w�
 
 ## Panele i zgłoszenia
 
+- W konfiguratorze wybór części podzielono na cztery kroki; między krokami można przechodzić bez utraty wybranych opcji.
+- Ceny w katalogu są orientacyjne i nie są aktualizowane automatycznie. Przed wyceną należy potwierdzić modele, ceny i dostępność u dostawcy.
+- Wyniki FPS w konfiguratorze są szacunkami, nie wynikami pomiarów.
 - `logowanie.html` — logowanie oraz rejestracja klientów.
 - `panel-klienta.html` — składanie zgłoszeń i podgląd ich statusów.
 - `panel-admina.html` — lista klientów, zgłoszeń i wybranych podzespołów oraz zmiana statusu.

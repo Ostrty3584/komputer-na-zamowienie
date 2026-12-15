@@ -42,6 +42,15 @@
     .hero .notice { display: inline-block; padding: 7px 11px; border: 1px solid rgba(199,243,107,.24); border-radius: 5px; background: rgba(199,243,107,.06); color: #dfe0d8; font-size: .78rem; }
     .builder-layout { display: grid; grid-template-columns: minmax(0, 1fr) 335px; align-items: start; gap: 22px; padding-bottom: 80px; }
     .component-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+    .step-panel[hidden], .step-navigation[hidden], .step-controls[hidden] { display: none; }
+    .step-navigation { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .step-navigation button { min-height: 42px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--text); font-weight: 650; cursor: pointer; }
+    .step-navigation button[aria-current="step"] { border-color: var(--accent); color: var(--accent); }
+    .step-heading { grid-column: 1 / -1; padding: 8px 0; }
+    .step-heading span { color: var(--accent); font-size: .73rem; font-weight: 750; text-transform: uppercase; letter-spacing: .1em; }
+    .step-heading h2 { margin: 8px 0; font-size: 1.6rem; }
+    .step-heading p { margin: 0; color: var(--muted); font-size: .85rem; }
+    .step-controls { display: flex; justify-content: space-between; gap: 12px; margin-top: 20px; }
     .component-card { min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
     .component-card.full { grid-column: 1 / -1; }
     .component-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 7px; }
@@ -54,6 +63,9 @@
     .selection-hint { display: block; min-height: 18px; margin-top: 8px; color: var(--accent); font-size: .73rem; }
     .summary { position: sticky; top: 20px; padding: 22px; border: 1px solid rgba(199,243,107,.32); border-radius: 9px; background: var(--surface); }
     .summary h2 { margin: 0 0 4px; font-size: 1.35rem; }
+    .summary-details { padding: 0; margin: 12px 0; border: 1px solid var(--line); border-radius: 8px; }
+    .summary-details > summary { padding: 11px 12px; color: var(--text); font-size: .8rem; font-weight: 700; cursor: pointer; }
+    .summary-details[open] { padding: 0 10px 10px; }
     .summary-intro { margin-bottom: 17px; color: var(--muted); font-size: .79rem; }
     .pc-preview { overflow: hidden; padding: 12px; margin: 14px 0 17px; border: 1px solid var(--line); border-radius: 7px; background: radial-gradient(ellipse at 50% 43%, rgba(199,243,107,.1), transparent 67%), #12140f; }
     .pc-preview.lights-off { background: radial-gradient(ellipse at 50% 43%, rgba(164,167,154,.08), transparent 67%), #12140f; }
@@ -190,6 +202,7 @@
     .loader-spinner { width: 34px; height: 34px; border: 3px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: loader-spin .75s linear infinite; }
     @keyframes loader-spin { to { transform: rotate(360deg); } }
     .builder-footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+    .mobile-summary-link { display: none; }
 
     @media (max-width: 1050px) {
       .nav { min-height: 68px; gap: 16px; }
@@ -207,8 +220,12 @@
       .component-grid { grid-template-columns: 1fr; }
       .component-card.full { grid-column: auto; }
       .component-card { padding: 17px; }
-      .filter-heading { align-items: flex-start; }
-      .filter-grid { grid-template-columns: 1fr 1fr; }
+      .component-title { flex-wrap: wrap; }
+      .component-title span { flex: 0 1 auto; }
+      .filter-heading { align-items: flex-start; flex-wrap: wrap; }
+      .filter-grid label, .component-card p, .summary-intro { font-size: .88rem; }
+      .component-title span, .selection-hint, .summary-note { font-size: .78rem; }
+      select, .filter-grid select, .service-options select { font-size: 16px; }
       .cost-breakdown { grid-template-columns: 1fr; }
       .config-actions, .compare-actions { grid-template-columns: 1fr; }
       .config-actions .button:first-child { grid-column: auto; }
@@ -220,7 +237,8 @@
       .fps-row-value { font-size: .66rem; }
       .filter-grid { grid-template-columns: 1fr; }
       .builder-layout { gap: 14px; padding-bottom: 55px; }
-      .summary { padding: 18px; }
+      .summary { grid-row: auto; padding: 18px; }
+      .mobile-summary-link { display: inline-flex; min-height: 44px; align-items: center; color: var(--accent); font-size: .88rem; font-weight: 700; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
