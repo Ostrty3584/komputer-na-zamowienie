@@ -59,11 +59,18 @@ const catalog = {
         { id: "asrock-a620m-hdv", name: "ASRock A620M-HDV/M.2 · mATX", price: 399, socket: "AM5", memory: "DDR5", size: "mATX" },
         { id: "msi-b650m", name: "MSI PRO B650M-P · mATX", price: 549, socket: "AM5", memory: "DDR5", size: "mATX" },
         { id: "gigabyte-b650m-eagle", name: "Gigabyte B650M EAGLE · mATX", price: 699, socket: "AM5", memory: "DDR5", size: "mATX" },
+        { id: "asrock-b650m-pro-rs", name: "ASRock B650M Pro RS DDR5 · mATX", price: 599, socket: "AM5", memory: "DDR5", size: "mATX" },
+        { id: "asrock-b650-pro-rs", name: "ASRock B650 Pro RS DDR5 · ATX", price: 659, socket: "AM5", memory: "DDR5", size: "ATX" },
+        { id: "asus-prime-b650-plus-wifi", name: "ASUS PRIME B650-PLUS WIFI DDR5 · ATX", price: 709, socket: "AM5", memory: "DDR5", size: "ATX" },
+        { id: "gigabyte-b650-eagle", name: "Gigabyte B650 EAGLE DDR5 · ATX", price: 499, socket: "AM5", memory: "DDR5", size: "ATX" },
+        { id: "gigabyte-b650-eagle-ax", name: "Gigabyte B650 EAGLE AX DDR5 · ATX", price: 545, socket: "AM5", memory: "DDR5", size: "ATX" },
+        { id: "gigabyte-b650e-eagle", name: "Gigabyte B650E EAGLE DDR5 · ATX", price: 623, socket: "AM5", memory: "DDR5", size: "ATX" },
         { id: "msi-b650-gaming-plus", name: "MSI B650 GAMING PLUS WIFI · ATX", price: 799, socket: "AM5", memory: "DDR5", size: "ATX" },
         { id: "msi-b650-tomahawk", name: "MSI MAG B650 TOMAHAWK WIFI · ATX", price: 899, socket: "AM5", memory: "DDR5", size: "ATX" },
         { id: "asus-tuf-b650-wifi", name: "ASUS TUF GAMING B650-PLUS WIFI · ATX", price: 629, socket: "AM5", memory: "DDR5", size: "ATX" },
         { id: "asrock-b650i", name: "ASRock B650I Lightning WiFi · Mini-ITX", price: 999, socket: "AM5", memory: "DDR5", size: "Mini-ITX" },
         { id: "msi-b850m", name: "MSI PRO B850M-A WIFI · mATX", price: 799, socket: "AM5", memory: "DDR5", size: "mATX" },
+        { id: "asrock-b850-pro-a", name: "ASRock B850 Pro-A DDR5 · ATX", price: 681, socket: "AM5", memory: "DDR5", size: "ATX" },
         { id: "msi-b850-gaming-plus", name: "MSI B850 GAMING PLUS WIFI · ATX", price: 999, socket: "AM5", memory: "DDR5", size: "ATX" },
         { id: "gigabyte-x670-aorus", name: "Gigabyte X670 AORUS ELITE AX · ATX", price: 1499, socket: "AM5", memory: "DDR5", size: "ATX" },
         { id: "msi-x870e", name: "MSI MAG X870E TOMAHAWK WIFI · ATX", price: 1499, socket: "AM5", memory: "DDR5", size: "ATX" },
@@ -94,6 +101,7 @@ const catalog = {
         { id: "asus-prime-h810m-e-csm", name: "ASUS PRIME H810M-E-CSM DDR5 · mATX", price: 349, socket: "LGA1851", memory: "DDR5", size: "mATX" },
         { id: "gigabyte-h810m-s2h", name: "Gigabyte H810M S2H DDR5 · mATX", price: 446, socket: "LGA1851", memory: "DDR5", size: "mATX" },
         { id: "msi-b860m", name: "MSI PRO B860M-A WIFI · mATX", price: 899, socket: "LGA1851", memory: "DDR5", size: "mATX" },
+        { id: "asus-prime-b860m-a-wifi", name: "ASUS PRIME B860M-A WIFI DDR5 · mATX", price: 779, socket: "LGA1851", memory: "DDR5", size: "mATX" },
         { id: "asrock-b860-pro-a", name: "ASRock B860 Pro-A DDR5 · ATX", price: 553, socket: "LGA1851", memory: "DDR5", size: "ATX" },
         { id: "asrock-b860-pro-a-wifi", name: "ASRock B860 PRO-A WIFI DDR5 · ATX", price: 668, socket: "LGA1851", memory: "DDR5", size: "ATX" },
         { id: "asrock-b860-pro-rs", name: "ASRock B860 Pro RS DDR5 · ATX", price: 653, socket: "LGA1851", memory: "DDR5", size: "ATX" },
@@ -151,7 +159,16 @@ const catalog = {
         { id: "ddr5-48-6000", name: "48 GB DDR5 · 2 × 24 GB · 6000 MHz", price: 3999, type: "DDR5" },
         { id: "ddr5-64", name: "64 GB DDR5 · 2 × 32 GB · 6000 MHz", price: 999, type: "DDR5" },
         { id: "ddr5-96", name: "96 GB DDR5 · 2 × 48 GB · 6000 MHz", price: 1499, type: "DDR5" },
-        { id: "ddr5-128", name: "128 GB DDR5 · 2 × 64 GB · 5600 MHz", price: 2299, type: "DDR5" }
+        { id: "ddr5-128", name: "128 GB DDR5 · 2 × 64 GB · 5600 MHz", price: 2299, type: "DDR5" },
+        { id: "ddr5-kingston-fury-8-5600", name: "8 GB DDR5 · 1 × 8 GB · 5600 MHz CL40 · Kingston FURY Beast (KF556C40BB-8)", price: 839, type: "DDR5" },
+        { id: "ddr5-kingston-fury-16-5600", name: "16 GB DDR5 · 1 × 16 GB · 5600 MHz CL40 · Kingston FURY Beast (KF556C40BB-16)", price: 1429, type: "DDR5" },
+        { id: "ddr5-kingston-fury-16-kit-5200", name: "16 GB DDR5 · 2 × 8 GB · 5200 MHz CL40 · Kingston FURY Beast (KF552C40BBK2-16)", price: 1515, type: "DDR5" },
+        { id: "ddr5-goodram-irdm-32-6000", name: "32 GB DDR5 · 2 × 16 GB · 6000 MHz CL30 · GOODRAM IRDM RGB (IRG-60D5L30S/32GDC)", price: 2449, type: "DDR5" },
+        { id: "ddr5-kingston-fury-32-6000", name: "32 GB DDR5 · 2 × 16 GB · 6000 MHz CL36 · Kingston FURY Beast EXPO (KF560C36BBE2K2-32)", price: 2904, type: "DDR5" },
+        { id: "ddr5-corsair-vengeance-32-6000", name: "32 GB DDR5 · 2 × 16 GB · 6000 MHz CL36 · Corsair Vengeance RGB White (CMH32GX5M2E6000Z36W)", price: 3059, type: "DDR5" },
+        { id: "ddr5-crucial-pro-32-5600", name: "32 GB DDR5 · 2 × 16 GB · 5600 MHz CL46 · Crucial Pro (CP2K16G56C46U5)", price: 3186, type: "DDR5" },
+        { id: "ddr5-crucial-32-5600", name: "32 GB DDR5 · 1 × 32 GB · 5600 MHz CL46 · Crucial (CT32G56C46U5)", price: 3278, type: "DDR5" },
+        { id: "ddr5-crucial-64-5600", name: "64 GB DDR5 · 2 × 32 GB · 5600 MHz CL46 · Crucial (CT2K32G56C46U5)", price: 6221, type: "DDR5" }
       ],
       cooler: [
         { id: "boxed", name: "Chłodzenie BOX · w zestawie z procesorem", price: 0, sockets: ["AM4", "AM5", "LGA1700", "LGA1851"] },
@@ -300,6 +317,132 @@ const catalog = {
 
     function money(value) {
       return new Intl.NumberFormat("pl-PL", { style: "currency", currency: "PLN", maximumFractionDigits: 0 }).format(value);
+    }
+
+    const picker = document.querySelector<HTMLDialogElement>("#component-picker");
+    const pickerHeading = document.querySelector<HTMLElement>("#picker-heading");
+    const pickerSearch = document.querySelector<HTMLInputElement>("#picker-search");
+    const pickerSort = document.querySelector<HTMLSelectElement>("#picker-sort");
+    const pickerNotice = document.querySelector<HTMLElement>("#picker-notice");
+    const pickerCount = document.querySelector<HTMLElement>("#picker-count");
+    const pickerResults = document.querySelector<HTMLElement>("#picker-results");
+    const pickerEmpty = document.querySelector<HTMLElement>("#picker-empty");
+    const pickerMore = document.querySelector<HTMLButtonElement>("#picker-more");
+    const pickerClear = document.querySelector<HTMLButtonElement>("#picker-clear");
+    const pickerClose = document.querySelector<HTMLButtonElement>("#picker-close");
+    if (!picker || !pickerHeading || !pickerSearch || !pickerSort || !pickerNotice || !pickerCount || !pickerResults || !pickerEmpty || !pickerMore || !pickerClear || !pickerClose) {
+      throw new Error("Nie znaleziono elementów katalogu podzespołów.");
+    }
+
+    const pickerTriggers = new Map<string, HTMLButtonElement>();
+    let activePicker: HTMLSelectElement | null = null;
+    let pickerVisibleCount = 8;
+
+    function syncPickerTriggers() {
+      pickerTriggers.forEach((trigger, id) => {
+        const select = document.querySelector<HTMLSelectElement>(`#${id}`);
+        if (!select) throw new Error(`Nie znaleziono pola podzespołu: ${id}`);
+        trigger.disabled = select.disabled;
+        trigger.textContent = select.disabled
+          ? select.options[0]?.textContent || "Wybór niedostępny"
+          : select.value ? "Zmień wybór →" : "Przeglądaj i wybierz →";
+        trigger.setAttribute("aria-label", `${select.value ? "Zmień" : "Wybierz"}: ${labels[id]}`);
+      });
+    }
+
+    function normalizeSearch(value: string) {
+      return value.toLocaleLowerCase("pl-PL").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ł/g, "l");
+    }
+
+    function renderPicker() {
+      if (!activePicker) return;
+      const terms = normalizeSearch(pickerSearch.value.trim()).split(/\s+/).filter(Boolean);
+      const products = [...activePicker.options]
+        .filter((option) => option.value)
+        .map((option) => productById[option.value])
+        .filter((product) => terms.every((term) => normalizeSearch(`${product.name} ${product.price}`).includes(term)));
+      products.sort((a, b) => pickerSort.value === "name"
+        ? a.name.localeCompare(b.name, "pl")
+        : pickerSort.value === "price-desc" ? b.price - a.price : a.price - b.price);
+
+      pickerResults.replaceChildren();
+      products.slice(0, pickerVisibleCount).forEach((product) => {
+        const option = document.createElement("button");
+        option.type = "button";
+        option.className = "picker-option";
+        option.setAttribute("aria-pressed", String(activePicker?.value === product.id));
+        const name = document.createElement("span");
+        name.className = "picker-option-name";
+        name.textContent = `${product.name}${activePicker?.value === product.id ? " · Wybrano" : ""}`;
+        const price = document.createElement("span");
+        price.className = "picker-option-price";
+        price.textContent = money(product.price);
+        option.append(name, price);
+        option.addEventListener("click", () => {
+          if (!activePicker) return;
+          if (activePicker.value !== product.id) {
+            activePicker.value = product.id;
+            activePicker.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+          picker.close();
+        });
+        pickerResults.append(option);
+      });
+      pickerCount.textContent = `Pokazano ${Math.min(products.length, pickerVisibleCount)} z ${products.length} pozycji`;
+      pickerEmpty.hidden = products.length > 0;
+      pickerMore.hidden = products.length <= pickerVisibleCount;
+      pickerClear.disabled = !activePicker.value;
+    }
+
+    if (typeof picker.showModal === "function") {
+      Object.keys(labels).forEach((id) => {
+        const select = document.querySelector<HTMLSelectElement>(`#${id}`);
+        if (!select) throw new Error(`Nie znaleziono pola podzespołu: ${id}`);
+        const trigger = document.createElement("button");
+        trigger.type = "button";
+        trigger.className = "picker-trigger";
+        trigger.setAttribute("aria-haspopup", "dialog");
+        trigger.addEventListener("click", () => {
+          activePicker = select;
+          pickerHeading.textContent = `Wybierz: ${labels[id]}`;
+          pickerSearch.value = "";
+          pickerSort.value = "price-asc";
+          pickerVisibleCount = 8;
+          const notice = id === "cpu"
+            ? "Zmiana procesora zresetuje wybór płyty, grafiki, chłodzenia, pamięci i obudowy."
+            : id === "motherboard" ? "Zmiana płyty zresetuje wybór pamięci i obudowy." : "";
+          pickerNotice.textContent = select.value ? notice : "";
+          pickerNotice.hidden = !pickerNotice.textContent;
+          renderPicker();
+          picker.showModal();
+          pickerSearch.focus();
+        });
+        select.before(trigger);
+        select.hidden = true;
+        pickerTriggers.set(id, trigger);
+      });
+      pickerSearch.addEventListener("input", () => { pickerVisibleCount = 8; renderPicker(); });
+      pickerSort.addEventListener("change", () => { pickerVisibleCount = 8; renderPicker(); });
+      pickerMore.addEventListener("click", () => {
+        const previousCount = pickerVisibleCount;
+        pickerVisibleCount += 8;
+        renderPicker();
+        if (pickerMore.hidden) pickerResults.querySelectorAll<HTMLButtonElement>("button")[previousCount]?.focus();
+      });
+      pickerClear.addEventListener("click", () => {
+        if (!activePicker) return;
+        activePicker.value = "";
+        activePicker.dispatchEvent(new Event("change", { bubbles: true }));
+        picker.close();
+      });
+      picker.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          event.preventDefault();
+          event.stopPropagation();
+          picker.close();
+        }
+      });
+      pickerClose.addEventListener("click", () => picker.close());
     }
 
     function populate(selectId, products, placeholder, selectedId) {
@@ -810,6 +953,7 @@ const catalog = {
         elements.status.textContent = issues.length ? `Uwaga: ${issues.join(" ")}` : "Wybrano · zgodność zestawu w podsumowaniu";
         elements.status.classList.toggle("warning", issues.length > 0);
       });
+      syncPickerTriggers();
 
       const list = document.querySelector("#summary-list");
       list.replaceChildren();

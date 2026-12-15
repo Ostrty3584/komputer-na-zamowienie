@@ -120,7 +120,7 @@
         </div>
         <div class="component-card">
           <div class="component-title"><h2>Pamięć RAM</h2><span>Wymagana</span></div>
-          <p>Typ pamięci zostanie dopasowany do płyty głównej.</p>
+          <p>Typ pamięci zostanie dopasowany do płyty. Pojemność, taktowanie i profile XMP/EXPO wymagają potwierdzenia.</p>
           <select id="memory" aria-label="Wybierz pamięć RAM" disabled></select>
           <span class="selection-hint" id="memory-hint"></span>
         </div>
@@ -303,10 +303,43 @@
           <div class="compare-grid" id="compare-grid"><p>Porównaj dwa gotowe warianty zapisane w podsumowaniu.</p></div>
         </section>
         </details>
-        <p class="summary-note">Część pozycji opisuje typ podzespołu, a nie konkretny model. Długość kart jest orientacyjna; konfigurator nie sprawdza m.in. wersji BIOS-u, możliwości sekcji zasilania płyty głównej, wszystkich złączy dysków ani miejsca na chłodzenie. Ostateczną kompatybilność, dostępność i cenę potwierdzę przed zamówieniem.</p>
+        <p class="summary-note">Część pozycji opisuje typ podzespołu, a nie konkretny model; ceny starszych, ogólnych pozycji RAM mogą znacząco odbiegać od aktualnych ofert. Długość kart jest orientacyjna; konfigurator nie sprawdza m.in. wersji BIOS-u, możliwości sekcji zasilania płyty głównej, pojemności i taktowania pamięci, profili XMP/EXPO, wszystkich złączy dysków ani miejsca na chłodzenie. Ostateczną kompatybilność, dostępność i cenę potwierdzę przed zamówieniem.</p>
       </aside>
     </div>
   </main>
+
+  <dialog class="component-picker" id="component-picker" aria-labelledby="picker-heading">
+    <div class="picker-header">
+      <div>
+        <span class="picker-kicker">Katalog podzespołów</span>
+        <h2 id="picker-heading">Wybierz część</h2>
+      </div>
+      <button class="picker-close" id="picker-close" type="button" aria-label="Zamknij wybór">×</button>
+    </div>
+    <div class="picker-filters">
+      <label for="picker-search">Wyszukaj
+        <input id="picker-search" type="search" placeholder="Np. Intel, DDR4, 1 TB" autocomplete="off">
+      </label>
+      <label for="picker-sort">Sortuj
+        <select id="picker-sort">
+          <option value="price-asc">Cena: od najniższej</option>
+          <option value="price-desc">Cena: od najwyższej</option>
+          <option value="name">Nazwa: A–Z</option>
+        </select>
+      </label>
+    </div>
+    <p class="picker-notice" id="picker-notice" hidden></p>
+    <p class="picker-count" id="picker-count" role="status"></p>
+    <div class="picker-scroll">
+      <div class="picker-results" id="picker-results"></div>
+      <p class="picker-empty" id="picker-empty" hidden>Brak wyników. Spróbuj innej nazwy lub usuń część wyszukiwania.</p>
+      <button class="picker-more" id="picker-more" type="button" hidden>Pokaż więcej</button>
+    </div>
+    <div class="picker-footer">
+      <span>Ceny orientacyjne · zgodność wymaga potwierdzenia</span>
+      <button id="picker-clear" type="button">Wyczyść wybór</button>
+    </div>
+  </dialog>
 
   <div class="mobile-price-bar" id="mobile-price-bar" hidden>
     <div><span>Suma orientacyjna</span><strong id="mobile-total">0 zł</strong></div>
