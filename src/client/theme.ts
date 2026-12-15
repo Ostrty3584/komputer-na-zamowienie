@@ -1,0 +1,38 @@
+import "../../css/theme.css";
+
+type Theme = "dark" | "light";
+
+const storageKey = "site-theme";
+const button = document.querySelector<HTMLButtonElement>(".theme-toggle");
+
+function applyTheme(theme: Theme) {
+  document.documentElement.dataset.theme = theme;
+  if (button) {
+    const light = theme === "light";
+    button.textContent = light ? "☾ Ciemny" : "☀ Jasny";
+    button.setAttribute("aria-label", light ? "Włącz ciemny motyw" : "Włącz jasny motyw");
+    button.setAttribute("aria-pressed", String(light));
+  }
+}
+
+let savedTheme: string | null = null;
+try {
+  savedTheme = localStorage.getItem(storageKey);
+} catch (error) {
+  console.warn("Nie można odczytać zapisanego motywu.", error);
+}
+applyTheme(savedTheme === "light" ? "light" : "dark");
+
+button?.addEventListener("click", () => {
+  const theme = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+  applyTheme(theme);
+  try {
+    localStorage.setItem(storageKey, theme);
+  } catch (error) {
+    console.warn("Nie można zapisać wybranego motywu.", error);
+  }
+});
+
+window.addEventListener("storage", (event) => {
+  if (event.key === storageKey) applyTheme(event.newValue === "light" ? "light" : "dark");
+});
