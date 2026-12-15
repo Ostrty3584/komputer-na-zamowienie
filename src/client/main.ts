@@ -1,3 +1,48 @@
+const heroModel = document.querySelector("model-viewer.hero-model-viewer");
+if (heroModel) {
+  const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const styleHeroModel = () => {
+    if (!heroModel.loaded) return;
+
+    for (const material of heroModel.model.materials) {
+      if (material.name === "gaming-pc_body_pbr") {
+        material.pbrMetallicRoughness.setBaseColorFactor([0.38, 0.42, 0.31, 1]);
+      } else if (material.name.includes("fan_blades")) {
+        material.pbrMetallicRoughness.setBaseColorFactor([0.76, 0.8, 0.68, 1]);
+      } else if (material.name.includes("fan_hub")) {
+        material.pbrMetallicRoughness.setBaseColorFactor([0.78, 0.95, 0.35, 1]);
+      } else if (material.name.includes("rgb_")) {
+        material.setEmissiveFactor([0.35, 0.85, 0.12]);
+      }
+    }
+
+    updateModelMotion();
+  };
+  function updateModelMotion() {
+    const shouldAnimate = !motionPreference.matches && !document.hidden;
+    heroModel.toggleAttribute("auto-rotate", shouldAnimate);
+
+    if (!heroModel.loaded) return;
+
+    if (shouldAnimate && heroModel.availableAnimations.includes("fans_spin")) {
+      heroModel.animationName = "fans_spin";
+      heroModel.play({ repetitions: Infinity });
+    } else {
+      heroModel.pause();
+    }
+  };
+
+  updateModelMotion();
+  motionPreference.addEventListener("change", updateModelMotion);
+  document.addEventListener("visibilitychange", updateModelMotion);
+  heroModel.addEventListener("load", styleHeroModel, { once: true });
+  import("@google/model-viewer")
+    .then(styleHeroModel)
+    .catch((error) => {
+      console.error("Nie udało się załadować przeglądarki modelu 3D:", error);
+    });
+}
+
 const menuButton = document.querySelector(".menu-toggle");
     const navLinks = document.querySelector(".nav-links");
 

@@ -52,7 +52,23 @@
             <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 12 4 4L19 6"/></svg>Staranny montaż i testy</span>
           </div>
         </div>
-        <div class="hero-art" role="img" aria-label="Komputer stacjonarny z podświetleniem">
+        <div class="hero-art">
+          <model-viewer
+            class="hero-model-viewer"
+            src="/assets/gaming-pc.glb"
+            alt="Trójwymiarowy komputer z obracającymi się wentylatorami i górną kratką wentylacyjną"
+            camera-controls
+            disable-zoom
+            auto-rotate
+            rotation-per-second="4deg"
+            auto-rotate-delay="0"
+            camera-orbit="145deg 55deg 96%"
+            environment-image="neutral"
+            shadow-intensity="1.1"
+            shadow-softness="0.8"
+            exposure="1.1"
+            interaction-prompt="auto"
+          ></model-viewer>
           <div class="art-label">
             <div><strong>Twój pomysł. Mój montaż.</strong><span>Od pierwszej rozmowy do gotowego zestawu.</span></div>
             <div class="art-number">01</div>

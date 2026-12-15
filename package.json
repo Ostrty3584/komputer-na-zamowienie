@@ -13,7 +13,9 @@
     "create-admin": "node --env-file-if-exists=.env scripts/create-admin.js"
   },
   "dependencies": {
-    "pg": "^8.16.3"
+    "@google/model-viewer": "^4.4.0",
+    "pg": "^8.16.3",
+    "three": "^0.183.2"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
