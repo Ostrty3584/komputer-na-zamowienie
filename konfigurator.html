@@ -83,12 +83,15 @@
           </select>
         </label>
       </div>
+      <p class="profile-hint">Budżet obejmuje cały zestaw wraz z wybranym monitorem, dodatkami, systemem, montażem i dostawą.</p>
+      <p class="profile-message warning" id="profile-error" role="status" hidden></p>
       <button class="button" id="apply-filter" type="button">Dobierz propozycję <span aria-hidden="true">→</span></button>
       <a class="mobile-summary-link" href="#summary">Przejdź do podsumowania ↓</a>
     </section>
 
     <div class="builder-layout wrap" id="components">
       <section class="builder-steps" aria-label="Wybór podzespołów">
+        <p class="profile-message" id="profile-result" role="status" hidden></p>
         <nav class="step-navigation" aria-label="Kroki konfiguratora" hidden>
           <button type="button" data-step="0">1. Podstawa</button>
           <button type="button" data-step="1">2. Wydajność</button>

@@ -1147,43 +1147,105 @@ const catalog = {
 
     function setSelectIfAvailable(id, value) {
       const element = document.querySelector(`#${id}`);
-      if (element && [...element.options].some((option) => option.value === value)) {
-        element.value = value;
-        element.dispatchEvent(new Event("change"));
+      if (!element || ![...element.options].some((option) => option.value === value)) {
+        throw new Error(`Nie można wybrać części ${value} w polu ${id}.`);
       }
+      element.value = value;
+      element.dispatchEvent(new Event("change"));
     }
 
+    type QuickProfile = {
+      cpu: string; motherboard: string; graphics: string; memory: string;
+      cooler: string; storage: string; power: string; case: string;
+    };
+
+    const basicProfile: QuickProfile = {
+      cpu: "intel-i3-12100", motherboard: "msi-pro-h610m-e-ddr4", graphics: "integrated",
+      memory: "ddr4-16", cooler: "boxed", storage: "sata-480gb", power: "psu-400", case: "case-matx"
+    };
+    const gamingProfiles: QuickProfile[] = [
+      { cpu: "ryzen-5-5600", motherboard: "gigabyte-b550m", graphics: "rx-6600", memory: "ddr4-16", cooler: "boxed", storage: "nvme-500gb-gen4", power: "psu-550", case: "case-matx" },
+      { cpu: "ryzen-5-8400f", motherboard: "msi-b650m", graphics: "rx-7600", memory: "ddr5-kingston-fury-16-kit-5200", cooler: "boxed", storage: "nvme-1tb", power: "psu-750-bronze", case: "case-atx" },
+      { cpu: "ryzen-7-7800x3d", motherboard: "msi-b650m", graphics: "rx-7800-xt", memory: "ddr5-goodram-irdm-32-6000", cooler: "tower-premium", storage: "nvme-2tb", power: "psu-850", case: "case-atx-airflow" },
+      { cpu: "ryzen-9800x3d", motherboard: "msi-b650m", graphics: "rtx-5080", memory: "ddr5-goodram-irdm-32-6000", cooler: "tower-premium", storage: "nvme-4tb", power: "psu-1000", case: "case-premium" }
+    ];
+    const profileOverrides: Record<string, Partial<QuickProfile>[]> = {
+      gaming: [{}, {}, {}, {}],
+      work: [
+        { cpu: "ryzen-7-5700g", graphics: "integrated", memory: "ddr4-32", storage: "nvme-1tb", power: "psu-500" },
+        { cpu: "ryzen-7-9700x", graphics: "integrated", cooler: "tower-premium", storage: "nvme-2tb", power: "psu-550" },
+        { cpu: "ryzen-9-9900x", motherboard: "msi-b650-tomahawk", graphics: "integrated", storage: "nvme-8tb", power: "psu-550" },
+        { cpu: "ryzen-9-9950x", motherboard: "msi-x870e", graphics: "integrated", memory: "ddr5-crucial-64-5600", cooler: "aio-360", power: "psu-750" }
+      ],
+      creator: [
+        { graphics: "rtx-3050", memory: "ddr4-32", storage: "sata-480gb" },
+        { cpu: "ryzen-7600", graphics: "rtx-4060", storage: "nvme-500gb-gen4" },
+        { cpu: "ryzen-7-7700", graphics: "rtx-5070", cooler: "tower-basic", case: "case-atx" },
+        { cpu: "ryzen-9-9900x" }
+      ],
+      ai: [
+        { graphics: "rtx-3050", memory: "ddr4-32", storage: "sata-480gb" },
+        { graphics: "rtx-4060" },
+        { cpu: "ryzen-7600", graphics: "rtx-5070" },
+        { cpu: "ryzen-9-9900x" }
+      ]
+    };
+
     function applyProfile() {
-      const budget = Number(document.querySelector("#budget-filter").value || "15000");
+      const budgetValue = document.querySelector("#budget-filter").value;
+      const budget = budgetValue ? Number(budgetValue) : Infinity;
       const purpose = document.querySelector("#purpose-filter").value;
-      let profile;
-      if (purpose === "ai" || budget >= 15000) {
-        profile = { cpu: "ryzen-9-9950x", motherboard: "msi-x870e", gpu: "rtx-5090", memory: "ddr5-128", cooler: "aio-360", storage: "nvme-4tb", power: "psu-1200", case: "case-full-tower" };
-      } else if (purpose === "creator" || budget >= 10000) {
-        profile = { cpu: "ryzen-9-7900", motherboard: "msi-b650-tomahawk", gpu: "rtx-5070", memory: "ddr5-64", cooler: "aio-360", storage: "nvme-2tb", power: "psu-850", case: "case-premium" };
-      } else if (purpose === "gaming" || budget >= 6500) {
-        profile = budget >= 10000
-          ? { cpu: "ryzen-9800x3d", motherboard: "gigabyte-b650m-eagle", gpu: "rx-9070-xt", memory: "ddr5-32", cooler: "tower-premium", storage: "nvme-2tb", power: "psu-850", case: "case-atx-airflow" }
-          : { cpu: "ryzen-5-7500f", motherboard: "msi-b650m", gpu: "rx-9060-xt", memory: "ddr5-32", cooler: "tower-premium", storage: "nvme-1tb", power: "psu-750", case: "case-atx" };
-      } else {
-        profile = budget <= 2500
-          ? { cpu: "ryzen-5600g", motherboard: "asrock-a520m", gpu: "integrated", memory: "ddr4-16", cooler: "boxed", storage: "nvme-1tb", power: "psu-550", case: "case-matx" }
-          : { cpu: "ryzen-5-5600", motherboard: "gigabyte-b550m", gpu: "rx-7600", memory: "ddr4-32", cooler: "boxed", storage: "nvme-1tb", power: "psu-650", case: "case-matx" };
+      const overrides = profileOverrides[purpose];
+      if (!overrides) throw new Error(`Nieznane przeznaczenie zestawu: ${purpose}`);
+      const current = updateSummary();
+      const coreTotal = current.summaryParts.reduce((sum, [key, product]) =>
+        sum + (requiredParts.includes(key) && product ? product.price : 0), 0);
+      const extrasTotal = current.total - coreTotal + (current.assembly && !chosen("cpu") ? 250 : 0);
+      const candidates = [basicProfile, ...gamingProfiles.map((profile, index) => ({ ...profile, ...overrides[index] }))];
+      const priced = candidates.map((profile) => ({
+        profile,
+        total: Object.values(profile).reduce((sum, id) => {
+          const product = productById[id];
+          if (!product) throw new Error(`Nie znaleziono części z szybkiego doboru: ${id}`);
+          return sum + product.price;
+        }, extrasTotal)
+      }));
+      const fitting = priced.filter((candidate) => candidate.total <= budget).sort((a, b) => b.total - a.total);
+      const error = document.querySelector<HTMLElement>("#profile-error");
+      const result = document.querySelector<HTMLElement>("#profile-result");
+      if (!error || !result) throw new Error("Nie znaleziono komunikatów szybkiego doboru.");
+      error.hidden = true;
+      result.hidden = true;
+      if (!fitting.length) {
+        const minimum = Math.min(...priced.map((candidate) => candidate.total));
+        error.textContent = `Żadna gotowa propozycja z wybranymi dodatkami nie mieści się w budżecie. Najtańsza kosztuje ${money(minimum)}. Zwiększ budżet lub zmień dodatki. Obecna konfiguracja nie została zmieniona.`;
+        error.hidden = false;
+        return;
       }
+      const { profile } = fitting[0];
       setSelectIfAvailable("cpu", profile.cpu);
       setSelectIfAvailable("motherboard", profile.motherboard);
-      setSelectIfAvailable("graphics", profile.gpu);
+      setSelectIfAvailable("graphics", profile.graphics);
       setSelectIfAvailable("memory", profile.memory);
       setSelectIfAvailable("cooler", profile.cooler);
       setSelectIfAvailable("storage", profile.storage);
       setSelectIfAvailable("power", profile.power);
       setSelectIfAvailable("case", profile.case);
-      setSelectIfAvailable("monitor", "monitor-none");
-      updateSummary();
+      const { total } = updateSummary();
+      result.textContent = `Propozycja kosztuje ${money(total)}${budgetValue ? ` z budżetu ${money(budget)}` : ""}, łącznie z wybranymi dodatkami.${profile === basicProfile && purpose !== "work" ? " To podstawowy zestaw z grafiką zintegrowaną; możliwości w grach, montażu i AI są ograniczone." : ""}`;
+      result.hidden = false;
       document.querySelector("#components").scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
     document.querySelector("#apply-filter").addEventListener("click", applyProfile);
+    document.querySelector("#components").addEventListener("change", () => {
+      document.querySelector<HTMLElement>("#profile-error").hidden = true;
+      document.querySelector<HTMLElement>("#profile-result").hidden = true;
+    });
+    document.querySelector(".builder-filters").addEventListener("change", () => {
+      document.querySelector<HTMLElement>("#profile-error").hidden = true;
+      document.querySelector<HTMLElement>("#profile-result").hidden = true;
+    });
 
     document.querySelector("#reset-config").addEventListener("click", () => {
       localStorage.removeItem(CONFIG_STORAGE_KEY);

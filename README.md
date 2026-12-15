@@ -46,6 +46,7 @@ Zdjęcia używane na stronie są poglądowe, dopóki nie zostaną zastąpione w�
 
 - W konfiguratorze wybór części podzielono na cztery kroki; między krokami można przechodzić bez utraty wybranych opcji.
 - Części wybiera się w katalogu z wyszukiwaniem i sortowaniem według ceny lub nazwy. Lista płyt, pamięci i obudów nadal dopasowuje się do wybranych części.
+- Szybki dobór uwzględnia w limicie budżetu również wybrane dodatki, monitor, system, montaż i dostawę. Gdy żadna gotowa propozycja się nie mieści, nie zmienia konfiguracji i wyświetla komunikat.
 - Ceny w katalogu są orientacyjne, nie są aktualizowane automatycznie i mogą znacząco odbiegać od cen rynkowych. Część pozycji opisuje jedynie parametry, bez konkretnego modelu. Przed wyceną należy potwierdzić modele, ceny i dostępność u dostawcy.
 - Kontrola zgodności jest wstępna. Nie sprawdza m.in. wersji BIOS-u, możliwości sekcji zasilania płyty głównej, obsługiwanej pojemności i taktowania pamięci oraz profili XMP/EXPO, wszystkich złączy dysków ani miejsca na chłodzenie; wymiary ogólnie opisanych kart graficznych są orientacyjne.
 - Wyniki FPS w konfiguratorze są szacunkami, nie wynikami pomiarów.
