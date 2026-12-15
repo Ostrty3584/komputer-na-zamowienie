@@ -40,7 +40,7 @@
       <h1>Zbuduj komputer <span>po swojemu.</span></h1>
       <p class="lead">Wybierz procesor AMD lub Intel, kartę graficzną, pamięć, obudowę i monitor. Konfigurator policzy koszt zestawu i sprawdzi podstawową zgodność części.</p>
       <span class="notice">Ceny są orientacyjne. Ostateczną cenę i dostępność części potwierdzimy przed zamówieniem.</span>
-      <span class="catalog-date" id="catalog-date">Ceny nie są obecnie aktualizowane automatycznie.</span>
+      <span class="catalog-date" id="catalog-date">Ceny nie są aktualizowane automatycznie i mogą znacząco odbiegać od cen rynkowych.</span>
     </section>
 
     <section class="builder-filters wrap" aria-labelledby="filter-heading">
@@ -184,6 +184,9 @@
             <select id="accessories" aria-label="Wybierz zestaw akcesoriów">
               <option value="none" data-price="0">Bez akcesoriów — 0 zł</option>
               <option value="basic" data-price="249">Klawiatura i mysz Logitech — 249 zł</option>
+              <option value="office" data-price="179">Klawiatura i mysz przewodowa · zestaw biurowy — 179 zł</option>
+              <option value="wireless" data-price="299">Klawiatura i mysz bezprzewodowa · zestaw biurowy — 299 zł</option>
+              <option value="mechanical" data-price="499">Klawiatura mechaniczna i mysz gamingowa — 499 zł</option>
               <option value="gaming" data-price="599">Logitech klawiatura i mysz + słuchawki — 599 zł</option>
               <option value="creator" data-price="1499">Zestaw Creator: akcesoria i główny monitor — 1499 zł</option>
             </select>
@@ -300,10 +303,15 @@
           <div class="compare-grid" id="compare-grid"><p>Porównaj dwa gotowe warianty zapisane w podsumowaniu.</p></div>
         </section>
         </details>
-        <p class="summary-note">Podsumowanie rozdziela podzespoły, system, montaż, akcesoria i dostawę. Ostateczną kompatybilność, dostępność części i cenę potwierdzę przed zamówieniem.</p>
+        <p class="summary-note">Część pozycji opisuje typ podzespołu, a nie konkretny model. Długość kart jest orientacyjna; konfigurator nie sprawdza m.in. wersji BIOS-u, wszystkich złączy dysków ani miejsca na chłodzenie. Ostateczną kompatybilność, dostępność i cenę potwierdzę przed zamówieniem.</p>
       </aside>
     </div>
   </main>
+
+  <div class="mobile-price-bar" id="mobile-price-bar" hidden>
+    <div><span>Suma orientacyjna</span><strong id="mobile-total">0 zł</strong></div>
+    <a class="button" href="#summary">Podsumowanie <span aria-hidden="true">↓</span></a>
+  </div>
 
   <div class="page-loader" id="page-loader" role="status" aria-live="polite" hidden>
     <div class="loader-card">

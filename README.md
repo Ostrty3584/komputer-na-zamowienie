@@ -45,10 +45,12 @@ Zdjęcia używane na stronie są poglądowe, dopóki nie zostaną zastąpione w�
 ## Panele i zgłoszenia
 
 - W konfiguratorze wybór części podzielono na cztery kroki; między krokami można przechodzić bez utraty wybranych opcji.
-- Ceny w katalogu są orientacyjne i nie są aktualizowane automatycznie. Przed wyceną należy potwierdzić modele, ceny i dostępność u dostawcy.
+- Ceny w katalogu są orientacyjne, nie są aktualizowane automatycznie i mogą znacząco odbiegać od cen rynkowych. Część pozycji opisuje jedynie parametry, bez konkretnego modelu. Przed wyceną należy potwierdzić modele, ceny i dostępność u dostawcy.
+- Kontrola zgodności jest wstępna. Nie sprawdza m.in. wersji BIOS-u, wszystkich złączy dysków ani miejsca na chłodzenie; wymiary ogólnie opisanych kart graficznych są orientacyjne.
 - Wyniki FPS w konfiguratorze są szacunkami, nie wynikami pomiarów.
 - `logowanie.html` — logowanie oraz rejestracja klientów.
 - `panel-klienta.html` — składanie zgłoszeń i podgląd ich statusów.
+- W panelu klienta dostępne są po zalogowaniu przykładowe wzory TXT: faktura, paragon, protokół montażu i testów oraz warunki gwarancji z instrukcją zgłoszenia usterki. Nie są przypisane do zamówień ani nie stanowią rzeczywistych dokumentów. Integracja księgowa, wystawianie dokumentów i przechowywanie dokumentów klientów nie są jeszcze wdrożone; warunki gwarancji wymagają ustalenia i weryfikacji prawnej.
 - `panel-admina.html` — lista klientów, zgłoszeń i wybranych podzespołów oraz zmiana statusu.
 
 Wybrana konfiguracja z konfiguratora lub gotowy zestaw zostaje wstawiony do formularza klienta. Po wysłaniu zgłoszenia administrator widzi specyfikację w swoim panelu.

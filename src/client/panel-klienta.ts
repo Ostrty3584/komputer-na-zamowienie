@@ -9,6 +9,74 @@ const statusLabels = {
 
 const clientStatus = document.querySelector("#client-status");
 const requestList = document.querySelector("#request-list");
+const documentsSection = document.querySelector<HTMLElement>("#example-documents");
+const documentsStatus = document.querySelector<HTMLElement>("#documents-status");
+const exampleDocuments = new Map([
+  ["invoice", {
+    filename: "wzor-faktury.txt",
+    content: `WZÓR FAKTURY — PRZYKŁAD, NIE JEST DOKUMENTEM SPRZEDAŻY
+
+Numer i data wystawienia: [do uzupełnienia]
+Data sprzedaży: [do uzupełnienia]
+Sprzedawca i dane identyfikacyjne: [do uzupełnienia]
+Nabywca i wymagane dane: [do uzupełnienia]
+Pozycje, ilość i ceny: [do uzupełnienia]
+Podatki i kwota do zapłaty: [do uzupełnienia]
+Forma i termin płatności: [do uzupełnienia]
+
+Wzór nie jest fakturą, potwierdzeniem płatności ani dokumentem księgowym.
+Przed rzeczywistą sprzedażą sposób fakturowania należy ustalić z księgowym.`
+  }],
+  ["receipt", {
+    filename: "wzor-paragonu.txt",
+    content: `WZÓR PARAGONU — PRZYKŁAD, NIE JEST PARAGONEM FISKALNYM
+
+Sprzedawca: [do uzupełnienia]
+Data i godzina sprzedaży: [do uzupełnienia]
+Pozycje, ilość i ceny: [do uzupełnienia]
+Podatki i kwota: [do uzupełnienia]
+Forma płatności: [do uzupełnienia]
+
+To jedynie ilustracja; nie jest dowodem zakupu ani dokumentem fiskalnym.
+Sposób ewidencjonowania sprzedaży należy ustalić z księgowym.`
+  }],
+  ["protocol", {
+    filename: "wzor-protokolu.txt",
+    content: `WZÓR PROTOKOŁU MONTAŻU I TESTÓW — PRZYKŁAD
+
+Numer zamówienia: [do uzupełnienia]
+Data i osoba wykonująca: [do uzupełnienia]
+Zestaw i numery seryjne podzespołów: [do uzupełnienia]
+
+Montaż i kontrola połączeń: [wynik, uwagi]
+Uruchomienie i wykrycie podzespołów: [wynik, uwagi]
+Test pamięci: [narzędzie, czas, wynik]
+Test obciążeniowy i temperatury: [narzędzie, czas, wynik]
+Kontrola portów i pozostałe testy: [wynik, uwagi]
+Uwagi i podpis osoby wykonującej: [do uzupełnienia]
+
+To pusty wzór. Nie potwierdza wykonania montażu ani testów.`
+  }],
+  ["warranty", {
+    filename: "wzor-gwarancji-i-zgloszenia.txt",
+    content: `WZÓR WARUNKÓW GWARANCJI I ZGŁOSZENIA USTERKI — PRZYKŁAD
+
+Gwarant i dane kontaktowe: [do uzupełnienia]
+Produkt i numer seryjny: [do uzupełnienia]
+Okres, zakres i warunki gwarancji: [do ustalenia]
+Sposób realizacji oraz terminy: [do ustalenia]
+Adres lub inny sposób zgłoszenia: [do ustalenia]
+
+Przykładowe informacje do zgłoszenia usterki:
+- Numer zamówienia lub dowód zakupu: [do uzupełnienia]
+- Opis objawów i okoliczności: [do uzupełnienia]
+- Dane kontaktowe: [do uzupełnienia]
+- Zdjęcia lub inne informacje, jeśli przydatne: [do uzupełnienia]
+
+Ten wzór nie udziela gwarancji. Warunki wymagają ustalenia i weryfikacji prawnej.
+Gwarancja nie wyłącza ustawowych praw konsumenta wobec sprzedawcy.`
+  }]
+]);
 const paymentMethodLabels = {
   bank_transfer: "Przelew tradycyjny",
   blik: "BLIK",
@@ -139,6 +207,8 @@ function renderRequests(requests) {
 
     const head = document.createElement("div");
     head.className = "request-item-head";
+    const identity = document.createElement("div");
+    identity.className = "request-identity";
     const title = document.createElement("h3");
     title.textContent = request.title;
     const number = document.createElement("small");
@@ -146,7 +216,8 @@ function renderRequests(requests) {
     const badge = document.createElement("span");
     badge.className = "status-badge";
     badge.textContent = statusLabels[request.status] || "Nieznany status";
-    head.append(title, number, badge);
+    identity.append(number, title);
+    head.append(identity, badge);
 
     const details = document.createElement("p");
     details.textContent = request.details;
@@ -160,7 +231,11 @@ function renderRequests(requests) {
     if (shippingMethodLabels[request.shipping_method]) {
       metaParts.push(`Dostawa: ${shippingMethodLabels[request.shipping_method]}`);
     }
-    meta.textContent = metaParts.join(" · ");
+    metaParts.forEach((text) => {
+      const item = document.createElement("span");
+      item.textContent = text;
+      meta.append(item);
+    });
     card.append(head, details, meta);
     if (request.estimated_total) {
       const total = document.createElement("p");
@@ -212,6 +287,7 @@ async function initializeClientPanel() {
     }
     document.querySelector("#client-name").textContent = result.user.name;
     document.querySelector("#client-email").textContent = result.user.email;
+    documentsSection.hidden = false;
     await prefillIncomingOrder();
     await loadRequests();
   } catch (error) {
@@ -261,6 +337,45 @@ document.querySelector("#request-form").addEventListener("submit", async (event)
 });
 
 document.querySelector("#refresh-requests").addEventListener("click", loadRequests);
+documentsSection.addEventListener("click", async (event) => {
+  const button = event.target instanceof Element ? event.target.closest<HTMLButtonElement>("button[data-document]") : null;
+  if (!button) return;
+  const example = exampleDocuments.get(button.dataset.document);
+  if (!example) {
+    documentsStatus.textContent = "Nie znaleziono wzoru dokumentu.";
+    documentsStatus.classList.add("error");
+    return;
+  }
+  documentsStatus.textContent = "";
+  documentsStatus.classList.remove("error");
+  button.disabled = true;
+  try {
+    const result = await clientApi("/api/auth/me");
+    if (result.user.role !== "client") {
+      redirectToLogin();
+      return;
+    }
+    const blob = new Blob(["\uFEFF", example.content, "\n"], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = example.filename;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    documentsStatus.textContent = "Przygotowano przykładowy wzór do pobrania.";
+  } catch (error) {
+    if (error.status === 401) {
+      redirectToLogin();
+      return;
+    }
+    documentsStatus.textContent = error.message;
+    documentsStatus.classList.add("error");
+  } finally {
+    button.disabled = false;
+  }
+});
 document.querySelector("#logout-button").addEventListener("click", async () => {
   try {
     await clientApi("/api/auth/logout", { method: "POST", body: "{}" });

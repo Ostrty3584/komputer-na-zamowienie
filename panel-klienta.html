@@ -83,6 +83,43 @@
         </div>
       </section>
     </div>
+
+    <section class="panel-card documents-card" id="example-documents" aria-labelledby="documents-heading" hidden>
+      <div class="section-heading">
+        <div>
+          <span class="card-kicker">Wersja demonstracyjna</span>
+          <h2 id="documents-heading">Przykładowe dokumenty</h2>
+        </div>
+      </div>
+      <p class="documents-intro">Pobierz wzory w formacie TXT. Nie są to dokumenty Twojego zamówienia: faktura i paragon nie są dowodem sprzedaży, protokół nie potwierdza testów, a wzór gwarancji jej nie udziela.</p>
+      <div class="documents-grid">
+        <article class="document-item">
+          <span class="document-kind">Wzór · TXT</span>
+          <h3>Faktura — wzór</h3>
+          <p>Przykładowy układ danych sprzedawcy, nabywcy i sprzedaży.</p>
+          <button class="button button-secondary" type="button" data-document="invoice">Pobierz wzór faktury</button>
+        </article>
+        <article class="document-item">
+          <span class="document-kind">Wzór · TXT</span>
+          <h3>Paragon — wzór</h3>
+          <p>Poglądowy przykład danych sprzedaży, bez wartości fiskalnej.</p>
+          <button class="button button-secondary" type="button" data-document="receipt">Pobierz wzór paragonu</button>
+        </article>
+        <article class="document-item">
+          <span class="document-kind">Wzór · TXT</span>
+          <h3>Protokół montażu i testów</h3>
+          <p>Lista miejsc na wyniki rzeczywiście wykonanych czynności.</p>
+          <button class="button button-secondary" type="button" data-document="protocol">Pobierz wzór protokołu</button>
+        </article>
+        <article class="document-item">
+          <span class="document-kind">Wzór · TXT</span>
+          <h3>Gwarancja i zgłoszenie usterki</h3>
+          <p>Wzór do uzupełnienia warunków oraz instrukcji kontaktu.</p>
+          <button class="button button-secondary" type="button" data-document="warranty">Pobierz wzór gwarancji</button>
+        </article>
+      </div>
+      <p class="panel-status" id="documents-status" role="status" aria-live="polite"></p>
+    </section>
   </main>
 </body>
 </html>
