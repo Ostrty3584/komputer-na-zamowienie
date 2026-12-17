@@ -63,6 +63,8 @@ const defaultOrigins = new Set([`http://localhost:${port}`, `http://127.0.0.1:${
 if (process.env.APP_ORIGIN) defaultOrigins.add(new URL(process.env.APP_ORIGIN).origin);
 defaultOrigins.add("http://localhost:5173");
 defaultOrigins.add("http://127.0.0.1:5173");
+defaultOrigins.add(`http://localhost:${port}`);
+defaultOrigins.add(`http://127.0.0.1:${port}`);
 
 class HttpError extends Error {
   constructor(status, message, code) {

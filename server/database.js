@@ -268,7 +268,7 @@ async function findLearnedAssistantAnswer(question) {
 
 async function saveLearnedAssistantAnswer({ question, answer, status = "approved" }) {
   const key = normalizeLearningKey(question);
-  if (!key || key.length < 3) throw new Error("Pytanie jest zbyt krótkie.");
+  if (!key || key.length < 2) throw new Error("Pytanie jest zbyt krótkie.");
   const now = Date.now();
   await pool.query(`
     INSERT INTO public.assistant_learning

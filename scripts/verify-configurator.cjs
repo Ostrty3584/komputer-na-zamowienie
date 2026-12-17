@@ -48,6 +48,8 @@ assert(panelSource.includes("issueTypeLabels"), "Brakuje etykiet typów serwisow
 assert(serverSource.includes("issueTypes"), "Brakuje walidacji typów serwisowych");
 assert(databaseSource.includes("issue_type"), "Brakuje pól zwrotów w bazie");
 assert(serverSource.includes("/api/admin/assistant-learning"), "Brakuje moderacji wiedzy asystenta");
+assert(serverSource.includes("http://127.0.0.1:${port}"), "Brakuje dopuszczalnego Origin dla bieżącego portu");
+assert(fs.readFileSync("server/database.js", "utf8").includes('key.length < 2'), "Walidacja krótkiej frazy wiedzy jest zbyt restrykcyjna");
 assert(fs.readFileSync("panel-admina.html", "utf8").includes('id="assistant-learning-list"'), "Brakuje panelu moderacji asystenta");
 assert(panelHtml.includes('id="service-attachments"'), "Brakuje załączników do reklamacji");
 assert(panelSource.includes("readServiceAttachments"), "Brakuje odczytu załączników");
