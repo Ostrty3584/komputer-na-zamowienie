@@ -12,10 +12,12 @@ const {
   getAdminCounts,
   initializeDatabase,
   listAdminRequests,
+  listAssistantLearning,
   listAdminUsers,
   listClientRequests,
   markEmailVerified,
   normalizeEmail,
+  setAssistantLearningStatus,
   setRequestStatus,
   saveLearnedAssistantAnswer
 } = require("./database");
@@ -37,7 +39,7 @@ const host = process.env.HOST || "127.0.0.1";
 const port = Number(process.env.PORT || 3000);
 const sessionCookie = "pc_session";
 const sessionDurationMs = 7 * 24 * 60 * 60 * 1000;
-const maxJsonBytes = 32 * 1024;
+const maxJsonBytes = 2 * 1024 * 1024;
 const statuses = new Set(["new", "reviewing", "quoted", "in_progress", "completed", "cancelled"]);
 const paymentMethods = new Set(["bank_transfer", "blik", "card", "cash_on_delivery"]);
 const shippingMethods = new Set(["courier", "parcel_locker", "personal_pickup"]);
@@ -87,6 +89,8 @@ async function sendNotification(payload) {
 function securityHeaders(response) {
   response.setHeader("X-Content-Type-Options", "nosniff");
   response.setHeader("X-Frame-Options", "DENY");
+  response.setHeader("Cross-Origin-Opener-Policy", "same-origin");
+  response.setHeader("Cross-Origin-Resource-Policy", "same-origin");
   response.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
   response.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
   if (process.env.APP_ORIGIN?.startsWith("https://") || process.env.NODE_ENV === "production") {
@@ -285,6 +289,15 @@ async function handleApi(request, response, url) {
   const method = request.method;
   const pathname = url.pathname;
 
+  if (method === "GET" && pathname === "/api/health") {
+    sendJson(response, 200, {
+      status: "ok",
+      service: "skladane-z-glowa",
+      timestamp: new Date().toISOString()
+    });
+    return;
+  }
+
   if (method === "POST" && (pathname === "/api/assistant/chat" || pathname === "/api/assistant/chat/")) {
     assertSameOrigin(request);
     applyRateLimit(request, "assistant-chat", 30);
@@ -321,7 +334,7 @@ async function handleApi(request, response, url) {
       if (correctedAnswer.length < 3 || correctedAnswer.length > 2000) {
         throw new HttpError(400, "Poprawiona odpowiedź musi mieć od 3 do 2000 znaków.");
       }
-      await saveLearnedAssistantAnswer({ question, answer: correctedAnswer, status: "approved" });
+      await saveLearnedAssistantAnswer({ question, answer: correctedAnswer, status: "pending" });
     } else if (answer.length > 0 && body.helpful === true) {
       await saveLearnedAssistantAnswer({ question, answer, status: "approved" });
     } else {
@@ -462,12 +475,27 @@ async function handleApi(request, response, url) {
     const orderNumber = typeof body.order_number === "string" ? body.order_number.trim() : "";
     const requestAction = typeof body.request_action === "string" ? body.request_action : "";
     const serialNumber = typeof body.serial_number === "string" ? body.serial_number.trim() : "";
+    const attachments = Array.isArray(body.attachments) ? body.attachments.slice(0, 3) : [];
     const isServiceRequest = Boolean(issueType);
     if (isServiceRequest) {
       if (!issueTypes.has(issueType)) throw new HttpError(400, "Wybierz prawidłowy typ zgłoszenia.");
       if (orderNumber.length < 3 || orderNumber.length > 100) throw new HttpError(400, "Podaj numer zamówienia.");
       if (!requestActions.has(requestAction)) throw new HttpError(400, "Wybierz żądanie dla zgłoszenia.");
       if (serialNumber.length > 100) throw new HttpError(400, "Numer seryjny może mieć maksymalnie 100 znaków.");
+        if (attachments.length !== (Array.isArray(body.attachments) ? body.attachments.length : 0)) {
+          throw new HttpError(400, "Można dodać maksymalnie 3 załączniki.");
+        }
+        for (const attachment of attachments) {
+          if (!attachment || typeof attachment.name !== "string" || typeof attachment.data !== "string") {
+            throw new HttpError(400, "Nieprawidłowy format załącznika.");
+          }
+          if (!/^data:(image\/(?:jpeg|png|webp)|application\/pdf);base64,[A-Za-z0-9+/=]+$/.test(attachment.data)) {
+            throw new HttpError(400, "Załącznik musi być JPG, PNG, WebP lub PDF.");
+          }
+          if (attachment.name.length > 150 || attachment.data.length > 700000) {
+            throw new HttpError(400, "Załącznik może mieć maksymalnie około 500 KB.");
+          }
+        }
     } else {
       if (typeof body.payment_method !== "string" || !paymentMethods.has(body.payment_method)) {
         throw new HttpError(400, "Wybierz prawidłową formę płatności.");
@@ -492,7 +520,8 @@ async function handleApi(request, response, url) {
       issueType,
       orderNumber,
       requestAction,
-      serialNumber
+      serialNumber,
+      attachments
     });
     await sendNotification({
       event: "request.created",
@@ -502,6 +531,32 @@ async function handleApi(request, response, url) {
       estimatedTotal
     });
     sendJson(response, 201, { request: item });
+    return;
+  }
+
+  if (method === "GET" && pathname === "/api/admin/assistant-learning") {
+    const session = await requestSession(request);
+    requireRole(session, "admin");
+    const status = new URL(request.url, `http://${request.headers.host || "localhost"}`).searchParams.get("status") || "pending";
+    if (!["pending", "approved", "rejected"].includes(status)) {
+      throw new HttpError(400, "Nieprawidłowy status wiedzy asystenta.");
+    }
+    sendJson(response, 200, { entries: await listAssistantLearning(status) });
+    return;
+  }
+
+  const learningMatch = pathname.match(/^\/api\/admin\/assistant-learning\/(\d+)$/);
+  if (method === "PATCH" && learningMatch) {
+    assertSameOrigin(request);
+    const session = await requestSession(request);
+    requireRole(session, "admin");
+    const body = await readJson(request);
+    if (!["pending", "approved", "rejected"].includes(body.status)) {
+      throw new HttpError(400, "Nieprawidłowy status wiedzy asystenta.");
+    }
+    const changed = await setAssistantLearningStatus(Number(learningMatch[1]), body.status);
+    if (!changed) throw new HttpError(404, "Nie znaleziono wpisu wiedzy asystenta.");
+    sendJson(response, 200, { ok: true });
     return;
   }
 

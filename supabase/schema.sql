@@ -48,6 +48,9 @@ ALTER TABLE public.site_requests
 ALTER TABLE public.site_requests
   ADD COLUMN IF NOT EXISTS serial_number TEXT NOT NULL DEFAULT '';
 
+ALTER TABLE public.site_requests
+  ADD COLUMN IF NOT EXISTS attachments JSONB NOT NULL DEFAULT '[]'::jsonb;
+
 CREATE INDEX IF NOT EXISTS site_requests_user_id
   ON public.site_requests(user_id);
 

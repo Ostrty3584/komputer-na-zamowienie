@@ -475,6 +475,24 @@ function renderRequests(requests) {
         serialNumber.textContent = `Numer seryjny: ${request.serial_number}`;
         meta.append(serialNumber);
       }
+      if (Array.isArray(request.attachments) && request.attachments.length) {
+        const attachments = document.createElement("div");
+        attachments.className = "admin-order-notes";
+        const heading = document.createElement("h4");
+        heading.textContent = "Załączniki";
+        const list = document.createElement("div");
+        list.className = "learning-actions";
+        request.attachments.forEach((attachment) => {
+          const link = document.createElement("a");
+          link.className = "button button-secondary";
+          link.textContent = attachment.name || "Pobierz załącznik";
+          link.href = attachment.data;
+          link.download = attachment.name || "zalacznik";
+          list.append(link);
+        });
+        attachments.append(heading, list);
+        card.append(attachments);
+      }
       if (request.estimated_total) {
         const total = document.createElement("span");
         total.textContent = `Pełna suma: ${new Intl.NumberFormat("pl-PL", { style: "currency", currency: "PLN", maximumFractionDigits: 0 }).format(Number(request.estimated_total))}`;
@@ -549,6 +567,64 @@ async function loadAdminData() {
   }
 }
 
+async function loadAssistantLearning() {
+  const list = document.querySelector<HTMLElement>("#assistant-learning-list");
+  list.textContent = "Ładowanie wpisów…";
+  try {
+    const result = await adminApi("/api/admin/assistant-learning?status=pending");
+    list.replaceChildren();
+    if (!result.entries.length) {
+      const empty = document.createElement("p");
+      empty.className = "empty-state";
+      empty.textContent = "Brak wpisów oczekujących na moderację.";
+      list.append(empty);
+      return;
+    }
+    result.entries.forEach((entry) => {
+      const item = document.createElement("article");
+      item.className = "learning-item";
+      const question = document.createElement("h3");
+      question.textContent = entry.question_text;
+      const answer = document.createElement("p");
+      answer.textContent = entry.answer;
+      const actions = document.createElement("div");
+      actions.className = "learning-actions";
+      for (const [status, label, secondary] of [
+        ["approved", "Zatwierdź", false],
+        ["rejected", "Odrzuć", true]
+      ] as const) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = secondary ? "button button-secondary" : "button";
+        button.textContent = label;
+        button.addEventListener("click", async () => {
+          button.disabled = true;
+          try {
+            await adminApi(`/api/admin/assistant-learning/${entry.id}`, {
+              method: "PATCH",
+              body: JSON.stringify({ status })
+            });
+            item.remove();
+            showAdminStatus(status === "approved" ? "Odpowiedź została zatwierdzona." : "Odpowiedź została odrzucona.", "success");
+          } catch (error) {
+            showAdminStatus(error.message, "error");
+            button.disabled = false;
+          }
+        });
+        actions.append(button);
+      }
+      item.append(question, answer, actions);
+      list.append(item);
+    });
+  } catch (error) {
+    list.replaceChildren();
+    const empty = document.createElement("p");
+    empty.className = "empty-state";
+    empty.textContent = error.message;
+    list.append(empty);
+  }
+}
+
 async function initializeAdminPanel() {
   try {
     const result = await adminApi("/api/auth/me");
@@ -557,7 +633,7 @@ async function initializeAdminPanel() {
       window.location.replace("panel-klienta.html");
       return;
     }
-    await Promise.all([loadAdminData(), loadComputerCatalog()]);
+    await Promise.all([loadAdminData(), loadComputerCatalog(), loadAssistantLearning()]);
   } catch (error) {
     if (error.status === 401) {
       window.location.replace("logowanie.html");
@@ -569,6 +645,7 @@ async function initializeAdminPanel() {
 
 document.querySelector("#refresh-admin").addEventListener("click", loadAdminData);
 document.querySelector("#refresh-catalog").addEventListener("click", loadComputerCatalog);
+document.querySelector("#refresh-assistant-learning").addEventListener("click", loadAssistantLearning);
 document.querySelector("#logout-button").addEventListener("click", async () => {
   try {
     await adminApi("/api/auth/logout", { method: "POST", body: "{}" });

@@ -358,6 +358,25 @@ document.querySelector("#request-form").addEventListener("submit", async (event)
 });
 
 document.querySelector("#refresh-requests").addEventListener("click", loadRequests);
+async function readServiceAttachments(input: HTMLInputElement) {
+  const allowedTypes = new Set(["image/jpeg", "image/png", "image/webp", "application/pdf"]);
+  const files = Array.from(input.files || []).slice(0, 3);
+  if ((input.files?.length || 0) > 3) throw new Error("Możesz dodać maksymalnie 3 załączniki.");
+  const attachments = [];
+  for (const file of files) {
+    if (!allowedTypes.has(file.type)) throw new Error(`${file.name}: wybierz plik JPG, PNG, WebP lub PDF.`);
+    if (file.size > 500 * 1024) throw new Error(`${file.name}: plik może mieć maksymalnie około 500 KB.`);
+    const data = await new Promise<string>((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result));
+      reader.onerror = () => reject(new Error(`Nie udało się odczytać pliku ${file.name}.`));
+      reader.readAsDataURL(file);
+    });
+    attachments.push({ name: file.name, type: file.type, data });
+  }
+  return attachments;
+}
+
 const serviceRequestForm = document.querySelector<HTMLFormElement>("#service-request-form");
 const serviceRequestStatus = document.querySelector<HTMLElement>("#service-request-status");
 
@@ -381,6 +400,8 @@ serviceRequestForm.addEventListener("submit", async (event) => {
 
   button.disabled = true;
   try {
+    const attachmentInput = serviceRequestForm.querySelector<HTMLInputElement>("#service-attachments");
+    const attachments = await readServiceAttachments(attachmentInput);
     await clientApi("/api/client/requests", {
       method: "POST",
       body: JSON.stringify({
@@ -392,7 +413,8 @@ serviceRequestForm.addEventListener("submit", async (event) => {
         issue_type: data.issue_type,
         order_number: data.order_number,
         request_action: data.request_action,
-        serial_number: data.serial_number || ""
+        serial_number: data.serial_number || "",
+        attachments
       })
     });
     serviceRequestForm.reset();

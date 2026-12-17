@@ -27,6 +27,7 @@ Wymagany jest Node.js 24 lub nowszy.
    ```
 
 Otwórz `http://127.0.0.1:3000`. Nie otwieraj stron przez dwuklik — logowanie korzysta z serwera Node.js. Plik `.env` jest ignorowany przez Git.
+Stan serwera można sprawdzić pod `http://127.0.0.1:3000/api/health`.
 
 ## Pierwsze konto administratora
 

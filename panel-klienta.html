@@ -104,6 +104,10 @@
           <label for="service-details">Opis usterki lub powód zwrotu</label>
           <textarea id="service-details" name="details" rows="5" minlength="10" maxlength="4000" placeholder="Opisz problem, datę wystąpienia i dotychczasowe kroki." required></textarea>
 
+          <label for="service-attachments">Zdjęcia lub dokumenty (opcjonalnie)</label>
+          <input id="service-attachments" name="attachments" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" multiple>
+          <p class="form-help">Do 3 plików, maksymalnie około 500 KB każdy: JPG, PNG, WebP lub PDF.</p>
+
           <label class="service-consent">
             <input type="checkbox" name="consent" required>
             <span>Potwierdzam, że podane dane dotyczą mojego zamówienia i mogę zostać poproszony o dokumenty potwierdzające zakup.</span>

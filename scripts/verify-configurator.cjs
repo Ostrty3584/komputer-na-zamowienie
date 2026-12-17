@@ -47,6 +47,12 @@ assert(panelHtml.includes('name="order_number"'), "Brakuje numeru zamówienia");
 assert(panelSource.includes("issueTypeLabels"), "Brakuje etykiet typów serwisowych");
 assert(serverSource.includes("issueTypes"), "Brakuje walidacji typów serwisowych");
 assert(databaseSource.includes("issue_type"), "Brakuje pól zwrotów w bazie");
+assert(serverSource.includes("/api/admin/assistant-learning"), "Brakuje moderacji wiedzy asystenta");
+assert(fs.readFileSync("panel-admina.html", "utf8").includes('id="assistant-learning-list"'), "Brakuje panelu moderacji asystenta");
+assert(panelHtml.includes('id="service-attachments"'), "Brakuje załączników do reklamacji");
+assert(panelSource.includes("readServiceAttachments"), "Brakuje odczytu załączników");
+assert(databaseSource.includes("attachments"), "Brakuje przechowywania załączników");
+assert(serverSource.includes('/api/health'), "Brakuje endpointu stanu serwera");
 assert(knowledge.some((entry) => entry.keywords.includes("dual gpu")), "Brakuje wiedzy o dwóch GPU");
 assert(knowledge.some((entry) => entry.keywords.includes("gwarancja")), "Brakuje wiedzy o gwarancji");
 

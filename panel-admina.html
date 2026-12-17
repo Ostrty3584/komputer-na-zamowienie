@@ -42,6 +42,20 @@
       </article>
     </section>
 
+    <section class="panel-card table-card" aria-labelledby="assistant-learning-heading">
+      <div class="section-heading">
+        <div>
+          <span class="card-kicker">Moderacja odpowiedzi</span>
+          <h2 id="assistant-learning-heading">Baza uczenia asystenta</h2>
+        </div>
+        <button class="button button-secondary" id="refresh-assistant-learning" type="button">Odśwież wpisy</button>
+      </div>
+      <p class="catalog-intro">Tylko zatwierdzone wpisy mogą być używane przez asystenta. Poprawki klientów najpierw trafiają do kolejki oczekujących.</p>
+      <div class="learning-list" id="assistant-learning-list" aria-live="polite">
+        <p class="empty-state">Ładowanie wpisów…</p>
+      </div>
+    </section>
+
     <section class="panel-card" aria-labelledby="admin-components-heading">
       <div class="section-heading">
         <div>
