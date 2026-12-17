@@ -1,0 +1,108 @@
+.theme-toggle {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: .8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.theme-toggle:hover { border-color: var(--accent); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.legal-theme-toggle { float: right; }
+
+[data-theme] .button { border-radius: 8px; }
+[data-theme] .button.secondary,
+[data-theme] .button.button-secondary { border-color: var(--line); background: transparent; color: var(--text); }
+[data-theme] .button.secondary:hover:not(:disabled),
+[data-theme] .button.button-secondary:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-light); color: var(--text); }
+[data-theme] .button:focus-visible,
+[data-theme] .step-navigation button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+[data-theme] .component-card,
+[data-theme] .service-card,
+[data-theme] .build-card,
+[data-theme] .auth-card,
+[data-theme] .panel-card { border-radius: 10px; }
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f5f7f1;
+  --surface: #ffffff;
+  --surface-light: #edf1e8;
+  --text: #192119;
+  --muted: #526055;
+  --accent: #3e6918;
+  --accent-dark: #315314;
+  --line: rgba(25, 33, 25, .17);
+  --danger: #a42e20;
+}
+
+[data-theme="light"] .nav-links,
+[data-theme="light"] .trust-item,
+[data-theme="light"] .strip-item,
+[data-theme="light"] .build-purpose,
+[data-theme="light"] .hero .notice,
+[data-theme="light"] label,
+[data-theme="light"] td,
+[data-theme="light"] .catalog-card p,
+[data-theme="light"] .ready-build-specs,
+[data-theme="light"] .admin-component-category ul,
+[data-theme="light"] .admin-order-notes p,
+[data-theme="light"] .request-item p { color: var(--text); }
+
+[data-theme="light"] .strip,
+[data-theme="light"] .how,
+[data-theme="light"] .contact,
+[data-theme="light"] .popular-builds,
+[data-theme="light"] .benchmark-section,
+[data-theme="light"] .included { background: var(--surface-light); }
+
+[data-theme="light"] input:not([type="checkbox"]):not([type="radio"]),
+[data-theme="light"] select,
+[data-theme="light"] textarea { background: var(--bg); color: var(--text); }
+
+[data-theme="light"] .catalog-card,
+[data-theme="light"] .client-order-group,
+[data-theme="light"] .admin-component-category,
+[data-theme="light"] .request-item { background: var(--surface-light); }
+
+[data-theme="light"] .button:not(.secondary):not(.button-secondary) { color: #fff; }
+[data-theme="light"] .button:not(.secondary):not(.button-secondary):hover:not(:disabled) { background: var(--accent-dark); }
+[data-theme="light"] .promise-intro { background: #dcebbf; color: #192119; }
+[data-theme="light"] .summary-check.good { color: var(--accent-dark); }
+[data-theme="light"] .workload-panel,
+[data-theme="light"] .fps-panel { background: var(--surface-light); }
+[data-theme="light"] .workload-item,
+[data-theme="light"] .fps-game { background: #fff; border: 1px solid #b7c8ad; border-radius: 7px; }
+[data-theme="light"] .fps-game { padding: 13px; }
+[data-theme="light"] .workload-bar-track,
+[data-theme="light"] .fps-bar-track { background: #d7e2d0; }
+[data-theme="light"] .power-bar-track,
+[data-theme="light"] .progress { background: #fff; box-shadow: inset 0 0 0 1px #b7c8ad; }
+[data-theme="light"] .pc-preview .pc-spec strong { color: #f3f2ec; }
+[data-theme="light"] .pc-preview .pc-spec span { color: #c3c4bb; }
+[data-theme="light"] .pc-preview-toggle { color: #c7f36b; }
+[data-theme="light"] .gallery-item figcaption { color: #f3f2ec; }
+[data-theme="light"] .gallery-item figcaption span { color: #c3c4bb; }
+[data-theme="light"] .art-label { color: #f3f2ec; }
+[data-theme="light"] .art-number { color: #c7f36b; }
+
+@media (max-width: 1200px) {
+  .nav > a.button { display: none; }
+}
+
+@media (max-width: 1050px) {
+  .menu-toggle { min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
+  .nav-links a { min-height: 44px; }
+}
+
+@media (max-width: 560px) {
+  .nav, .auth-nav { gap: 8px; }
+  .theme-toggle { padding: 0 8px; font-size: .75rem; }
+}

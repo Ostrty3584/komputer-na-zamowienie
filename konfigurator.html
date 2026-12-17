@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11130f">
+  <meta name="description" content="Zbuduj własny komputer: wybierz podzespoły, obudowę i monitor. Sprawdź orientacyjną cenę i wyślij konfigurację do wyceny.">
+  <title>Konfigurator komputera — Składane z głową</title>
+  <link rel="stylesheet" href="css/konfigurator.css">
+  <script type="module" src="/src/client/theme.ts"></script>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Nawigacja główna">
+      <a class="brand" href="index.html#start" aria-label="Składane z głową — strona główna">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h.01M12 15h.01M16 15h.01"/></svg>
+        </span>
+        Składane z głową
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html#uslugi">Usługi</a>
+        <a href="gotowe-komputery.html">Gotowe zestawy</a>
+        <a href="#components" aria-current="page">Konfigurator</a>
+        <a href="logowanie.html">Moje konto</a>
+        <a href="index.html#proces">Jak działam</a>
+        <a href="index.html#faq">FAQ</a>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="Włącz jasny motyw" aria-pressed="false">☀ Jasny</button>
+      <a class="button" href="index.html#kontakt">Kontakt <span aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="nav-links">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <span class="eyebrow">Twój zestaw, Twoje wybory</span>
+      <h1>Zbuduj komputer <span>po swojemu.</span></h1>
+      <p class="lead">Wybierz procesor AMD lub Intel, kartę graficzną, pamięć, obudowę i monitor. Konfigurator policzy koszt zestawu i sprawdzi podstawową zgodność części.</p>
+      <span class="notice">Ceny są orientacyjne. Ostateczną cenę i dostępność części potwierdzimy przed zamówieniem.</span>
+      <span class="catalog-date" id="catalog-date">Ceny nie są aktualizowane automatycznie i mogą znacząco odbiegać od cen rynkowych.</span>
+    </section>
+
+    <section class="builder-filters wrap" aria-labelledby="filter-heading">
+      <div class="filter-heading">
+        <div><span class="eyebrow">Szybki dobór</span><h2 id="filter-heading">Wybierz profil zestawu</h2></div>
+        <button class="button secondary compact-button" id="reset-config" type="button">Wyczyść konfigurację</button>
+      </div>
+      <div class="filter-grid">
+        <label for="budget-filter">Budżet
+          <select id="budget-filter">
+            <option value="">Dowolny</option>
+            <option value="2500">Do 2500 zł</option>
+            <option value="4000">Do 4000 zł</option>
+            <option value="6500">Do 6500 zł</option>
+            <option value="8000">Do 8000 zł</option>
+            <option value="10000">Do 10 000 zł</option>
+            <option value="15000">Do 15 000 zł</option>
+            <option value="20000">Do 20 000 zł</option>
+            <option value="30000">Do 30 000 zł</option>
+            <option value="50000">Do 50 000 zł</option>
+            <option value="100000">Do 100 000 zł</option>
+            <option value="custom">Własna kwota</option>
+          </select>
+          <div id="custom-budget-wrap" hidden>
+            <label for="custom-budget">Kwota budżetu</label>
+            <input id="custom-budget" type="number" min="1000" max="100000" step="100" placeholder="np. 5500" inputmode="numeric">
+          </div>
+        </label>
+        <label for="resolution-filter">Rozdzielczość
+          <select id="resolution-filter">
+            <option value="1080">Full HD 1080p</option>
+            <option value="1440">QHD 1440p</option>
+            <option value="4k">4K</option>
+          </select>
+        </label>
+        <label for="game-filter">Najczęściej gram
+          <select id="game-filter">
+            <option value="mixed">Popularne gry</option>
+            <option value="esports">Esport / wysokie FPS</option>
+            <option value="triplea">Gry AAA</option>
+            <option value="simulation">Symulatory i strategie</option>
+            <option value="streaming">Streaming i nagrywanie</option>
+            <option value="vr">VR i symulacje</option>
+            <option value="cad">CAD i 3D</option>
+          </select>
+        </label>
+        <label for="purpose-filter">Przeznaczenie
+          <select id="purpose-filter">
+            <option value="work">Praca i nauka</option>
+            <option value="gaming">Gaming</option>
+            <option value="creator">Montaż i grafika</option>
+            <option value="ai">AI i renderowanie</option>
+          </select>
+        </label>
+      </div>
+      <p class="profile-hint">Budżet obejmuje cały zestaw wraz z wybranym monitorem, dodatkami, systemem, montażem i dostawą.</p>
+      <p class="profile-message warning" id="profile-error" role="status" hidden></p>
+      <button class="button" id="apply-filter" type="button">Dobierz propozycję <span aria-hidden="true">→</span></button>
+      <a class="mobile-summary-link" href="#summary">Przejdź do podsumowania ↓</a>
+    </section>
+
+    <div class="builder-layout wrap" id="components">
+      <section class="builder-steps" aria-label="Wybór podzespołów">
+        <p class="profile-message" id="profile-result" role="status" hidden></p>
+        <nav class="step-navigation" aria-label="Kroki konfiguratora" hidden>
+          <button type="button" data-step="0">1. Podstawa</button>
+          <button type="button" data-step="1">2. Wydajność</button>
+          <button type="button" data-step="2">3. Pozostałe części</button>
+          <button type="button" data-step="3">4. Dodatki i wyniki</button>
+        </nav>
+        <section class="component-grid step-panel" aria-labelledby="step-base">
+        <div class="step-heading"><span>Krok 1 z 4</span><h2 id="step-base" tabindex="-1">Podstawa komputera</h2><p>Wybierz procesor i zgodną płytę główną.</p></div>
+        <div class="component-card">
+          <div class="component-title"><h2>Procesor</h2><span>Wymagany</span></div>
+          <p>Określa platformę płyty głównej i pamięci.</p>
+          <select id="cpu" aria-label="Wybierz procesor"></select>
+          <span class="selection-hint" id="cpu-hint"></span>
+        </div>
+        <div class="component-card">
+          <div class="component-title"><h2>Płyta główna</h2><span>Wymagana</span></div>
+          <p>Lista dopasuje się do wybranego procesora.</p>
+          <select id="motherboard" aria-label="Wybierz płytę główną" disabled></select>
+          <span class="selection-hint" id="motherboard-hint"></span>
+        </div>
+        </section>
+        <section class="component-grid step-panel" aria-labelledby="step-performance">
+        <div class="step-heading"><span>Krok 2 z 4</span><h2 id="step-performance" tabindex="-1">Wydajność i chłodzenie</h2><p>Dobierz grafikę, pamięć i chłodzenie.</p></div>
+        <div class="component-card">
+          <div class="component-title"><h2>Karta graficzna</h2><span>Wybór</span></div>
+          <p>Możesz użyć grafiki zintegrowanej lub dodać osobną kartę.</p>
+          <select id="graphics" aria-label="Wybierz kartę graficzną" disabled></select>
+          <span class="selection-hint" id="graphics-hint"></span>
+        </div>
+        <div class="component-card">
+          <div class="component-title"><h2>Druga karta graficzna</h2><span>Opcjonalna</span></div>
+          <p>Dodaj drugą kartę do płyt z dwoma wejściami PCIe i odpowiednim zasilaniem.</p>
+          <select id="graphics2" aria-label="Wybierz drugą kartę graficzną" disabled></select>
+          <span class="selection-hint" id="graphics2-hint"></span>
+        </div>
+        <div class="component-card">
+          <div class="component-title"><h2>Pamięć RAM</h2><span>Wymagana</span></div>
+          <p>Typ pamięci zostanie dopasowany do płyty. Pojemność, taktowanie i profile XMP/EXPO wymagają potwierdzenia.</p>
+          <select id="memory" aria-label="Wybierz pamięć RAM" disabled></select>
+          <span class="selection-hint" id="memory-hint"></span>
+        </div>
+        <div class="component-card">
+          <div class="component-title"><h2>Chłodzenie procesora</h2><span>Wymagane</span></div>
+          <p>Sprawdź, czy procesor ma chłodzenie fabryczne w zestawie.</p>
+          <select id="cooler" aria-label="Wybierz chłodzenie procesora" disabled></select>
+          <span class="selection-hint" id="cooler-hint"></span>
+        </div>
+        </section>
+        <section class="component-grid step-panel" aria-labelledby="step-parts">
+        <div class="step-heading"><span>Krok 3 z 4</span><h2 id="step-parts" tabindex="-1">Dyski, zasilacz i obudowa</h2><p>Wybierz miejsce na dane oraz pozostałe części zestawu.</p></div>
+        <div class="component-card">
+          <div class="component-title"><h2>Dysk główny</h2><span>Wymagany</span></div>
+          <p>Na system operacyjny, programy i pliki.</p>
+          <select id="storage" aria-label="Wybierz dysk główny"></select>
+          <span class="selection-hint"></span>
+        </div>
+        <div class="component-card">
+          <div class="component-title"><h2>Dodatkowy dysk</h2><span>Opcjonalny</span></div>
+          <p>Dodaj więcej miejsca na gry, projekty lub archiwum.</p>
+          <select id="extraStorage" aria-label="Wybierz dodatkowy dysk"></select>
+          <span class="selection-hint"></span>
+        </div>
+        <div class="component-card">
+          <div class="component-title"><h2>Zasilacz</h2><span>Wymagany</span></div>
+          <p>Konfigurator ostrzeże, jeśli moc będzie za niska dla karty graficznej.</p>
+          <select id="power" aria-label="Wybierz zasilacz"></select>
+          <span class="selection-hint"></span>
+        </div>
+        <div class="component-card">
+          <div class="component-title"><h2>Obudowa</h2><span>Wymagana</span></div>
+          <p>Rozmiar płyty i długość karty będą uwzględnione.</p>
+          <select id="case" aria-label="Wybierz obudowę" disabled></select>
+          <span class="selection-hint"></span>
+        </div>
+        </section>
+        <section class="component-grid step-panel" aria-labelledby="step-extras">
+        <div class="step-heading"><span>Krok 4 z 4</span><h2 id="step-extras" tabindex="-1">Dodatki i szacowana wydajność</h2><p>Wybierz usługi i sprawdź orientacyjne wyniki zestawu.</p></div>
+        <div class="component-card">
+          <div class="component-title"><h2>Monitor</h2><span>Opcjonalny</span></div>
+          <p>Wybierz ekran dopasowany do zastosowania i rozdzielczości.</p>
+          <select id="monitor" aria-label="Wybierz monitor"></select>
+          <span class="selection-hint"></span>
+        </div>
+        <div class="component-card full">
+          <div class="component-title"><h2>System operacyjny</h2><span>Opcjonalny</span></div>
+          <div class="windows-option">
+            <input id="windows" type="checkbox" checked>
+            <label for="windows"><strong>Windows 11 Home — 549 zł</strong><span>Cena licencji; wybierz, jeśli chcesz doliczyć system.</span></label>
+          </div>
+        </div>
+        <div class="component-card full">
+          <div class="component-title"><h2>Montaż, usługi i akcesoria</h2><span>Opcjonalne</span></div>
+          <div class="service-options">
+            <label class="service-option" for="assembly">
+              <input id="assembly" type="checkbox" checked>
+              <span><strong>Montaż i testy — 250 zł</strong><small>Okablowanie, konfiguracja BIOS-u i test stabilności.</small></span>
+            </label>
+            <label for="accessories">Zestaw akcesoriów</label>
+            <select id="accessories" aria-label="Wybierz zestaw akcesoriów">
+              <option value="none" data-price="0">Bez akcesoriów — 0 zł</option>
+              <option value="basic" data-price="249">Klawiatura i mysz Logitech — 249 zł</option>
+              <option value="office" data-price="179">Klawiatura i mysz przewodowa · zestaw biurowy — 179 zł</option>
+              <option value="wireless" data-price="299">Klawiatura i mysz bezprzewodowa · zestaw biurowy — 299 zł</option>
+              <option value="mechanical" data-price="499">Klawiatura mechaniczna i mysz gamingowa — 499 zł</option>
+              <option value="gaming" data-price="599">Logitech klawiatura i mysz + słuchawki — 599 zł</option>
+              <option value="creator" data-price="1499">Zestaw Creator: akcesoria i główny monitor — 1499 zł</option>
+            </select>
+            <label for="shipping">Dostawa</label>
+            <select id="shipping" aria-label="Wybierz sposób dostawy">
+              <option value="pickup" data-price="0">Odbiór osobisty — 0 zł</option>
+              <option value="parcel" data-price="25">Paczkomat — 25 zł</option>
+              <option value="courier" data-price="25">Kurier — 25 zł</option>
+            </select>
+          </div>
+        </div>
+        <section class="component-card full fps-panel" id="fps-panel" aria-labelledby="fps-heading">
+          <div class="component-title">
+            <h2 id="fps-heading">Szacunkowa wydajność w grach</h2>
+            <span>Prognoza, nie pomiar</span>
+          </div>
+          <p id="fps-empty" class="fps-empty">Wybierz procesor i kartę graficzną, aby obliczyć FPS.</p>
+          <div id="fps-results" class="fps-results" aria-live="polite"></div>
+          <div class="benchmark-method">
+            <strong>Uwaga o metodzie</strong>
+            <p>Wyniki są prognozą na podstawie dobieranej GPU, CPU i RAM. Nie są to publiczne benchmarki urządzenia testowego.</p>
+            <span>Ustawienia: wysokie · 1080p / 1440p / 4K · Windows 11 · aktualne sterowniki</span>
+          </div>
+        </section>
+        <section class="component-card full workload-panel" id="workload-panel" aria-labelledby="workload-heading">
+          <div class="component-title">
+            <h2 id="workload-heading">Praca specjalistyczna i aplikacje AI</h2>
+            <span>Ocena gotowości zestawu</span>
+          </div>
+          <p id="workload-empty" class="workload-empty">Wybierz procesor, kartę graficzną i pamięć RAM, aby zobaczyć prognozę.</p>
+          <div id="workload-results" class="workload-results" aria-live="polite"></div>
+        </section>
+      </section>
+        <div class="step-controls" hidden>
+          <button class="button secondary" id="step-previous" type="button">← Poprzedni krok</button>
+          <button class="button" id="step-next" type="button">Następny krok →</button>
+        </div>
+      </section>
+
+      <aside class="summary" id="summary" aria-label="Podsumowanie konfiguracji">
+        <span class="eyebrow">Na bieżąco</span>
+        <h2 tabindex="-1">Twój zestaw</h2>
+        <a class="mobile-summary-link" href="#components">↑ Wróć do wyboru części</a>
+        <details class="summary-details">
+          <summary>Podgląd komputera</summary>
+        <div class="pc-preview" id="pc-preview">
+          <div class="pc-stage" role="img" aria-label="Poglądowy komputer z przeszklonym bokiem. Widoczne elementy zmieniają się razem z konfiguracją.">
+            <img class="pc-layer pc-board-layer" src="assets/components/pc-motherboard.svg" alt="" aria-hidden="true">
+            <img class="pc-layer pc-cooling-layer pc-air-cooler" src="assets/components/pc-air-cooler.svg" alt="" aria-hidden="true">
+            <img class="pc-layer pc-cooling-layer pc-aio-cooler" src="assets/components/pc-aio-cooler.svg" alt="" aria-hidden="true">
+            <img class="pc-layer pc-ram-layer pc-ram-dual" src="assets/components/pc-ram.svg" alt="" aria-hidden="true">
+            <img class="pc-layer pc-ram-layer pc-ram-single" src="assets/components/pc-ram-single.svg" alt="" aria-hidden="true">
+            <img class="pc-layer pc-gpu-layer" id="pc-gpu-visual" src="assets/components/pc-graphics-card.svg" alt="" aria-hidden="true">
+            <img class="pc-layer pc-gpu-layer pc-gpu-compact" id="pc-gpu-compact" src="assets/components/pc-graphics-card-compact.svg" alt="" aria-hidden="true">
+            <img class="pc-layer pc-storage-layer pc-storage-nvme" src="assets/components/pc-storage.svg" alt="" aria-hidden="true">
+            <img class="pc-layer pc-storage-layer pc-storage-sata" src="assets/components/pc-storage-sata.svg" alt="" aria-hidden="true">
+            <img class="pc-layer pc-storage-layer pc-storage-hdd" src="assets/components/pc-storage-hdd.svg" alt="" aria-hidden="true">
+            <img class="pc-layer pc-extra-storage-layer pc-extra-hdd" src="assets/components/pc-extra-storage.svg" alt="" aria-hidden="true">
+            <img class="pc-layer pc-extra-storage-layer pc-extra-sata" src="assets/components/pc-extra-sata.svg" alt="" aria-hidden="true">
+            <img class="pc-layer pc-extra-storage-layer pc-extra-nvme" src="assets/components/pc-extra-nvme.svg" alt="" aria-hidden="true">
+            <img class="pc-layer pc-psu-layer" src="assets/components/pc-power-supply.svg" alt="" aria-hidden="true">
+            <img class="pc-layer pc-case-layer" src="assets/components/pc-case.svg" alt="" aria-hidden="true">
+          </div>
+          <div class="pc-specs" aria-live="polite">
+            <div class="pc-spec"><span>CPU</span><strong id="pc-cpu-name">Wybierz procesor</strong></div>
+            <div class="pc-spec"><span>Płyta</span><strong id="pc-board-name">Wybierz płytę główną</strong></div>
+            <div class="pc-spec"><span>GPU</span><strong id="pc-gpu-name">Wybierz kartę graficzną</strong></div>
+            <div class="pc-spec"><span>RAM</span><strong id="pc-ram-name">Wybierz pamięć RAM</strong></div>
+            <div class="pc-spec"><span>Chłodz.</span><strong id="pc-cooler-name">Wybierz chłodzenie</strong></div>
+            <div class="pc-spec"><span>Dysk</span><strong id="pc-storage-name">Wybierz dysk</strong></div>
+            <div class="pc-spec"><span>Dysk +</span><strong id="pc-extra-storage-name">Brak dodatkowego dysku</strong></div>
+            <div class="pc-spec"><span>Zasilacz</span><strong id="pc-power-name">Wybierz zasilacz</strong></div>
+            <div class="pc-spec"><span>Obudowa</span><strong id="pc-case-name">Wybierz obudowę</strong></div>
+          </div>
+          <button class="pc-preview-toggle" id="pc-light-toggle" type="button" aria-pressed="true">◉ Podświetlenie włączone</button>
+        </div>
+        </details>
+        <p class="summary-intro">Wycena jest liczona na podstawie cen z katalogu. Przed zamówieniem potwierdzimy dostępność i ostateczny koszt.</p>
+        <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+        <span class="progress-label" id="progress-label">0 z 8 wymaganych elementów</span>
+        <details class="summary-details">
+          <summary>Wybrane części i usługi</summary>
+        <ul class="summary-list" id="summary-list" aria-live="polite">
+          <li class="summary-empty">Wybierz podzespoły, aby zbudować zestaw.</li>
+        </ul>
+        </details>
+        <div class="summary-total"><span>Suma konfiguracji</span><strong id="total">0 zł</strong></div>
+        <div class="cost-breakdown" id="cost-breakdown">
+          <span>Podzespoły <strong id="parts-total">0 zł</strong></span>
+          <span>Montaż <strong id="assembly-total">0 zł</strong></span>
+          <span>Licencje i usługi <strong id="services-total">0 zł</strong></span>
+          <span>Dostawa i akcesoria <strong id="delivery-total">0 zł</strong></span>
+        </div>
+        <section class="power-panel" id="power-panel" aria-labelledby="power-heading">
+          <div class="power-heading"><h3 id="power-heading">Moc i chłodzenie</h3><span id="psu-status">Wybierz podzespoły</span></div>
+          <div class="power-row"><span>Szacowane obciążenie</span><strong id="power-load">—</strong></div>
+          <div class="power-bar-track"><span id="power-bar"></span></div>
+          <div class="thermal-row"><span id="cooling-range">Zakres temperatury: —</span><span id="noise-range">Hałas: —</span></div>
+        </section>
+        <div class="summary-check" id="compatibility" role="status" aria-live="polite">Wybierz procesor, aby rozpocząć.</div>
+        <div class="config-actions">
+          <button class="button" id="send-config" type="button" disabled>Wyślij zestaw do wyceny <span aria-hidden="true">↗</span></button>
+          <button class="button secondary compact-button" id="copy-config" type="button">Kopiuj konfigurację</button>
+          <button class="button secondary compact-button" id="share-config" type="button">Udostępnij link</button>
+        </div>
+        <details class="summary-details">
+          <summary>Porównaj konfiguracje</summary>
+        <div class="compare-actions">
+          <button class="button secondary compact-button" id="save-compare-a" type="button">Zapisz jako konfigurację A</button>
+          <button class="button secondary compact-button" id="save-compare-b" type="button">Zapisz jako konfigurację B</button>
+        </div>
+        <section class="compare-panel" id="compare-panel" aria-labelledby="compare-heading">
+          <div class="compare-heading"><h3 id="compare-heading">Porównanie konfiguracji</h3><button id="clear-compare" type="button">Wyczyść</button></div>
+          <div class="compare-grid" id="compare-grid"><p>Porównaj dwa gotowe warianty zapisane w podsumowaniu.</p></div>
+        </section>
+        </details>
+        <p class="summary-note">Część pozycji opisuje typ podzespołu, a nie konkretny model; ceny starszych, ogólnych pozycji RAM mogą znacząco odbiegać od aktualnych ofert. Długość kart jest orientacyjna; konfigurator nie sprawdza m.in. wersji BIOS-u, możliwości sekcji zasilania płyty głównej, pojemności i taktowania pamięci, profili XMP/EXPO, wszystkich złączy dysków ani miejsca na chłodzenie. Ostateczną kompatybilność, dostępność i cenę potwierdzę przed zamówieniem.</p>
+      </aside>
+    </div>
+  </main>
+
+  <dialog class="component-picker" id="component-picker" aria-labelledby="picker-heading">
+    <div class="picker-header">
+      <div>
+        <span class="picker-kicker">Katalog podzespołów</span>
+        <h2 id="picker-heading">Wybierz część</h2>
+      </div>
+      <button class="picker-close" id="picker-close" type="button" aria-label="Zamknij wybór">×</button>
+    </div>
+    <div class="picker-filters">
+      <label for="picker-search">Wyszukaj
+        <input id="picker-search" type="search" placeholder="Np. Intel, DDR4, 1 TB" autocomplete="off">
+      </label>
+      <label for="picker-sort">Sortuj
+        <select id="picker-sort">
+          <option value="price-asc">Cena: od najniższej</option>
+          <option value="price-desc">Cena: od najwyższej</option>
+          <option value="name">Nazwa: A–Z</option>
+        </select>
+      </label>
+    </div>
+    <p class="picker-notice" id="picker-notice" hidden></p>
+    <p class="picker-count" id="picker-count" role="status"></p>
+    <div class="picker-scroll">
+      <div class="picker-results" id="picker-results"></div>
+      <p class="picker-empty" id="picker-empty" hidden>Brak wyników. Spróbuj innej nazwy lub usuń część wyszukiwania.</p>
+      <button class="picker-more" id="picker-more" type="button" hidden>Pokaż więcej</button>
+    </div>
+    <div class="picker-footer">
+      <span>Ceny orientacyjne · zgodność wymaga potwierdzenia</span>
+      <button id="picker-clear" type="button">Wyczyść wybór</button>
+    </div>
+  </dialog>
+
+  <div class="mobile-price-bar" id="mobile-price-bar" hidden>
+    <div><span>Suma orientacyjna</span><strong id="mobile-total">0 zł</strong></div>
+    <a class="button" href="#summary">Podsumowanie <span aria-hidden="true">↓</span></a>
+  </div>
+
+  <div class="page-loader" id="page-loader" role="status" aria-live="polite" hidden>
+    <div class="loader-card">
+      <span class="loader-spinner" aria-hidden="true"></span>
+      <strong>Przygotowywanie konfiguracji</strong>
+      <span>Sprawdzamy podsumowanie i dane zestawu…</span>
+    </div>
+  </div>
+
+  <footer class="builder-footer">
+    <div class="wrap"><a class="brand" href="index.html#start"><span class="brand-mark" aria-hidden="true">S</span>Składane z głową</a><span>Przykładowy katalog — nie jest to sklep ani aktualny stan magazynowy.</span></div>
+  </footer>
+
+  <script type="module" src="/src/client/konfigurator.ts"></script>
+</body>
+</html>

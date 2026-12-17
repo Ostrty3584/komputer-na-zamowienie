@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 250">
+  <defs>
+    <linearGradient id="rad" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#101411"/>
+      <stop offset=".5" stop-color="#454d46"/>
+      <stop offset="1" stop-color="#121612"/>
+    </linearGradient>
+    <radialGradient id="pump">
+      <stop stop-color="#a9c1a0"/>
+      <stop offset=".25" stop-color="#27352b"/>
+      <stop offset=".72" stop-color="#121713"/>
+      <stop offset="1" stop-color="#727d71"/>
+    </radialGradient>
+  </defs>
+  <path d="M181 54h8v89h-8z" fill="url(#rad)" stroke="#9ba699" stroke-width="1.2"/>
+  <path d="M183 58v80m3-80v80m3-80v80" stroke="#bdc5bb" stroke-opacity=".52" stroke-width=".8"/>
+  <g fill="#111511" stroke="#758075" stroke-width=".8">
+    <circle cx="173" cy="77" r="9"/><circle cx="173" cy="118" r="9"/>
+  </g>
+  <g fill="none" stroke="#657267" stroke-width="1.5">
+    <circle cx="173" cy="77" r="5"/><circle cx="173" cy="118" r="5"/>
+  </g>
+  <path d="M181 65c-15 0-24 10-27 21l-5 11m32 20c-12 0-20-4-24-9" fill="none" stroke="#111512" stroke-width="5"/>
+  <path d="M181 65c-15 0-24 10-27 21l-5 11m32 20c-12 0-20-4-24-9" fill="none" stroke="#889386" stroke-width="1"/>
+  <rect x="122" y="79" width="32" height="33" rx="6" fill="url(#pump)" stroke="#b2bcb0" stroke-width="1.4"/>
+  <circle cx="138" cy="95.5" r="11" fill="#18201a" stroke="#879487"/>
+  <path d="M138 86v8l6 3-6-2-5 4 3-6-3-5 5 3z" fill="#c7f36b" opacity=".85"/>
+  <circle cx="138" cy="95.5" r="2.3" fill="#eaffd0"/>
+  <path d="M126 115h24v3h-24z" fill="#202820"/>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 250">
+  <defs>
+    <linearGradient id="psu" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#4a514a"/>
+      <stop offset=".45" stop-color="#171c18"/>
+      <stop offset="1" stop-color="#090c0a"/>
+    </linearGradient>
+    <radialGradient id="grill">
+      <stop stop-color="#252c26"/>
+      <stop offset=".8" stop-color="#101410"/>
+      <stop offset="1" stop-color="#758071"/>
+    </radialGradient>
+  </defs>
+  <path d="M96 184h40v25H96z" fill="url(#psu)" stroke="#9aa495" stroke-width="1.2"/>
+  <path d="M99 188h34v17H99z" fill="#111511" stroke="#687366" stroke-width=".8"/>
+  <circle cx="116" cy="196.5" r="7" fill="url(#grill)" stroke="#8e998a"/>
+  <circle cx="116" cy="196.5" r="2" fill="#c7f36b"/>
+  <path d="M112 190l8 13m0-13-8 13m-4-6h16" stroke="#839080" stroke-opacity=".7" stroke-width=".6"/>
+  <path d="M124 190h7m-7 3h7m-7 3h7m-7 3h7" stroke="#879184" stroke-width=".7" opacity=".8"/>
+  <rect x="126" y="201" width="4" height="3" rx="1" fill="#c7f36b"/>
+  <path d="M96 210h40" stroke="#c7f36b" stroke-opacity=".6" stroke-width="1.2"/>
+</svg>

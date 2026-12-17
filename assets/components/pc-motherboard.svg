@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 250">
+  <defs>
+    <linearGradient id="pcb" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#253b30"/>
+      <stop offset=".52" stop-color="#17281f"/>
+      <stop offset="1" stop-color="#101a15"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#68736a"/>
+      <stop offset=".4" stop-color="#202620"/>
+      <stop offset="1" stop-color="#090c0a"/>
+    </linearGradient>
+  </defs>
+  <path d="M95 44h82v135H95z" fill="url(#pcb)" stroke="#83907a" stroke-width="1.6"/>
+  <path d="M99 48h74v127H99z" fill="none" stroke="#496253" stroke-width=".8"/>
+  <path d="M100 48v22h15m-15 5h19m-19 7h15m-15 34h17m-17 8h20m-20 8h17m39-83v18h-14m14 7h-17m17 24h-15m15 8h-18m18 23h-24m24 7h-18" fill="none" stroke="#7ea27d" stroke-opacity=".62" stroke-width=".8"/>
+  <rect x="100" y="51" width="16" height="20" rx="1" fill="#101611" stroke="#66766a"/>
+  <path d="M102 54h12v2h-12zm0 5h12v2h-12zm0 5h12v2h-12z" fill="#59675d"/>
+  <rect x="159" y="51" width="11" height="21" rx="1" fill="#111713" stroke="#768376"/>
+  <rect x="102" y="78" width="10" height="20" rx="1" fill="url(#metal)"/>
+  <rect x="102" y="105" width="11" height="12" rx="1" fill="#0d130f" stroke="#627266"/>
+  <rect x="101" y="148" width="19" height="20" rx="1" fill="url(#metal)"/>
+  <path d="M105 151v14m4-14v14m4-14v14m4-14v14" stroke="#929b8e" stroke-width=".7"/>
+  <rect x="122" y="81" width="36" height="37" rx="2" fill="#101511" stroke="#91a18e" stroke-width="1.3"/>
+  <path d="M126 85h28v29h-28z" fill="#29332b" stroke="#4d5a4f"/>
+  <path d="M128 87h24v25h-24z" fill="#161c17"/>
+  <path d="M120 77h40M120 121h40M118 79v40m44-40v40" stroke="#b3bbaa" stroke-opacity=".55" stroke-width="1"/>
+  <path d="M120 127h42v6h-42zm0 10h32v3h-32z" fill="#090d0a" stroke="#56665a" stroke-width=".7"/>
+  <g fill="#bbc3b6">
+    <circle cx="98" cy="47" r="1.3"/><circle cx="174" cy="47" r="1.3"/>
+    <circle cx="98" cy="176" r="1.3"/><circle cx="174" cy="176" r="1.3"/>
+  </g>
+  <path d="M115 57h35M115 62h35M116 154h23" stroke="#8c9a8b" stroke-opacity=".4" stroke-width=".7"/>
+  <g fill="#9ba898">
+    <rect x="96" y="88" width="3" height="4" rx=".5"/><rect x="96" y="95" width="3" height="4" rx=".5"/>
+    <rect x="96" y="126" width="3" height="4" rx=".5"/><rect x="96" y="133" width="3" height="4" rx=".5"/>
+  </g>
+</svg>
